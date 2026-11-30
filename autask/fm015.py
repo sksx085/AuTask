@@ -302,7 +302,13 @@ def _median_l1_scale(Z: list[list[float]]) -> float:
     return max(dists[len(dists) // 2], 1e-6)
 
 
-def _krr_fit_predict(Z_tr: list[list[float]], y_tr: list[float], Z_te: list[list[float]], *, bw: float = 0.55, lam: float = 0.08) -> list[float]:
+def _krr_fit_predict(Z_tr: list[list[float]], y_tr: list[float], Z_te: list[list[float]], *, bw: float = 0.55, lam: float = 0.08, max_landmarks: int = 280) -> list[float]:
+    if len(Z_tr) > max_landmarks:
+        # Deterministic evenly-spaced stratified subsample to bound pure-Python Cholesky at O(280^3) (<0.2s)
+        n_orig = len(Z_tr)
+        idxs = [int((i * n_orig) // max_landmarks) for i in range(max_landmarks)]
+        Z_tr = [Z_tr[i] for i in idxs]
+        y_tr = [y_tr[i] for i in idxs]
     m = len(Z_tr)
     d = len(Z_tr[0])
     s1 = _median_l1_scale(Z_tr)
