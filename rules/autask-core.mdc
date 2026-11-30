@@ -20,7 +20,7 @@ alwaysApply: true
 - **评分映射**：`tests/checker.py` 必须纯 Python 3.12 标准库，使用**线性或轻幂 `<= 1.15`**，同时写出 `/logs/verifier/reward.txt`、`reward.json` 与 `breakdown.json`。
 
 ## 3. 确定性工具优先（零远端不稳定核验器、零本机付费 API token）
-- 优先使用 **AuTask MCP 工具**（`autask_doctor`、`autask_memory_check`、`autask_package`、`autask_verify_local`、`autask_audit`、`autask_taskarena_submit`、`autask_taskarena_status`）或 CLI `python3 $AUTASK_HOME/scripts/autask.py`。
+- 优先使用 **AuTask MCP 工具**（`autask_doctor`、`autask_trajectory_lookup`、`autask_memory_check`、`autask_package`、`autask_verify_local`、`autask_audit`、`autask_qwen_rewrite`、`autask_taskarena_submit`、`autask_taskarena_status`、`autask_cohort_board`）或 CLI `python3 $AUTASK_HOME/scripts/autask.py`。
 - **禁止调用远端 TB 规则核验器**，统一使用本地确定性 `autask audit`（内化 106 项准则 + `P0.01`）。
 - **禁止消耗本机付费 API token**：默认经 TaskArena 平台以 `kimi-code(v5) + kimi-k3.1-pro` 异步提交（`wait=false` / `--no-wait`），提交确认 `execution_warning: null` 后直接交付 Run ID，不做轮询守候。
-- **禁止打印凭据明文**：严禁读取或打印 `~/.config/taskarena/credentials.json` 或 `$AUTASK_BOHRIUM_CREDS`。
+- **禁止打印凭据明文**：严禁读取或打印 `~/.config/taskarena/credentials.json` 或 `~/Desktop/coding-plan-api.json`（及任何 API Key 文件）。

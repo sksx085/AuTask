@@ -2,9 +2,9 @@
 
 请按以下批量生产协议推进一批（默认每学科 1–3 题，共 5–15 题）的 AuTask v0.3 + FM-014 规模化扩题：
 
-1. **选批与去重**：
-   - 检查 `state/cohort/manifest.json`、`state/stress-test-*.json` 与 `templates/GOLDEN_CALIBRATION_BENCHMARKS.md`，跳过已闭环原题；
-   - 从 `$AUTASK_SOURCE_ARCHIVE_DIR/*.zip` 与 `release-inventory.json` 中按学科均衡抽选具备精确非 Crossref UTC 溯源（优先 MDPI `/notes`、arXiv OAI `datestamp`）的新原题；
+1. **按 P0 分诊队列选批与去重**：
+   - 优先调用 MCP 工具 `autask_trajectory_lookup(tier="P0_CRITICAL_EASY", limit=20)` 拉取 `out-887-triage-priority.json` 中尚未改造、且旧弱模型得分 `>= 70` 的最高危原题，自动跳过 `DONE_V03` 题；
+   - 对每道选中题调用 `autask_trajectory_lookup(paper_id=...)` 查看旧解法捷径信号，再核验精确非 Crossref UTC 溯源（优先 MDPI `/notes`、arXiv OAI `datestamp`）；
    - 为每道题匹配**彼此不重复**、HTTP 200 且严格早于 `paper_cutoff_utc` 的外部真实实验/高保真/人类 SOTA 数据源。
 2. **并行构建与四步自验**：
    - 按学科/题目并行构建新候选目录（不改动旧版本）；

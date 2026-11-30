@@ -618,7 +618,7 @@
               <a class="btn btn-dark" href="https://github.com/sksx085/AuTask/blob/main/DESIGN_AND_METHODOLOGY.md" target="_blank" rel="noopener">阅读完整设计思路 (.md)</a>
               <a class="btn btn-outline" href="#benchmarks">查看 15 题交付总榜</a>
             </div>
-            <p class="hero-subnote">10 题实测全命中 [22.45, 53.70] + 5 题 Cursor 扩产本地验绿 · 16/16 单测通过 · MIT 开源</p>
+            <p class="hero-subnote">10 题实测全命中 [22.45, 53.70] + 5 题 Cursor 扩产本地验绿 · 17/17 单测通过 · MIT 开源</p>
           </div>
 
           <div class="install-card">
@@ -632,7 +632,7 @@
             </div>
             <div class="install-body" id="installCode"></div>
             <div class="install-footer">
-              <a class="dl-pill" id="directDlLink" href="https://github.com/sksx085/AuTask/releases/download/v0.3.1/autask-cursor-plugin-v0.3.1.zip" target="_blank" rel="noopener">↓ 直接下载插件包 (.zip · 303 KB)</a>
+              <a class="dl-pill" id="directDlLink" href="https://github.com/sksx085/AuTask/releases/download/v0.3.1/autask-cursor-plugin-v0.3.1.zip" target="_blank" rel="noopener">↓ 直接下载插件包 (.zip · 302 KB)</a>
               <span><span class="dot-green"></span>复制上方提示词发给 Agent 自动下载安装</span>
             </div>
           </div>
@@ -915,7 +915,7 @@
           <div class="client-card featured">
             <span class="badge red">Cursor IDE / CLI 原生插件</span>
             <h3>.cursor-plugin + MCP + MDC</h3>
-            <p>内置官方插件清单、3 条自动触发 <code class="mono">.mdc</code> 护栏、5 条 <code class="mono">/autask-*</code> 斜杠命令、9 工具 stdio MCP Server 与防密钥泄露钩子。</p>
+            <p>内置官方插件清单、3 条自动触发 <code class="mono">.mdc</code> 护栏、5 条 <code class="mono">/autask-*</code> 斜杠命令、10 工具 stdio MCP Server 与防密钥泄露钩子。</p>
             <div class="chip-list">
               <span class="chip">.cursor-plugin/plugin.json</span>
               <span class="chip">rules/*.mdc</span>
@@ -941,7 +941,7 @@
           <div class="client-card">
             <span class="badge muted">Codex / 便携分发包</span>
             <h3>.codex-plugin + 一键安装器</h3>
-            <p><code class="mono">install_cursor.py --export-zip</code> 一键生成 291 KB 自包含便携包，跨机器解压后自动适配本机路径并无损合并现有 MCP。</p>
+            <p><code class="mono">install_cursor.py --export-zip</code> 一键生成 302 KB 自包含便携包，跨机器解压后自动适配本机路径并无损合并现有 MCP。</p>
             <div class="chip-list">
               <span class="chip">.codex-plugin/plugin.json</span>
               <span class="chip">scripts/install_cursor.py</span>
@@ -951,11 +951,15 @@
           </div>
         </div>
 
-        <h3 style="font-size:17px;margin-bottom:14px;">零依赖 Python 3 MCP Server 暴露的 9 个确定性工具</h3>
+        <h3 style="font-size:17px;margin-bottom:14px;">零依赖 Python 3 MCP Server 暴露的 10 个确定性工具</h3>
         <div class="tools-grid">
           <div class="tool-tile">
             <div class="tool-name mono">autask_doctor</div>
             <div class="tool-desc">检测 Docker、Harbor 1.4、TaskArena、C++ 编译器与 FM-001~014 记忆库状态。</div>
+          </div>
+          <div class="tool-tile">
+            <div class="tool-name mono">autask_trajectory_lookup</div>
+            <div class="tool-desc">10ms O(1) 秒查 out 原题旧轨迹得分、思维链与执行代码，并拉取 P0–P3 改造分诊队列。</div>
           </div>
           <div class="tool-tile">
             <div class="tool-name mono">autask_memory_check</div>
@@ -1013,19 +1017,19 @@
     const INSTALL_SNIPPETS = {
       cursor: `<span class="prompt-lead">发给 Cursor Agent 的一键下载安装指令</span>请帮我下载并安装 <strong>AuTask v0.3.1</strong> Cursor 插件：
 1. 下载便携插件包 <span class="hl-url">https://github.com/sksx085/AuTask/releases/download/v0.3.1/autask-cursor-plugin-v0.3.1.zip</span>（或克隆 <span class="hl-url">https://github.com/sksx085/AuTask</span>）；
-2. 自动安装 <span class="hl-code">.cursor-plugin</span>、3 条 <span class="hl-code">.mdc</span> 规则、5 条 <span class="hl-code">/autask-*</span> 命令与 9 工具 MCP Server（无损保留已有 MCP 配置）；
+2. 自动安装 <span class="hl-code">.cursor-plugin</span>、3 条 <span class="hl-code">.mdc</span> 规则、5 条 <span class="hl-code">/autask-*</span> 命令与 10 工具 MCP Server（无损保留已有 MCP 配置）；
 3. 完成后调用 <span class="hl-code">autask_doctor</span> 验证就绪。`,
       antigravity: `<span class="prompt-lead">发给 Antigravity Agent 的一键下载安装指令</span>请帮我从 <span class="hl-url">https://github.com/sksx085/AuTask</span> 下载并安装 <strong>AuTask v0.3.1</strong> 插件到 <span class="hl-code">~/.gemini/config/plugins/autask</span>：
 1. 启用 <span class="hl-code">plugin.json</span>、<span class="hl-code">rules/AGENTS.md</span> 与三大自治技能（<span class="hl-code">autask</span> / <span class="hl-code">autask-harden</span> / <span class="hl-code">autask-calibrate</span>）；
-2. 运行环境自检与 16 项单测，确认 Docker、Harbor 1.4 与 FM-001~FM-014 就绪。`,
+2. 运行环境自检与 17 项单测，确认 Docker、Harbor 1.4 与 FM-001~FM-014 就绪。`,
       codex: `<span class="prompt-lead">发给 Codex Agent 的一键下载安装指令</span>请帮我从 <span class="hl-url">https://github.com/sksx085/AuTask</span> 下载并加载 <strong>AuTask v0.3.1</strong> 插件：
-1. 识别 <span class="hl-code">.codex-plugin/plugin.json</span> 与 <span class="hl-code">skills/</span> 技能目录，并接入零依赖 <span class="hl-code">autask</span> MCP Server；
-2. 验证三档本地验包、106 项本地准则审计与 <span class="hl-code">autask_qwen_rewrite</span> 工具可用。`
+1. 识别 <span class="hl-code">.codex-plugin/plugin.json</span> 与 <span class="hl-code">skills/</span> 技能目录，并接入零依赖 <span class="hl-code">autask</span> 10 工具 MCP Server；
+2. 验证三档本地验包、106 项本地准则审计、<span class="hl-code">autask_trajectory_lookup</span> 与 <span class="hl-code">autask_qwen_rewrite</span> 可用。`
     };
     const INSTALL_RAW = {
-      cursor: `请帮我下载并安装 AuTask v0.3.1 Cursor 插件：\n1. 下载便携插件包 https://github.com/sksx085/AuTask/releases/download/v0.3.1/autask-cursor-plugin-v0.3.1.zip（或克隆 https://github.com/sksx085/AuTask）；\n2. 自动安装 .cursor-plugin、3 条 .mdc 规则、5 条 /autask-* 命令与 9 工具 MCP Server（无损保留已有 MCP 配置）；\n3. 完成后调用 autask_doctor 验证就绪。`,
-      antigravity: `请帮我从 https://github.com/sksx085/AuTask 下载并安装 AuTask v0.3.1 插件到 ~/.gemini/config/plugins/autask：\n1. 启用 plugin.json、rules/AGENTS.md 与三大自治技能（autask / autask-harden / autask-calibrate）；\n2. 运行环境自检与 16 项单测，确认 Docker、Harbor 1.4 与 FM-001~FM-014 就绪。`,
-      codex: `请帮我从 https://github.com/sksx085/AuTask 下载并加载 AuTask v0.3.1 插件：\n1. 识别 .codex-plugin/plugin.json 与 skills/ 技能目录，并接入零依赖 autask MCP Server；\n2. 验证三档本地验包、106 项本地准则审计与 autask_qwen_rewrite 工具可用。`
+      cursor: `请帮我下载并安装 AuTask v0.3.1 Cursor 插件：\n1. 下载便携插件包 https://github.com/sksx085/AuTask/releases/download/v0.3.1/autask-cursor-plugin-v0.3.1.zip（或克隆 https://github.com/sksx085/AuTask）；\n2. 自动安装 .cursor-plugin、3 条 .mdc 规则、5 条 /autask-* 命令与 10 工具 MCP Server（无损保留已有 MCP 配置）；\n3. 完成后调用 autask_doctor 验证就绪。`,
+      antigravity: `请帮我从 https://github.com/sksx085/AuTask 下载并安装 AuTask v0.3.1 插件到 ~/.gemini/config/plugins/autask：\n1. 启用 plugin.json、rules/AGENTS.md 与三大自治技能（autask / autask-harden / autask-calibrate）；\n2. 运行环境自检与 17 项单测，确认 Docker、Harbor 1.4 与 FM-001~FM-014 就绪。`,
+      codex: `请帮我从 https://github.com/sksx085/AuTask 下载并加载 AuTask v0.3.1 插件：\n1. 识别 .codex-plugin/plugin.json 与 skills/ 技能目录，并接入零依赖 autask 10 工具 MCP Server；\n2. 验证三档本地验包、106 项本地准则审计、autask_trajectory_lookup 与 autask_qwen_rewrite 可用。`
     };
 
     let currentTab = 'cursor';

@@ -10,7 +10,7 @@ AuTask 采用**单源三端兼容架构**（同一套 Python 引擎、106 项本
 autask/
 ├── .cursor-plugin/plugin.json        # Cursor 官方插件清单
 ├── mcp.json                          # Cursor MCP 服务声明
-├── mcp/autask_mcp_server.py          # 零依赖 Python3 stdio MCP Server（8 个确定性工具）
+├── mcp/autask_mcp_server.py          # 零依赖 Python3 stdio MCP Server（10 个确定性工具，含 qwen4-max 改写与历史轨迹秒查）
 ├── rules/
 │   ├── autask-core.mdc               # alwaysApply 常驻核心红线（四轨外推 + 三档门控 + 零本机 token）
 │   ├── autask-harbor-package.mdc     # 题包关键文件自动护栏（Harbor 1.4 / checker / 精确 UTC）
@@ -69,7 +69,7 @@ python3 scripts/install_cursor.py --scope both --project-dir /path/to/your/works
    - `/autask-eval`：零本机 token 并发挂起 TaskArena（`--no-wait`）
    - `/autask-calibrate`：拉取 Run ID 回执、归因并决定下轮动作
    - `/autask-batch`：五学科批量扩产推进
-2. **原生 MCP 工具（Cursor Agent 自动调用，也可直接点名）**：
-   - `autask_doctor`、`autask_memory_check`、`autask_package`、`autask_verify_local`、`autask_audit`、`autask_taskarena_submit`、`autask_taskarena_status`、`autask_cohort_board`
+2. **原生 MCP 工具（10 个，Cursor Agent 自动调用，也可直接点名）**：
+   - `autask_doctor`、`autask_memory_check`、`autask_trajectory_lookup`、`autask_package`、`autask_verify_local`、`autask_audit`、`autask_qwen_rewrite`、`autask_taskarena_submit`、`autask_taskarena_status`、`autask_cohort_board`
 3. **自动触发规则（`.mdc`）**：
    - 打开项目后 `autask-core.mdc` 全局常驻；编辑 `task.toml`、`checker.py`、`solve.py`、`instruction.md`、`source_provenance.json` 时自动激活 `autask-harbor-package.mdc`；编辑数学题时自动激活 `autask-math-cpp-gate.mdc`。

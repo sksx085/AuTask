@@ -46,7 +46,7 @@ python3 scripts/install_cursor.py --scope both --project-dir /path/to/your/works
 安装器会无损合并 `mcpServers.autask`（完整保留你已有的 MCP 与钩子配置），自动配置：
 - `.cursor-plugin/plugin.json` 官方插件清单与 3 条 `.mdc` 自动护栏规则
 - 5 条原生斜杠命令：`/autask-author`、`/autask-verify`、`/autask-eval`、`/autask-calibrate`、`/autask-batch`
-- **9 工具零依赖 Python 3 MCP Server**（含 `autask_qwen_rewrite` 题面去痕审校工具）与安全防呆钩子 `hooks/autask_guard.py`
+- **10 工具零依赖 Python 3 MCP Server**（含 `autask_trajectory_lookup` 10ms 历史轨迹秒查与 `autask_qwen_rewrite` 题面去痕审校工具）与安全防呆钩子 `hooks/autask_guard.py`
 
 > 也可直接从 [Releases](https://github.com/sksx085/AuTask/releases/latest) 下载便携包 `autask-cursor-plugin-v0.3.1.zip` 解压即装。
 
@@ -100,21 +100,21 @@ cd ~/AuTask && python3 -m unittest discover -s tests -v
 
 ```text
 AuTask/
-├── DESIGN_AND_METHODOLOGY.md         # 完整设计思路、四次踩坑复盘与 15 题逐题解析
+├── DESIGN_AND_METHODOLOGY.md         # 完整设计思路、改前/改后对比与 15 题逐题解析
 ├── CURSOR.md                         # Cursor 插件安装与使用手册
 ├── .cursor-plugin/plugin.json        # Cursor 官方插件清单
 ├── .codex-plugin/plugin.json         # Codex 插件清单
 ├── plugin.json                       # Antigravity 插件清单
-├── mcp.json & mcp/autask_mcp_server.py   # 9 工具零依赖 MCP Server
+├── mcp.json & mcp/autask_mcp_server.py   # 10 工具零依赖 MCP Server
 ├── rules/                            # AGENTS.md + 3 条 Cursor .mdc 护栏规则
 ├── commands/                         # 5 条 Cursor /autask-* 斜杠命令
 ├── skills/                           # autask / autask-harden / autask-calibrate
 ├── hooks/                            # Cursor 生命周期安全防呆钩子
-├── autask/                           # 核心 Python 确定性引擎
+├── autask/                           # 核心 Python 确定性引擎（含 trajectory.py 秒查索引）
 ├── scripts/                          # autask.py 统一 CLI + install_cursor.py 安装与导出器
 ├── templates/                        # TB-Science 106 项准则、策略性提难框架与十题黄金定标档案
 ├── state/                            # FM-001 ~ FM-014 跨题失效记忆库
-├── tests/                            # 16 项全自动单元测试（含 MCP stdio 联调）
+├── tests/                            # 17 项全自动单元测试（含 MCP stdio 联调）
 ├── assets/logo.jpg                   # AuTask 品牌 LOGO
 └── docs/                             # GitHub Pages 官方展示网页
 ```

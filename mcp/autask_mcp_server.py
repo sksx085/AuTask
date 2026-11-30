@@ -179,6 +179,23 @@ TOOLS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "autask_trajectory_lookup",
+        "description": "10 毫秒级 O(1) 秒查指定 out 原题当年弱模型（DeepSeek-V4.1-Flash）的旧得分、步数、思维链摘要、执行脚本与靶向防捷径提难建议；不传 paper_id 时可按 tier/subject 拉取 out-887 P0–P3 优先改造队列。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "paper_id": {"type": "string", "description": "原题 paper_id 或 paper-<id>（如 811088422855770112）；留空则按 tier/subject 返回改造队列"},
+                "include_code": {"type": "boolean", "description": "是否返回旧轨迹执行的核心命令/脚本片段（默认 true）"},
+                "max_steps": {"type": "integer", "description": "最多返回的思维链/命令摘要条数（默认 10）"},
+                "tier": {"type": "string", "description": "仅当 paper_id 留空时生效：P0_CRITICAL_EASY / P1_MID_BAND / P2_NO_OLD_TRAJ / P3_ZERO_OR_ERROR / DONE_V03 / all"},
+                "subject": {"type": "string", "description": "可选学科过滤：材料学 / 生物学 / 环境科学 / 流体力学 / 数学"},
+                "limit": {"type": "integer", "description": "队列返回上限（默认 20）"},
+                "index_dir": {"type": "string", "description": "可选自定义轨迹索引目录（默认 ~/Desktop/out/out-887-trajectory-index）"},
+            },
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -404,6 +421,24 @@ def _run_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
         res["diffs"] = diffs
         res["applied"] = res.get("applied", False)
         return res
+
+    if name == "autask_trajectory_lookup":
+        from autask.trajectory import load_triage_queue, lookup_trajectory
+        pid = str(args.get("paper_id") or "").strip()
+        idir = args.get("index_dir")
+        if pid:
+            return lookup_trajectory(
+                pid,
+                index_dir=idir,
+                include_code=bool(args.get("include_code", True)),
+                max_steps=int(args.get("max_steps") or 10),
+            )
+        return load_triage_queue(
+            index_dir=idir,
+            tier=str(args.get("tier") or "P0_CRITICAL_EASY"),
+            subject=args.get("subject"),
+            limit=int(args.get("limit") or 20),
+        )
 
     raise ValueError(f"Unknown tool: {name}")
 

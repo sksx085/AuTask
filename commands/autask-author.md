@@ -2,7 +2,8 @@
 
 请按以下标准流水线为指定 `out` 原题构建全新候选版本（不要覆盖旧版本目录）：
 
-1. **读图鉴与判轨**：
+1. **旧轨迹秒查与判轨（知己知彼）**：
+   - 先调用 MCP 工具 `autask_trajectory_lookup(paper_id=...)` 10ms 秒查该原题当年弱模型（`DeepSeek-V4.1-Flash`）的得分、步数、解题脚本与捷径信号（若属 `P0_CRITICAL_EASY` 满分题，针对其原捷径精准封堵；若属 `P3` 0 分题先排除假 0 分）；
    - 核对原题精确首发公开时间（`paper_cutoff_utc`，严格遵守 `FM-008`，禁 Crossref `created`）与学科归属；
    - 按论文类型路由至四轨之一：`empirical_ood` / `review_meta_ood` / `high_fidelity_surrogate_ood` / `theoretical_sota_bound`；
    - 参考 `$AUTASK_HOME/templates/GOLDEN_CALIBRATION_BENCHMARKS.md` 中同学科黄金样板。

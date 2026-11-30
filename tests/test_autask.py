@@ -422,9 +422,50 @@ class TestCursorPluginEcosystem(unittest.TestCase):
         self.assertIn("autask_verify_local", tool_names)
         self.assertIn("autask_taskarena_submit", tool_names)
         self.assertIn("autask_qwen_rewrite", tool_names)
+        self.assertIn("autask_trajectory_lookup", tool_names)
         doc_payload = json.loads(lines[2]["result"]["content"][0]["text"])
         self.assertGreaterEqual(doc_payload["fm_pattern_count"], 14)
         self.assertIn("FM-014", doc_payload["fm_pattern_ids"])
+
+    def test_trajectory_lookup_and_triage_queue(self):
+        from autask.trajectory import load_triage_queue, lookup_trajectory
+        with tempfile.TemporaryDirectory() as td:
+            idir = Path(td)
+            card_dir = idir / "by-paper" / "mathematics"
+            card_dir.mkdir(parents=True)
+            card = {
+                "paper_id": "1095942584557109257",
+                "subject_zh": "数学",
+                "triage_tier": "DONE_V03",
+                "old_run": {"model_name": "DeepSeek-V4.1-Flash", "reward": 1.0, "total_steps": 12},
+                "detected_solver_signals": ["native_compiled_acceleration"],
+                "reasoning_highlights": [{"step_id": 1, "reasoning_excerpt": "try fast C++"}],
+                "executed_commands_sample": [{"step_id": 2, "command_excerpt": "g++ -O3 solve.cpp"}],
+            }
+            (card_dir / "paper-1095942584557109257.json").write_text(json.dumps(card), encoding="utf-8")
+            (idir / "trajectory-index.json").write_text(json.dumps({
+                "out887": {
+                    "1095942584557109257": {
+                        "card": "by-paper/mathematics/paper-1095942584557109257.json",
+                        "reward": 1.0, "steps": 12,
+                    }
+                }
+            }), encoding="utf-8")
+            (idir / "out-887-triage-priority.json").write_text(json.dumps({
+                "tier_counts": {"P0_CRITICAL_EASY": 1},
+                "queue": [{"paper_id": "111", "triage_tier": "P0_CRITICAL_EASY", "subject_zh": "数学", "old_score_100": 100.0}],
+            }), encoding="utf-8")
+
+            hit = lookup_trajectory("paper-1095942584557109257", index_dir=idir)
+            self.assertTrue(hit["found"])
+            self.assertEqual(hit["old_run"]["reward"], 1.0)
+            self.assertTrue(any("FM-014" in a for a in hit["targeted_hardening_advice"]))
+
+            miss = lookup_trajectory("999999999999", index_dir=idir)
+            self.assertTrue(miss["ok"] and not miss["found"])
+
+            q = load_triage_queue(index_dir=idir, tier="P0_CRITICAL_EASY", subject="数学")
+            self.assertEqual(q["total_matching"], 1)
 
     def test_cursor_guard_hook_and_isolated_installer(self):
         import subprocess, sys
