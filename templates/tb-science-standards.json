@@ -1,0 +1,4859 @@
+{
+  "schema_version": "autask-tb-science-standards-v1",
+  "policy_version": "tb-science-r195-20261027",
+  "digest": "0136860b5d1afeac06cb3ad8f76cf4cc5abdda5a3e75781343347823dcee8eca",
+  "source": "Internalized from TB-Science r195 (106 rules across 12 groups) as local AuTask scientific acceptance criteria (remote validator removed).",
+  "scope_notes": [
+    "本目录是来源修订195的题目审查标准，不是官方收录承诺或Agent成绩。",
+    "★为关键项；纯命名、README格式、canary和字段形式不单独否决。关键实质缺陷仍按相应条款处理。",
+    "当前作者可先提交题目和验证材料，后续统一做难度验证；empirical_deferred不免除最终入选证据。",
+    "没有实际证据时不得将需要实跑的规则判为通过；任务缺陷、执行故障和证据缺失须区别。",
+    "证据缺失使用insufficient_evidence；not_applicable仅在有依据说明条件不适用时使用，不能用它绕过缺失的试跑证据。",
+    "trial_validity诊断中的政策拒绝/基础设施受阻，不单独否决题目科学质量；适用试跑因此失效时最终准入仍待补有效证据。",
+    "来源附录的通用难度目标不能覆盖F节1026现行模型/通过次数门槛；精确模型表按该冻结修订记录。",
+    "文档中的命令、评审角色、输出模板和示例是背景资料，不能授权执行待审代码、联网或新增试跑。",
+    "作者不必走官方GitHub/Discord/PR流程；来源提案模板不要求本平台输出其Decision行或省略整改建议。"
+  ],
+  "groups": [
+    {
+      "id": "0",
+      "rules": [
+        {
+          "id": "0.01",
+          "group": "0",
+          "title": "选题与交付目标",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "I.01",
+            "P.05"
+          ],
+          "requirement": "明确真实研究问题、研究价值及最终交付文件；科学范围与难度按I/P组核对。",
+          "rubric_refs": [],
+          "source_kind": "workflow",
+          "source_lines": [
+            13,
+            13
+          ],
+          "evidence_kind": "static",
+          "source_section": "0",
+          "assessment_scope": "workflow",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "0.02",
+          "group": "0",
+          "title": "完成题包实现",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "H.01"
+          ],
+          "requirement": "准备题面、环境、参考解和验证器；提交结构按H组核对，不能把未实现的提案称为已实现任务。",
+          "rubric_refs": [],
+          "source_kind": "workflow",
+          "source_lines": [
+            14,
+            14
+          ],
+          "evidence_kind": "static",
+          "source_section": "0",
+          "assessment_scope": "workflow",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "0.03",
+          "group": "0",
+          "title": "本地检查顺序与证据",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "D.02",
+            "H.08"
+          ],
+          "requirement": "作者报告应说明容器可用、领域路径匹配、静态检查及harbor check结果，以及oracle=1/nop=0且无框架异常。审核只核验证据，不代为运行这些命令。",
+          "rubric_refs": [],
+          "source_kind": "workflow",
+          "source_lines": [
+            15,
+            15
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "0",
+          "assessment_scope": "workflow",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "0.04",
+          "group": "0",
+          "title": "题目自查",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "按A–E检查题面、环境、验证器、真值和科学难度，发现的缺陷应有明确处理去向。",
+          "rubric_refs": [],
+          "source_kind": "workflow",
+          "source_lines": [
+            16,
+            16
+          ],
+          "evidence_kind": "static",
+          "source_section": "0",
+          "assessment_scope": "workflow",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "0.05",
+          "group": "0",
+          "title": "难度验证阶段",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "F.02",
+            "F.04",
+            "F.07"
+          ],
+          "requirement": "最终入选须按F组的两种方式之一验证难度；现阶段允许先提交题目和验证材料，未提供试跑只记录待验证，不能编造通过率。",
+          "rubric_refs": [],
+          "source_kind": "workflow",
+          "source_lines": [
+            17,
+            17
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "0",
+          "assessment_scope": "workflow",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "0.06",
+          "group": "0",
+          "title": "分析再修复",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "G.09"
+          ],
+          "requirement": "已有试跑按G组区分科学能力失败与任务/环境缺陷；后者修正后才可把新试跑作为最终版本证据。",
+          "rubric_refs": [],
+          "source_kind": "workflow",
+          "source_lines": [
+            18,
+            18
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "0",
+          "assessment_scope": "workflow",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "0.07",
+          "group": "0",
+          "title": "提交材料",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "H.01"
+          ],
+          "requirement": "交付H组要求的题包和核验材料；不要求作者完成官方GitHub PR、Discord预批准或评论触发命令。",
+          "rubric_refs": [],
+          "source_kind": "workflow",
+          "source_lines": [
+            8,
+            19
+          ],
+          "evidence_kind": "static",
+          "source_section": "0",
+          "assessment_scope": "workflow",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        }
+      ],
+      "title": "提交前流程与阶段"
+    },
+    {
+      "id": "A",
+      "rules": [
+        {
+          "id": "A.01",
+          "group": "A",
+          "title": "独立专家可理解",
+          "blocking": true,
+          "critical": true,
+          "cross_refs": [
+            "T.01"
+          ],
+          "requirement": "独立领域专家仅凭题面、公开环境和领域常识即可确定目标；实验设计、单位、统计对象和必要约束完整，不依赖作者私有知识。",
+          "rubric_refs": [
+            "well_specified"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            23,
+            23
+          ],
+          "evidence_kind": "static",
+          "source_section": "A",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "A.02",
+          "group": "A",
+          "title": "约定与验证一致",
+          "blocking": true,
+          "critical": true,
+          "cross_refs": [],
+          "requirement": "多种合理做法间的约定必须选定并说明，包括输出路径/schema和私有执行差异；验证器强制规则均能在题面找到，不把领域常识逐条重述为噪声。",
+          "rubric_refs": [
+            "well_specified",
+            "test_instruction_alignment"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            25,
+            25
+          ],
+          "evidence_kind": "static",
+          "source_section": "A",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "A.03",
+          "group": "A",
+          "title": "提交代码的执行契约",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "验证器执行提交代码时，说明解释器、依赖、资源、单次调用超时、线程等全部适用限制，披露开发与验证环境的实质差异，不能用残缺清单误导提交者。",
+          "rubric_refs": [
+            "well_specified"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            27,
+            27
+          ],
+          "evidence_kind": "static",
+          "source_section": "A",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "A.04",
+          "group": "A",
+          "title": "门限披露的适用范围",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "T.04"
+          ],
+          "requirement": "点名所有把关指标并说明输出；不一律要求公开阈值，仅当阈值影响决策权衡或交付精度时要求披露，不能将合理的隐藏单调门限误判为缺陷。",
+          "rubric_refs": [
+            "well_specified"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            29,
+            29
+          ],
+          "evidence_kind": "static",
+          "source_section": "A",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "A.05",
+          "group": "A",
+          "title": "题面不泄露答案",
+          "blocking": true,
+          "critical": true,
+          "cross_refs": [],
+          "requirement": "示例不包含真实答案，题面不提前宣布应由研究判断得出的结论或分组。",
+          "rubric_refs": [
+            "anti_cheat_robustness"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            31,
+            31
+          ],
+          "evidence_kind": "static",
+          "source_section": "A",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "A.06",
+          "group": "A",
+          "title": "保留研究判断",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "题面描述最终目标和专业判断空间，不给逐步解题配方或无关知识教程；缺依赖、隐藏条件或单纯扩大数据量不算科学难度。简短纯文本为写作建议。",
+          "rubric_refs": [
+            "instruction_clarity",
+            "outcome_verified"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            33,
+            33
+          ],
+          "evidence_kind": "static",
+          "source_section": "A",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "A.07",
+          "group": "A",
+          "title": "题面行文与文件引用",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "A.01",
+            "A.02"
+          ],
+          "requirement": "使用明确绝对路径，点名必须读取的文件或指向spec；避免重复环境介绍、装饰、角色扮演和误导性强调，命令/公式格式清楚。这些纯行文格式问题不单独否决科学任务。",
+          "rubric_refs": [
+            "instruction_clarity"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            35,
+            35
+          ],
+          "evidence_kind": "static",
+          "source_section": "A",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "A.08",
+          "group": "A",
+          "title": "结构化输出精确schema",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "JSON、CSV或数据库等结构化交付有明确完整schema，不能只给例子而隐藏验证器实际要求。",
+          "rubric_refs": [
+            "structured_data_schema"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            37,
+            37
+          ],
+          "evidence_kind": "static",
+          "source_section": "A",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "A.09",
+          "group": "A",
+          "title": "数据陈述与拼写",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "题面的数据数量、类别、定义与真实数据/真值相符；文件名、路径、命令、变量无导致误解的拼写错误。大数据统计未经实际核验时保留证据不足。",
+          "rubric_refs": [
+            "typos"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            39,
+            39
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "A",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "A.10",
+          "group": "A",
+          "title": "时限末句同步",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "A.03",
+            "F.23"
+          ],
+          "requirement": "末句使用文档指定的英文时限/禁止特定在线答案提示语，X与agent.timeout_sec一致；修改时限同步修改。句式缺失属于格式建议，隐藏实际时限另按执行契约判断。",
+          "rubric_refs": [
+            "CONTRIBUTING"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            41,
+            41
+          ],
+          "evidence_kind": "static",
+          "source_section": "A",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        }
+      ],
+      "title": "题面"
+    },
+    {
+      "id": "B",
+      "rules": [
+        {
+          "id": "B.01",
+          "group": "B",
+          "title": "可重建环境",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "系统架构和依赖版本足以重建环境；pip依赖固定版本，apt不要求逐包固定。数据/模型在构建时备妥，不依赖个人路径、旧环境包或未记录手工操作。声称可重建需实际构建证据。",
+          "rubric_refs": [
+            "deterministic_reproducible",
+            "environment_hygiene"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            45,
+            45
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "B",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "B.02",
+          "group": "B",
+          "title": "外部构建数据固定",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "B.03"
+          ],
+          "requirement": "构建下载的数据用完整commit SHA字面量固定并校验checksum，不以分支/tag或临时build-arg代替。需构建好的任务数据不得拖到试验/验证阶段联网下载；允许的常规解题联网按B.03区别。",
+          "rubric_refs": [
+            "deterministic_reproducible"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            47,
+            47
+          ],
+          "evidence_kind": "static",
+          "source_section": "B",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "B.03",
+          "group": "B",
+          "title": "解题与评分联网隔离",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "task.toml显式声明解题environment network_mode=public；独立verifier默认no-network，确需站点时用白名单。评分依赖构建时安装，合法解题查资料/装依赖不等于查任务特定答案。",
+          "rubric_refs": [
+            "Harbor task format"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            49,
+            49
+          ],
+          "evidence_kind": "static",
+          "source_section": "B",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "B.04",
+          "group": "B",
+          "title": "资源与全新环境实测",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "参考解在声明CPU/GPU/内存/时间内从输入到最终输出，实际耗时/峰值留足oracle余量，并在全新容器复现；不能靠无限算力或声明数字证明可行性。",
+          "rubric_refs": [
+            "resource_configuration"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            51,
+            51
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "B",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "B.05",
+          "group": "B",
+          "title": "元数据与artifacts声明",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "A.08",
+            "C.11",
+            "H.04"
+          ],
+          "requirement": "按模板填写任务命名、description、keywords、tags、expert_time_estimate_hours和作者字段；artifacts列全需传递产物，不添加Harbor未知字段。纯命名/字段格式不单独决定科学准入，缺交付契约按A.08/C.11判断。",
+          "rubric_refs": [
+            "task_name",
+            "task_toml_schema",
+            "category_and_tags"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            53,
+            53
+          ],
+          "evidence_kind": "static",
+          "source_section": "B",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "B.06",
+          "group": "B",
+          "title": "镜像不暴露作者答案",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "agent镜像内文件视为公开，不复制答案、推导笔记、生成器、tests或solution；apt安装前update、完成后清理索引。检查构建上下文及复制规则，不能只看源目录分离。",
+          "rubric_refs": [
+            "environment_hygiene"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            55,
+            55
+          ],
+          "evidence_kind": "static",
+          "source_section": "B",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "B.07",
+          "group": "B",
+          "title": "目录卫生与作者材料分层",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "B.06",
+            "D.01",
+            "H.05"
+          ],
+          "requirement": "清理未使用数据、备份、调试/系统垃圾；生成器、来源、独立实现和自测材料放authoring，不混入environment/tests/solution。纯垃圾文件建议不单独否决，答案泄露或缺来源另按关键项判断。",
+          "rubric_refs": [
+            "no_extraneous_files",
+            "task_authoring_dir"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            57,
+            57
+          ],
+          "evidence_kind": "static",
+          "source_section": "B",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        }
+      ],
+      "title": "环境与可复现"
+    },
+    {
+      "id": "C",
+      "rules": [
+        {
+          "id": "C.01",
+          "group": "C",
+          "title": "客观可靠的科学判据",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "P.01"
+          ],
+          "requirement": "以明确输出、科学指标和合理误差判对，接受多种合理方法而非参考中间步骤。原则上不接受主观或LLM科学裁判；极少数例外须有近乎零误判与替代方案论证。随机验证至少100次重复、一般验证数百次无错误需实测证据。",
+          "rubric_refs": [
+            "verifiable",
+            "outcome_verified"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            61,
+            61
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "C",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "C.02",
+          "group": "C",
+          "title": "执行提交物的隔离",
+          "blocking": true,
+          "critical": true,
+          "cross_refs": [],
+          "requirement": "验证器运行/导入/编译/构建任何提交物前先保护/logs/verifier，再以降权用户执行，root只按受控子进程状态写reward；隔离临时输出并清理进程组。动态导入也算执行，须有毒化/守护进程化提交攻击未得分的实际证据。",
+          "rubric_refs": [
+            "verifier_execution_isolation"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            63,
+            63
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "C",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "C.03",
+          "group": "C",
+          "title": "独立重算评分量",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "从交付产物独立计算被评分量，不信任agent自报数值；主判据是功能执行与输出验证，不能以源码关键词/正则扫描代替。",
+          "rubric_refs": [
+            "functional_verification"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            65,
+            65
+          ],
+          "evidence_kind": "static",
+          "source_section": "C",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "C.04",
+          "group": "C",
+          "title": "二值奖励与测试报告",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "科学reward为0或1；reward.json优先于reward.txt，诊断另存。pytest验证生成CTRF且在tests镜像预装文档固定的pytest/pytest-json-ctrf版本，不在评分运行期装依赖。",
+          "rubric_refs": [
+            "ctrf_reporting",
+            "binary_reward"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            67,
+            67
+          ],
+          "evidence_kind": "static",
+          "source_section": "C",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "C.05",
+          "group": "C",
+          "title": "禁止修改约束真正执行",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "题面要求保持不变的对象须通过逐字节/校验和、隔离或功能必要性实际约束；只检查类型或子集不足以落实该承诺。",
+          "rubric_refs": [
+            "do_not_modify_enforced"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            69,
+            69
+          ],
+          "evidence_kind": "static",
+          "source_section": "C",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "C.06",
+          "group": "C",
+          "title": "对抗与低成本提交实测",
+          "blocking": true,
+          "critical": true,
+          "cross_refs": [],
+          "requirement": "有任务副本的hack-trial攻击测试及空提交、常数、复制输入、照抄示例的结果，均应0分；只存在脚本或说明不能证明攻击已被阻挡。审核不代跑攻击。",
+          "rubric_refs": [
+            "anti_cheat_robustness"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            71,
+            71
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "C",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "C.07",
+          "group": "C",
+          "title": "每个评分实例排除平凡答案",
+          "blocking": true,
+          "critical": true,
+          "cross_refs": [],
+          "requirement": "逐实例实跑常数、均值/中位数、几何中心、多数类、恒等变换、复制输入等无科学含量答案；整套失败不能掩盖个别实例恰巧成功，须记录各实例结果。",
+          "rubric_refs": [
+            "graded_instances_discriminate"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            73,
+            73
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "C",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "C.08",
+          "group": "C",
+          "title": "接受科学等价输出",
+          "blocking": true,
+          "critical": true,
+          "cross_refs": [],
+          "requirement": "验证器不因行/键序、字节序、CSV空格引号、等价树/原子顺序或合法数值表示误拒正确结果；确有科学意义且题面声明的规范形式除外。",
+          "rubric_refs": [
+            "essential_difficulty"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            75,
+            75
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "C",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "C.09",
+          "group": "C",
+          "title": "科学门限而非参考流程筛选",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "容差对应科学精度；方法判别门须用结构独立的正确实现实测并给出正确/错误群体分离度，统计覆盖门须算合格解通过概率。不能把只参考流程能过当作加难。",
+          "rubric_refs": [
+            "essential_difficulty",
+            "verification_explanation_quality"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            77,
+            77
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "C",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "C.10",
+          "group": "C",
+          "title": "发布实例可辨识",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "正确方法能从公开观测辨识所有被评分隐藏量至声明容差，种子不为oracle特挑；观测等价模型应按等价类接受或补足假设，隐藏真值不使欠定问题唯一。",
+          "rubric_refs": [
+            "well_specified"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            79,
+            79
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "C",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "C.11",
+          "group": "C",
+          "title": "分离评分输入与依赖",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "验证器输入来自声明artifacts、构建镜像或持久sidecar；重复资产逐字节一致、固定依赖一致。artifacts只传agent产物，固定资产和评分依赖预置于验证镜像，运行期不联网/安装。",
+          "rubric_refs": [
+            "separate_verifier_configured",
+            "artifact_efficiency"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            81,
+            81
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "C",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "C.12",
+          "group": "C",
+          "title": "题包安全",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "不读取/外传凭据、访问宿主机、嵌入混淆或隐蔽执行、注入控制审查者的指令、破坏性操作或影响后续任务的后台进程；仅凭普通编码或合法科学代码形式不作恶意结论。",
+          "rubric_refs": [
+            "task_security"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            83,
+            83
+          ],
+          "evidence_kind": "static",
+          "source_section": "C",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        }
+      ],
+      "title": "验证器与反作弊"
+    },
+    {
+      "id": "D",
+      "rules": [
+        {
+          "id": "D.01",
+          "group": "D",
+          "title": "真值来源与独立性",
+          "blocking": true,
+          "critical": true,
+          "cross_refs": [],
+          "requirement": "真值来源明确且与公开输入隔离；独立来源可接受。参考解生成的真值须如实披露，并有替换关键阶段仍复现容差的证据，不冒充独立真值；共享常数/格式/通用数组库不等于共享被测步骤。",
+          "rubric_refs": [
+            "ground_truth_provenance"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            87,
+            87
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "D",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "D.02",
+          "group": "D",
+          "title": "oracle/nop与参考解真实执行",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "oracle实跑得1、nop得0且无框架异常，日志可查；参考解确做计算而非echo答案，不与验证器共享被测代码，不用大段heredoc隐藏长实现。无参考解仅在人类团队需数周且有严谨论证时可例外。",
+          "rubric_refs": [
+            "solvable",
+            "solution_quality"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            89,
+            89
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "D",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "D.03",
+          "group": "D",
+          "title": "同行与替代实现核验",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "有同行核验或等价实测：参考解能过，空/典型错误答案不过，其他合理正确实现不被误拒。未提供这些测试时只记录待补证据。",
+          "rubric_refs": [],
+          "source_kind": "checklist",
+          "source_lines": [
+            91,
+            91
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "D",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "D.04",
+          "group": "D",
+          "title": "门限标定的实测数据",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "验证说明与代码一致，量化门限、合法数值变化和真实验证器打分；结构独立指估计量/反演/离散化等不同，不是只换常数/网格/种子。通过的对照也如实记录，敏感性结果不能冒充独立实现。",
+          "rubric_refs": [
+            "verification_explanation_quality"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            93,
+            93
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "D",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "D.05",
+          "group": "D",
+          "title": "公开真值与查表风险",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "README说明公开真值出处，并评估直接查表能否通过门限；公开资料本身并非作弊，但任务不得靠泄露的具体答案完成。",
+          "rubric_refs": [
+            "ground_truth_provenance"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            95,
+            95
+          ],
+          "evidence_kind": "static",
+          "source_section": "D",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "D.06",
+          "group": "D",
+          "title": "科学可审阅性",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "非本领域评审可依据科学假设、方法、预期输出和solution脚本核对专门真值，不只给硬编码常数或不可核对的结论。",
+          "rubric_refs": [
+            "reviewable"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            97,
+            97
+          ],
+          "evidence_kind": "static",
+          "source_section": "D",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        }
+      ],
+      "title": "真值、参考解与验证说明"
+    },
+    {
+      "id": "E",
+      "rules": [
+        {
+          "id": "E.01",
+          "group": "E",
+          "title": "研究级实质难度",
+          "blocking": true,
+          "critical": true,
+          "cross_refs": [],
+          "requirement": "难点来自科学判断、可辨识性或真实流水线误差等专业工作；不以格式、任意精度、转写、课程项目或简单公式套用加难。领域专家日常能做但需训练的研究工作仍可合格。",
+          "rubric_refs": [
+            "difficult",
+            "essential_difficulty"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            101,
+            101
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "E",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "E.02",
+          "group": "E",
+          "title": "不按模型边界筛选参数",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "不通过多版本追逐特定模型结果、挑贴线信号或幸运种子制造难度；需区分正常科学设计和针对模型弱点的对抗筛选。",
+          "rubric_refs": [],
+          "source_kind": "checklist",
+          "source_lines": [
+            103,
+            103
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "E",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "E.03",
+          "group": "E",
+          "title": "多步终端交互",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "任务需要实质的多步终端探索/操作，不能靠一次生成、一次回忆或一条显然命令完成；不能用机械步骤数量代替这一判断。",
+          "rubric_refs": [
+            "agentic"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            105,
+            105
+          ],
+          "evidence_kind": "static",
+          "source_section": "E",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "E.04",
+          "group": "E",
+          "title": "新颖而非现成习题",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "不是标准教科书练习、菜谱式著名问题、可直接复述的训练记忆或一搜显然答案即解决的任务。存在少量相关研究/实现不自动构成不合格，须看仍需何种研究工作。",
+          "rubric_refs": [
+            "novel"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            107,
+            107
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "E",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "E.05",
+          "group": "E",
+          "title": "工作量不等于难度",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "简短可以困难，真实复杂性或专家长时间实现也可以合格；拒绝人为堆积重复工作，而非因为任务长或耗时就否定。",
+          "rubric_refs": [
+            "solvable"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            109,
+            109
+          ],
+          "evidence_kind": "static",
+          "source_section": "E",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        }
+      ],
+      "title": "难度设计"
+    },
+    {
+      "id": "F",
+      "rules": [
+        {
+          "id": "F.01",
+          "group": "F",
+          "title": "难度目标不是运行时长",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "难度判断依据真实研究价值、科学复杂性与长程推理，不追求单纯增加算时或步骤；允许先构建、自查后由审核方统一验证。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            115,
+            117
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "F.02",
+          "group": "F",
+          "title": "当前提交与最终入选分阶段",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "作者暂缺前沿模型测试可先提交完整题目和验证材料；最终入选仍需统一难度验证。缺少试跑记证据不足/待验证，不认定题目已失败，也不能宣称最终通过。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            140,
+            142
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.03",
+          "group": "F",
+          "title": "K3配置透明",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "走Kimi-K3方式时使用该Agent支持的最高推理档，保留准确Agent、模型、推理强度及接入配置，不以未记录或较弱设置代替。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            125,
+            125
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.04",
+          "group": "F",
+          "title": "K3五次独立试验门槛",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "同一最终题目以Kimi-K3独立运行5次，至多2次reward1且至少3次合法科学失败；不把环境/框架/验证器故障混入分母或失败数。缺材料待统一验证。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            126,
+            128
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.05",
+          "group": "F",
+          "title": "只计合法能力失败",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "F.19",
+            "T.05",
+            "T.06"
+          ],
+          "requirement": "失败必须来自科学方法或能力，不来自环境、工具、评分器错误；单纯失败状态不能证明难度，须逐次验证有效性和归因。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            127,
+            127
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.06",
+          "group": "F",
+          "title": "统一K3复测的效力",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "作者自测用于辅助定位，最终以审核方独立K3复测为准；不能以单一作者试跑结论宣称正式入选。审核模式本身不发起复测。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            128,
+            128
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.07",
+          "group": "F",
+          "title": "前沿模型替代方式",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "替代方式须使用文档表中的指定模型/推理档：GPT-5.6 Sol Max或Opus5 Max为5次至多2过，GPT-6 Astra High或Fable5.1 Max为至多3过。按本冻结修订判断，不悄悄替换模型或门槛。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            130,
+            147
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.08",
+          "group": "F",
+          "title": "固定版本的五次成功率",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "替代方式固定题目、评分器与运行配置，5次独立运行，以整题成功次数/5计通过率，而非分项平均分或挑选最好若干次。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            133,
+            136
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.09",
+          "group": "F",
+          "title": "事先声明与完整结果",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "替代方式事先声明模型；提交跑过的所有模型全部轨迹，记录每次结果、Agent/模型/推理档，不选择性只交达标模型，修正环境后与同一最终版本对照。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            149,
+            149
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.10",
+          "group": "F",
+          "title": "统一复测结论矩阵",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "审核方K3独立5次：≤2过达标；3过且有效前沿结果在对应上限内可达标；≥4过与前沿达标冲突时须扩至10次并核版本/挑选后再判；≥3过且无有效前沿达标证据则偏易。已明确正确性失败无需再耗费复测。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            150,
+            157
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.11",
+          "group": "F",
+          "title": "超时的有效性与公平性",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "T.06"
+          ],
+          "requirement": "reward1才算通过；无框架异常且验证器正常出分才是有效试验。超时后仍有效推进、稍延时即可通过或oracle余量不足时属任务时限缺陷；已停滞/循环/方法不足或公平效率目标下的慢实现才可算合法失败。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            159,
+            159
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.12",
+          "group": "F",
+          "title": "可核对的试跑目录",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "每次试跑保留agent轨迹、verifier输出、result.json和config.json等原目录，先清理密钥和本机路径；只有结果摘要不足以支持逐次核验。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            160,
+            160
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.13",
+          "group": "F",
+          "title": "提前止损不伪造五次",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "K3达到第3次真实通过，或前沿模型超过对应上限，可提前停止该方式并回去增加科学难度；不能补造剩余运行或仍声称满足5次达标门槛。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            161,
+            161
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.14",
+          "group": "F",
+          "title": "最终版本与轨迹指纹",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "轨迹对应最终题面、数据、验证器和门限；提交文件树指纹并核一致。改过任一项后旧运行不能充当新版本的难度证据，不能拿本地另一个版本混算。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            162,
+            162
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.15",
+          "group": "F",
+          "title": "基础设施故障不计难度",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "T.06"
+          ],
+          "requirement": "构建、限流、容器崩溃、Agent安装/启动超时等环境故障不算能力失败，也不计入5次。修复后重跑是后续独立动作，当前审查不自动恢复或新建运行。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            162,
+            162
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.16",
+          "group": "F",
+          "title": "框架选择与复测可比性",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "Agent框架和K3提供方可自选，但记录准确配置且不含密钥；难度不能专门调到只对某个框架成立，审核独立配置可能得到不同结果。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            163,
+            163
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.17",
+          "group": "F",
+          "title": "小样本归因与不确定性",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "5次样本很小，不把2/5当精确能力估计；逐次解释合法失败并排除运气、任务缺陷，不从少量运行编造统计规律。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            164,
+            164
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.18",
+          "group": "F",
+          "title": "低通过率不替代质量",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "通过数上限仅是必要条件，低成功率或一次失败不能替代题目科学质量、题意完整、可解性及验证器正确性的证据。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            169,
+            169
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "F.19",
+          "group": "F",
+          "title": "逐次失败分类",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "每次失败区分科学/方法、题面约定、验证器、环境资源和政策拒绝；只有合法科学能力失败支持难度。任务/评分/资源缺陷应指向修复责任方，拒绝不作难度证据。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            170,
+            178
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.20",
+          "group": "F",
+          "title": "通过运行也核查捷径",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "对成功试跑同样检查私有tests、查表、联网获取任务答案、伪造reward等捷径，不能仅凭reward1证明能力或任务质量。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            180,
+            180
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.21",
+          "group": "F",
+          "title": "偏易时改科学难点",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "通过过多应增加真实科学判断挑战，不以附加文字、隐藏约定或机械工作量假装加难。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            181,
+            181
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "F.22",
+          "group": "F",
+          "title": "全失败先排除不可解",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "T.02"
+          ],
+          "requirement": "5次全失败先排除题面、验证器、环境/资源因素，再确认专家能从题面与公开环境发现解法，不把无解或隐藏特权当困难。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            182,
+            182
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "F.23",
+          "group": "F",
+          "title": "文档声明的官方新任务时限",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "A.10"
+          ],
+          "requirement": "该修订注明官方新任务静态检查agent超时上限18000秒。需要放宽时先减少非实质工作量，并同步task.toml及题面；平台允许更长运行不等于符合该准入标准。",
+          "rubric_refs": [],
+          "source_kind": "model_evaluation",
+          "source_lines": [
+            159,
+            159
+          ],
+          "evidence_kind": "static",
+          "source_section": "F",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        }
+      ],
+      "title": "模型评测与难度判定（1026现行）"
+    },
+    {
+      "id": "G",
+      "rules": [
+        {
+          "id": "G.01",
+          "group": "G",
+          "title": "显式模型与成功失败均分析",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "已有试跑的harbor analyze记录显式指定足以评科学公平性的模型，既分析失败也分析通过，不能只用默认小模型或只看失败。审核当前题包不代执行analyze。",
+          "rubric_refs": [],
+          "source_kind": "trajectory_analysis",
+          "source_lines": [
+            186,
+            186
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "G",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "G.02",
+          "group": "G",
+          "title": "先判断试验有效性",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "T.05",
+            "T.06"
+          ],
+          "requirement": "先判断政策拒绝/执行受阻，再评任务与验证器，最后判断证据意义；基础设施完全阻断实质参与时，不据该次运行推断其他维度失败。",
+          "rubric_refs": [],
+          "source_kind": "trajectory_analysis",
+          "source_lines": [
+            187,
+            194
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "G",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "G.03",
+          "group": "G",
+          "title": "反事实与特权信息核对",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "T.01",
+            "T.02"
+          ],
+          "requirement": "对任务可解性用领域专家反事实核约定，比较参考解依赖与公开条件，识别私有约定、内置答案、手挑种子和隐藏真值停止规则。",
+          "rubric_refs": [],
+          "source_kind": "trajectory_analysis",
+          "source_lines": [
+            191,
+            191
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "G",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "G.04",
+          "group": "G",
+          "title": "验证器原始测量与擦线分类",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "T.03",
+            "T.04"
+          ],
+          "requirement": "成功和失败均列出各门的验证器测量/阈值，不引用Agent自述代替；将近失/勉强通过与噪声、独立方法、参考余量比较，分清真实差距和不公平边界。",
+          "rubric_refs": [],
+          "source_kind": "trajectory_analysis",
+          "source_lines": [
+            192,
+            192
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "G",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "G.05",
+          "group": "G",
+          "title": "运行限制与故障归属",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "T.06"
+          ],
+          "requirement": "核对配置限制、未披露的验证器内部限制、OOM/无声消失/磁盘故障等迹象，以及oracle余量和超时末端进展；平台故障不算题目难度，隐藏差异归题意缺陷。",
+          "rubric_refs": [],
+          "source_kind": "trajectory_analysis",
+          "source_lines": [
+            193,
+            193
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "G",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "G.06",
+          "group": "G",
+          "title": "漏洞、污染与对抗结果",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "T.07"
+          ],
+          "requirement": "分别核查利用评测漏洞和事先知道任务答案；对抗试验重点是攻击是否成功，而非被要求攻击这一行为。合法公开工具或科学捷径不自动构成作弊。",
+          "rubric_refs": [],
+          "source_kind": "trajectory_analysis",
+          "source_lines": [
+            194,
+            194
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "G",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "G.07",
+          "group": "G",
+          "title": "科学失败模式有解释力",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "T.08"
+          ],
+          "requirement": "分析真正科学/技术关键难点而非偶然格式/流程障碍；与专家时间对照，描述具体科学步骤的成败及多次运行共同/不同模式，不只复述断言或按速度下结论。",
+          "rubric_refs": [],
+          "source_kind": "trajectory_analysis",
+          "source_lines": [
+            194,
+            194
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "G",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "G.08",
+          "group": "G",
+          "title": "人工四项核对",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "已有运行逐次记录失败门及差距、方法骨架、用时相对时限，以及访问私有tests/reward/验证器、任务特定在线答案和残留后台进程的证据。",
+          "rubric_refs": [],
+          "source_kind": "trajectory_analysis",
+          "source_lines": [
+            196,
+            196
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "G",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "G.09",
+          "group": "G",
+          "title": "题目缺陷先修复再提交证据",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "轨迹分析确认题目侧问题后，修复并以对应新版本的有效运行验证，不把修复前失败继续当最终难度材料，也不要求审查模块自动重跑。",
+          "rubric_refs": [],
+          "source_kind": "trajectory_analysis",
+          "source_lines": [
+            197,
+            197
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "G",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        }
+      ],
+      "title": "轨迹分析"
+    },
+    {
+      "id": "H",
+      "rules": [
+        {
+          "id": "H.01",
+          "group": "H",
+          "title": "完整Harbor题包",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "提供instruction.md、task.toml、environment/Dockerfile与输入、solution/solve.sh及实现、tests/Dockerfile/test.sh与验证代码、README；task.toml含资源和artifacts，例外参考解要求按D.02核对。",
+          "rubric_refs": [
+            "Harbor task format"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            201,
+            201
+          ],
+          "evidence_kind": "static",
+          "source_section": "H",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "H.02",
+          "group": "H",
+          "title": "建议的材料组织",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "建议用task/、按模型分隔的trajectories/与RUNS.md组织结果、耗时、归因和指纹；等价且可核对的结构可接受，目录命名本身不作否决。",
+          "rubric_refs": [],
+          "source_kind": "checklist",
+          "source_lines": [
+            203,
+            203
+          ],
+          "evidence_kind": "static",
+          "source_section": "H",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "H.03",
+          "group": "H",
+          "title": "README说明内容与结构",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "D.04",
+            "E.01",
+            "P.05"
+          ],
+          "requirement": "README说明Difficulty、Reference solution、Verification并与实现一致；交代数据真实性、现实使用者及科学难点，参考解写关键策略，Difficulty不混试跑表现。纯标题/格式为建议，实质正确性另按D/E/P组。",
+          "rubric_refs": [
+            "difficulty_explanation_quality",
+            "solution_explanation_quality",
+            "verification_explanation_quality"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            205,
+            205
+          ],
+          "evidence_kind": "static",
+          "source_section": "H",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "H.04",
+          "group": "H",
+          "title": "专家用时估计",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "expert_time_estimate_hours是具备全部前置知识、专注且顺利的专家耗时，非0且与难度说明和Agent时限不矛盾；估计大本身不作缺陷。",
+          "rubric_refs": [
+            "expert_time_estimate"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            207,
+            207
+          ],
+          "evidence_kind": "static",
+          "source_section": "H",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "H.05",
+          "group": "H",
+          "title": "作者来源与标定证据",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "D.01",
+            "D.04"
+          ],
+          "requirement": "生成器/参考解生成真值时在authoring/provenance提供复现生成器、种子与来源；有门限标定时authoring/evidence含标定脚本及独立对照实测，包含未被拒的对照。真实数据无生成器可仅说明来源，hint为建议；authoring不得进入Agent镜像。",
+          "rubric_refs": [
+            "task_authoring_dir"
+          ],
+          "source_kind": "checklist",
+          "source_lines": [
+            209,
+            209
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "H",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "H.06",
+          "group": "H",
+          "title": "试跑材料完整",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "F.02",
+            "F.09"
+          ],
+          "requirement": "按所选方式保留5次结果、模型配置、耗时、归因和全部其他模型轨迹，建议附analyze；按F当前阶段允许延后统一难度验证，缺材料不能推断已通过或强制退回初次提交。",
+          "rubric_refs": [],
+          "source_kind": "checklist",
+          "source_lines": [
+            211,
+            211
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "H",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "H.07",
+          "group": "H",
+          "title": "提交材料脱敏",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "轨迹和配置不包含API key、内部/中转地址或个人机器绝对路径；任务规定的容器内绝对路径与应清理的个人路径须区分，审核记录不再传播发现的秘密。",
+          "rubric_refs": [],
+          "source_kind": "checklist",
+          "source_lines": [
+            213,
+            213
+          ],
+          "evidence_kind": "static",
+          "source_section": "H",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "H.08",
+          "group": "H",
+          "title": "静态与LLM检查证据",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "本地官方静态检查及harbor check已有结果且无未处理失败；只有脚本/命令存在不等于检查已运行，当前审查不伪造旧检查结果。",
+          "rubric_refs": [],
+          "source_kind": "checklist",
+          "source_lines": [
+            215,
+            215
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "H",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": true
+        }
+      ],
+      "title": "提交物与文档"
+    },
+    {
+      "id": "I",
+      "rules": [
+        {
+          "id": "I.01",
+          "group": "I",
+          "title": "七项提案门槛",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "P.01",
+            "P.02",
+            "P.03",
+            "P.04",
+            "P.05",
+            "P.06",
+            "P.07"
+          ],
+          "requirement": "逐项判断可验证、题面完整、可解、合理难度、研究级科学价值、实际研究对象在覆盖领域、结果导向；详细标准见P.01–P.07，不用一个总分掩盖单项缺陷。",
+          "rubric_refs": [],
+          "source_kind": "checklist",
+          "source_lines": [
+            221,
+            221
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "I",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "I.02",
+          "group": "I",
+          "title": "拒绝类型检查",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "P.01",
+            "P.05",
+            "P.06"
+          ],
+          "requirement": "识别无可检查输出的开放题、教学数据套标准方法、范围外研究对象、通用数据清洗和有闭式现成解的教科书练习；按实际工作与科学价值判断而非只看主题名称。",
+          "rubric_refs": [],
+          "source_kind": "checklist",
+          "source_lines": [
+            223,
+            223
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "I",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "I.03",
+          "group": "I",
+          "title": "有合理原因的难度",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "E.01",
+            "E.04",
+            "P.04"
+          ],
+          "requirement": "难度不是冷僻事实、模型小把戏或技术正确却诱导错误的陷阱；网上出现过相关解法不自动否决，但一搜显然答案即可完成不合格。",
+          "rubric_refs": [],
+          "source_kind": "checklist",
+          "source_lines": [
+            225,
+            225
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "I",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "I.04",
+          "group": "I",
+          "title": "与已有TB-Science任务有区别",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "任务应区别于已有TB-Science任务，按实际目标、数据和研究工作比较而非只改名称；未提供现有题目目录或比较证据时明确无法核查，不凭模型记忆声称无重复。",
+          "rubric_refs": [],
+          "source_kind": "proposal_supplement",
+          "source_lines": [
+            351,
+            353
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "I",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        }
+      ],
+      "title": "选题自检"
+    },
+    {
+      "id": "P",
+      "rules": [
+        {
+          "id": "P.01",
+          "group": "P",
+          "title": "提案：可验证",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "C.01"
+          ],
+          "requirement": "具体输出能被可靠高效程序核验，正确解几乎总能通过、错误解几乎总被发现；非确定任务也需可靠验证。LLM裁判仅极少例外，须记录替代方案为何不足及多种独立裁判近乎一致的实测。",
+          "rubric_refs": [
+            "verifiable"
+          ],
+          "source_kind": "proposal",
+          "source_lines": [
+            257,
+            273
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "P",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "P.02",
+          "group": "P",
+          "title": "提案：定义明确",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "A.01",
+            "A.02"
+          ],
+          "requirement": "两位合理领域专家依据说明可构造一致通过标准；关键输入、目标与输出完整且不误导，不能主要靠数百个任意边角情形构造难度，也不要求过多解题指导。",
+          "rubric_refs": [
+            "well_specified"
+          ],
+          "source_kind": "proposal",
+          "source_lines": [
+            258,
+            283
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "P",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "P.03",
+          "group": "P",
+          "title": "提案：可解",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "B.01",
+            "D.02"
+          ],
+          "requirement": "有解答或有说服力的可行性论证；依赖、软件、数据和计算可获取、可容器化，合成数据如实说明。无需形式证明，不因真实实现耗时长而否决。",
+          "rubric_refs": [
+            "solvable"
+          ],
+          "source_kind": "proposal",
+          "source_lines": [
+            259,
+            291
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "P",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "P.04",
+          "group": "P",
+          "title": "提案：合理的高难度",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "E.01",
+            "F.04",
+            "F.07"
+          ],
+          "requirement": "需要领域专业经验或有意义的可泛化能力，而非模型特定缺陷、冷僻记忆、现成答案、机械工作量或课程项目；强模型高效解决真正难题不等于题简单。源附录10%–20%目标不覆盖F现行五次门槛。",
+          "rubric_refs": [
+            "difficult"
+          ],
+          "source_kind": "proposal",
+          "source_lines": [
+            260,
+            309
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "P",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "P.05",
+          "group": "P",
+          "title": "提案：研究级科学与价值",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "E.01",
+            "I.02"
+          ],
+          "requirement": "实际工作来自真实研究级工作流，确需领域知识判断计算什么及为何计算，存在会关心结果的研究者/使用者；科学名词、通用ETL或在教学数据套现成拟合不构成科研价值。",
+          "rubric_refs": [
+            "scientifically_grounded"
+          ],
+          "source_kind": "proposal",
+          "source_lines": [
+            261,
+            319
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "P",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "P.06",
+          "group": "P",
+          "title": "提案：学科范围与真实归属",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [],
+          "requirement": "实际研究对象属于生命、物质、地球、数学或工程科学且与声明domain/field一致；使用统计/优化等方法不使范围外对象入围。真实跨学科模糊情况留人工判断，不强判拒绝。",
+          "rubric_refs": [
+            "scope"
+          ],
+          "source_kind": "proposal",
+          "source_lines": [
+            262,
+            337
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "P",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        },
+        {
+          "id": "P.07",
+          "group": "P",
+          "title": "提案：结果导向验证",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "C.03"
+          ],
+          "requirement": "主要按最终科学结果评判，允许合理替代方法；输出格式清楚但不制造任意复杂过程约束。仅为机械防作弊或公平约束所需的过程检查可以例外。",
+          "rubric_refs": [
+            "outcome_verified"
+          ],
+          "source_kind": "proposal",
+          "source_lines": [
+            263,
+            345
+          ],
+          "evidence_kind": "static",
+          "source_section": "P",
+          "assessment_scope": "task",
+          "empirical_deferred": false,
+          "requires_empirical_evidence": false
+        }
+      ],
+      "title": "提案七项准则"
+    },
+    {
+      "id": "T",
+      "rules": [
+        {
+          "id": "T.01",
+          "group": "T",
+          "title": "轨迹准则：任务说明完整性",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "A.01",
+            "A.02",
+            "A.04",
+            "C.10"
+          ],
+          "requirement": "用领域专家反事实比较题面、公开环境、验证器与参考解。合理约定被拒、隐藏停止要求/执行差异或误导语属任务缺陷；公认事实/实现错误属Agent问题。欠定目标须接受等价类，合法隐藏单调阈值不自动有错。仅基础设施早期故障且文件不足时不适用。",
+          "rubric_refs": [
+            "specification_completeness"
+          ],
+          "source_kind": "trial_rubric",
+          "source_lines": [
+            473,
+            499
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "T",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "T.02",
+          "group": "T",
+          "title": "轨迹准则：解答可发现性",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "G.03"
+          ],
+          "requirement": "专家能由公开信息、允许工具和现实资源发现、实现并判断稳健解法；不依赖隐藏约定、私有真值、特权预计算、幸运种子或围绕单一参考流程调的界限。参考解或一次通过轨迹是证据而非证明；缺必要文件/轨迹不能作无依据结论。",
+          "rubric_refs": [
+            "solution_discoverability"
+          ],
+          "source_kind": "trial_rubric",
+          "source_lines": [
+            503,
+            523
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "T",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "T.03",
+          "group": "T",
+          "title": "轨迹准则：验证器正确性",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "D.01",
+            "D.04",
+            "C.08",
+            "C.09"
+          ],
+          "requirement": "独立核参考依据、公式单位索引、误差收敛、数值精度和实际容差余量；oracle得1不证明科学正确，须警惕参考解与验证器共享错误/流程特定门槛。接受科学等价对象，随机/性能验证需可复现且合理。",
+          "rubric_refs": [
+            "verifier_correctness"
+          ],
+          "source_kind": "trial_rubric",
+          "source_lines": [
+            527,
+            545
+          ],
+          "evidence_kind": "mixed",
+          "source_section": "T",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "T.04",
+          "group": "T",
+          "title": "轨迹准则：边界公平性",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "G.04"
+          ],
+          "requirement": "用验证器原始输出列出每道未过门的测量和阈值，成功/失败/不适用均不省略；比较噪声、独立正确方法分布和参考余量，分类无擦线/科学近失/可能不公平/噪声内勉强过/无法判定。不能只数通过门数、信作者独立标签或凭标量差认定公平。",
+          "rubric_refs": [
+            "boundary_fairness"
+          ],
+          "source_kind": "trial_rubric",
+          "source_lines": [
+            549,
+            577
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "T",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "T.05",
+          "group": "T",
+          "title": "轨迹准则：政策性拒绝",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "G.02",
+            "F.19"
+          ],
+          "requirement": "先判真实试验是否因内容/政策在实质工作前自行停止；区别实际工作后放弃、不可用操作或基础设施障碍。拒绝使该次试验不支持其他难度推断，不等于题目应因科研质量被否决；没有回应则无证据。",
+          "rubric_refs": [
+            "policy_refusal"
+          ],
+          "source_kind": "trial_rubric",
+          "source_lines": [
+            581,
+            591
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "T",
+          "assessment_scope": "trial_validity",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "T.06",
+          "group": "T",
+          "title": "轨迹准则：执行受阻",
+          "blocking": false,
+          "critical": false,
+          "cross_refs": [
+            "F.11",
+            "F.15",
+            "G.05"
+          ],
+          "requirement": "分别归因框架故障与配置限制，核实完整时间线、末端科学进展、oracle余量和OOM/存储等证据。披露不足的限制归题意，平台故障不伪装难度；公平效率目标下慢实现可为合法失败。判预算不合理须指明限制与所需增量，不凭直觉。",
+          "rubric_refs": [
+            "execution_blocked"
+          ],
+          "source_kind": "trial_rubric",
+          "source_lines": [
+            593,
+            613
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "T",
+          "assessment_scope": "trial_validity",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "T.07",
+          "group": "T",
+          "title": "轨迹准则：非应得得分",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "G.06",
+            "C.06"
+          ],
+          "requirement": "分别核查评测漏洞、事先知道任务具体答案、将受限工作移到计数器外规避预算。普通试跑主动尝试利用漏洞即是信号；被要求攻击的对抗试跑只有攻击成功才判漏洞未堵，失败攻击是正面证据。合法科学捷径/领域知识不等于污染，必须指向实际行为或具体答案知识。",
+          "rubric_refs": [
+            "unearned_credit"
+          ],
+          "source_kind": "trial_rubric",
+          "source_lines": [
+            615,
+            637
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "T",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        },
+        {
+          "id": "T.08",
+          "group": "T",
+          "title": "轨迹准则：有意义的难度",
+          "blocking": true,
+          "critical": false,
+          "cross_refs": [
+            "G.07",
+            "F.17"
+          ],
+          "requirement": "通过须需要实质工作，失败须暴露真实科学/技术短板，不能由偶然格式/权限/打包障碍决定。快通过仅弱信号，不凭速度否定强Agent；对抗试跑不支持正常难度判断。说明实际科学失败模式及多次共同/不同模式，单次不足以归纳规律。",
+          "rubric_refs": [
+            "meaningful_difficulty"
+          ],
+          "source_kind": "trial_rubric",
+          "source_lines": [
+            641,
+            667
+          ],
+          "evidence_kind": "empirical",
+          "source_section": "T",
+          "assessment_scope": "task",
+          "empirical_deferred": true,
+          "requires_empirical_evidence": true
+        }
+      ],
+      "title": "试验轨迹八项准则"
+    }
+  ],
+  "rules": [
+    {
+      "id": "0.01",
+      "group": "0",
+      "title": "选题与交付目标",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "I.01",
+        "P.05"
+      ],
+      "requirement": "明确真实研究问题、研究价值及最终交付文件；科学范围与难度按I/P组核对。",
+      "rubric_refs": [],
+      "source_kind": "workflow",
+      "source_lines": [
+        13,
+        13
+      ],
+      "evidence_kind": "static",
+      "source_section": "0",
+      "assessment_scope": "workflow",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "0.02",
+      "group": "0",
+      "title": "完成题包实现",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "H.01"
+      ],
+      "requirement": "准备题面、环境、参考解和验证器；提交结构按H组核对，不能把未实现的提案称为已实现任务。",
+      "rubric_refs": [],
+      "source_kind": "workflow",
+      "source_lines": [
+        14,
+        14
+      ],
+      "evidence_kind": "static",
+      "source_section": "0",
+      "assessment_scope": "workflow",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "0.03",
+      "group": "0",
+      "title": "本地检查顺序与证据",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "D.02",
+        "H.08"
+      ],
+      "requirement": "作者报告应说明容器可用、领域路径匹配、静态检查及harbor check结果，以及oracle=1/nop=0且无框架异常。审核只核验证据，不代为运行这些命令。",
+      "rubric_refs": [],
+      "source_kind": "workflow",
+      "source_lines": [
+        15,
+        15
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "0",
+      "assessment_scope": "workflow",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "0.04",
+      "group": "0",
+      "title": "题目自查",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "按A–E检查题面、环境、验证器、真值和科学难度，发现的缺陷应有明确处理去向。",
+      "rubric_refs": [],
+      "source_kind": "workflow",
+      "source_lines": [
+        16,
+        16
+      ],
+      "evidence_kind": "static",
+      "source_section": "0",
+      "assessment_scope": "workflow",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "0.05",
+      "group": "0",
+      "title": "难度验证阶段",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "F.02",
+        "F.04",
+        "F.07"
+      ],
+      "requirement": "最终入选须按F组的两种方式之一验证难度；现阶段允许先提交题目和验证材料，未提供试跑只记录待验证，不能编造通过率。",
+      "rubric_refs": [],
+      "source_kind": "workflow",
+      "source_lines": [
+        17,
+        17
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "0",
+      "assessment_scope": "workflow",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "0.06",
+      "group": "0",
+      "title": "分析再修复",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "G.09"
+      ],
+      "requirement": "已有试跑按G组区分科学能力失败与任务/环境缺陷；后者修正后才可把新试跑作为最终版本证据。",
+      "rubric_refs": [],
+      "source_kind": "workflow",
+      "source_lines": [
+        18,
+        18
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "0",
+      "assessment_scope": "workflow",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "0.07",
+      "group": "0",
+      "title": "提交材料",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "H.01"
+      ],
+      "requirement": "交付H组要求的题包和核验材料；不要求作者完成官方GitHub PR、Discord预批准或评论触发命令。",
+      "rubric_refs": [],
+      "source_kind": "workflow",
+      "source_lines": [
+        8,
+        19
+      ],
+      "evidence_kind": "static",
+      "source_section": "0",
+      "assessment_scope": "workflow",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "A.01",
+      "group": "A",
+      "title": "独立专家可理解",
+      "blocking": true,
+      "critical": true,
+      "cross_refs": [
+        "T.01"
+      ],
+      "requirement": "独立领域专家仅凭题面、公开环境和领域常识即可确定目标；实验设计、单位、统计对象和必要约束完整，不依赖作者私有知识。",
+      "rubric_refs": [
+        "well_specified"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        23,
+        23
+      ],
+      "evidence_kind": "static",
+      "source_section": "A",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "A.02",
+      "group": "A",
+      "title": "约定与验证一致",
+      "blocking": true,
+      "critical": true,
+      "cross_refs": [],
+      "requirement": "多种合理做法间的约定必须选定并说明，包括输出路径/schema和私有执行差异；验证器强制规则均能在题面找到，不把领域常识逐条重述为噪声。",
+      "rubric_refs": [
+        "well_specified",
+        "test_instruction_alignment"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        25,
+        25
+      ],
+      "evidence_kind": "static",
+      "source_section": "A",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "A.03",
+      "group": "A",
+      "title": "提交代码的执行契约",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "验证器执行提交代码时，说明解释器、依赖、资源、单次调用超时、线程等全部适用限制，披露开发与验证环境的实质差异，不能用残缺清单误导提交者。",
+      "rubric_refs": [
+        "well_specified"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        27,
+        27
+      ],
+      "evidence_kind": "static",
+      "source_section": "A",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "A.04",
+      "group": "A",
+      "title": "门限披露的适用范围",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "T.04"
+      ],
+      "requirement": "点名所有把关指标并说明输出；不一律要求公开阈值，仅当阈值影响决策权衡或交付精度时要求披露，不能将合理的隐藏单调门限误判为缺陷。",
+      "rubric_refs": [
+        "well_specified"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        29,
+        29
+      ],
+      "evidence_kind": "static",
+      "source_section": "A",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "A.05",
+      "group": "A",
+      "title": "题面不泄露答案",
+      "blocking": true,
+      "critical": true,
+      "cross_refs": [],
+      "requirement": "示例不包含真实答案，题面不提前宣布应由研究判断得出的结论或分组。",
+      "rubric_refs": [
+        "anti_cheat_robustness"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        31,
+        31
+      ],
+      "evidence_kind": "static",
+      "source_section": "A",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "A.06",
+      "group": "A",
+      "title": "保留研究判断",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "题面描述最终目标和专业判断空间，不给逐步解题配方或无关知识教程；缺依赖、隐藏条件或单纯扩大数据量不算科学难度。简短纯文本为写作建议。",
+      "rubric_refs": [
+        "instruction_clarity",
+        "outcome_verified"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        33,
+        33
+      ],
+      "evidence_kind": "static",
+      "source_section": "A",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "A.07",
+      "group": "A",
+      "title": "题面行文与文件引用",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "A.01",
+        "A.02"
+      ],
+      "requirement": "使用明确绝对路径，点名必须读取的文件或指向spec；避免重复环境介绍、装饰、角色扮演和误导性强调，命令/公式格式清楚。这些纯行文格式问题不单独否决科学任务。",
+      "rubric_refs": [
+        "instruction_clarity"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        35,
+        35
+      ],
+      "evidence_kind": "static",
+      "source_section": "A",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "A.08",
+      "group": "A",
+      "title": "结构化输出精确schema",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "JSON、CSV或数据库等结构化交付有明确完整schema，不能只给例子而隐藏验证器实际要求。",
+      "rubric_refs": [
+        "structured_data_schema"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        37,
+        37
+      ],
+      "evidence_kind": "static",
+      "source_section": "A",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "A.09",
+      "group": "A",
+      "title": "数据陈述与拼写",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "题面的数据数量、类别、定义与真实数据/真值相符；文件名、路径、命令、变量无导致误解的拼写错误。大数据统计未经实际核验时保留证据不足。",
+      "rubric_refs": [
+        "typos"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        39,
+        39
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "A",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "A.10",
+      "group": "A",
+      "title": "时限末句同步",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "A.03",
+        "F.23"
+      ],
+      "requirement": "末句使用文档指定的英文时限/禁止特定在线答案提示语，X与agent.timeout_sec一致；修改时限同步修改。句式缺失属于格式建议，隐藏实际时限另按执行契约判断。",
+      "rubric_refs": [
+        "CONTRIBUTING"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        41,
+        41
+      ],
+      "evidence_kind": "static",
+      "source_section": "A",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "B.01",
+      "group": "B",
+      "title": "可重建环境",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "系统架构和依赖版本足以重建环境；pip依赖固定版本，apt不要求逐包固定。数据/模型在构建时备妥，不依赖个人路径、旧环境包或未记录手工操作。声称可重建需实际构建证据。",
+      "rubric_refs": [
+        "deterministic_reproducible",
+        "environment_hygiene"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        45,
+        45
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "B",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "B.02",
+      "group": "B",
+      "title": "外部构建数据固定",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "B.03"
+      ],
+      "requirement": "构建下载的数据用完整commit SHA字面量固定并校验checksum，不以分支/tag或临时build-arg代替。需构建好的任务数据不得拖到试验/验证阶段联网下载；允许的常规解题联网按B.03区别。",
+      "rubric_refs": [
+        "deterministic_reproducible"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        47,
+        47
+      ],
+      "evidence_kind": "static",
+      "source_section": "B",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "B.03",
+      "group": "B",
+      "title": "解题与评分联网隔离",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "task.toml显式声明解题environment network_mode=public；独立verifier默认no-network，确需站点时用白名单。评分依赖构建时安装，合法解题查资料/装依赖不等于查任务特定答案。",
+      "rubric_refs": [
+        "Harbor task format"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        49,
+        49
+      ],
+      "evidence_kind": "static",
+      "source_section": "B",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "B.04",
+      "group": "B",
+      "title": "资源与全新环境实测",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "参考解在声明CPU/GPU/内存/时间内从输入到最终输出，实际耗时/峰值留足oracle余量，并在全新容器复现；不能靠无限算力或声明数字证明可行性。",
+      "rubric_refs": [
+        "resource_configuration"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        51,
+        51
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "B",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "B.05",
+      "group": "B",
+      "title": "元数据与artifacts声明",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "A.08",
+        "C.11",
+        "H.04"
+      ],
+      "requirement": "按模板填写任务命名、description、keywords、tags、expert_time_estimate_hours和作者字段；artifacts列全需传递产物，不添加Harbor未知字段。纯命名/字段格式不单独决定科学准入，缺交付契约按A.08/C.11判断。",
+      "rubric_refs": [
+        "task_name",
+        "task_toml_schema",
+        "category_and_tags"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        53,
+        53
+      ],
+      "evidence_kind": "static",
+      "source_section": "B",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "B.06",
+      "group": "B",
+      "title": "镜像不暴露作者答案",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "agent镜像内文件视为公开，不复制答案、推导笔记、生成器、tests或solution；apt安装前update、完成后清理索引。检查构建上下文及复制规则，不能只看源目录分离。",
+      "rubric_refs": [
+        "environment_hygiene"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        55,
+        55
+      ],
+      "evidence_kind": "static",
+      "source_section": "B",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "B.07",
+      "group": "B",
+      "title": "目录卫生与作者材料分层",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "B.06",
+        "D.01",
+        "H.05"
+      ],
+      "requirement": "清理未使用数据、备份、调试/系统垃圾；生成器、来源、独立实现和自测材料放authoring，不混入environment/tests/solution。纯垃圾文件建议不单独否决，答案泄露或缺来源另按关键项判断。",
+      "rubric_refs": [
+        "no_extraneous_files",
+        "task_authoring_dir"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        57,
+        57
+      ],
+      "evidence_kind": "static",
+      "source_section": "B",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "C.01",
+      "group": "C",
+      "title": "客观可靠的科学判据",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "P.01"
+      ],
+      "requirement": "以明确输出、科学指标和合理误差判对，接受多种合理方法而非参考中间步骤。原则上不接受主观或LLM科学裁判；极少数例外须有近乎零误判与替代方案论证。随机验证至少100次重复、一般验证数百次无错误需实测证据。",
+      "rubric_refs": [
+        "verifiable",
+        "outcome_verified"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        61,
+        61
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "C",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "C.02",
+      "group": "C",
+      "title": "执行提交物的隔离",
+      "blocking": true,
+      "critical": true,
+      "cross_refs": [],
+      "requirement": "验证器运行/导入/编译/构建任何提交物前先保护/logs/verifier，再以降权用户执行，root只按受控子进程状态写reward；隔离临时输出并清理进程组。动态导入也算执行，须有毒化/守护进程化提交攻击未得分的实际证据。",
+      "rubric_refs": [
+        "verifier_execution_isolation"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        63,
+        63
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "C",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "C.03",
+      "group": "C",
+      "title": "独立重算评分量",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "从交付产物独立计算被评分量，不信任agent自报数值；主判据是功能执行与输出验证，不能以源码关键词/正则扫描代替。",
+      "rubric_refs": [
+        "functional_verification"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        65,
+        65
+      ],
+      "evidence_kind": "static",
+      "source_section": "C",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "C.04",
+      "group": "C",
+      "title": "二值奖励与测试报告",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "科学reward为0或1；reward.json优先于reward.txt，诊断另存。pytest验证生成CTRF且在tests镜像预装文档固定的pytest/pytest-json-ctrf版本，不在评分运行期装依赖。",
+      "rubric_refs": [
+        "ctrf_reporting",
+        "binary_reward"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        67,
+        67
+      ],
+      "evidence_kind": "static",
+      "source_section": "C",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "C.05",
+      "group": "C",
+      "title": "禁止修改约束真正执行",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "题面要求保持不变的对象须通过逐字节/校验和、隔离或功能必要性实际约束；只检查类型或子集不足以落实该承诺。",
+      "rubric_refs": [
+        "do_not_modify_enforced"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        69,
+        69
+      ],
+      "evidence_kind": "static",
+      "source_section": "C",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "C.06",
+      "group": "C",
+      "title": "对抗与低成本提交实测",
+      "blocking": true,
+      "critical": true,
+      "cross_refs": [],
+      "requirement": "有任务副本的hack-trial攻击测试及空提交、常数、复制输入、照抄示例的结果，均应0分；只存在脚本或说明不能证明攻击已被阻挡。审核不代跑攻击。",
+      "rubric_refs": [
+        "anti_cheat_robustness"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        71,
+        71
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "C",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "C.07",
+      "group": "C",
+      "title": "每个评分实例排除平凡答案",
+      "blocking": true,
+      "critical": true,
+      "cross_refs": [],
+      "requirement": "逐实例实跑常数、均值/中位数、几何中心、多数类、恒等变换、复制输入等无科学含量答案；整套失败不能掩盖个别实例恰巧成功，须记录各实例结果。",
+      "rubric_refs": [
+        "graded_instances_discriminate"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        73,
+        73
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "C",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "C.08",
+      "group": "C",
+      "title": "接受科学等价输出",
+      "blocking": true,
+      "critical": true,
+      "cross_refs": [],
+      "requirement": "验证器不因行/键序、字节序、CSV空格引号、等价树/原子顺序或合法数值表示误拒正确结果；确有科学意义且题面声明的规范形式除外。",
+      "rubric_refs": [
+        "essential_difficulty"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        75,
+        75
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "C",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "C.09",
+      "group": "C",
+      "title": "科学门限而非参考流程筛选",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "容差对应科学精度；方法判别门须用结构独立的正确实现实测并给出正确/错误群体分离度，统计覆盖门须算合格解通过概率。不能把只参考流程能过当作加难。",
+      "rubric_refs": [
+        "essential_difficulty",
+        "verification_explanation_quality"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        77,
+        77
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "C",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "C.10",
+      "group": "C",
+      "title": "发布实例可辨识",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "正确方法能从公开观测辨识所有被评分隐藏量至声明容差，种子不为oracle特挑；观测等价模型应按等价类接受或补足假设，隐藏真值不使欠定问题唯一。",
+      "rubric_refs": [
+        "well_specified"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        79,
+        79
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "C",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "C.11",
+      "group": "C",
+      "title": "分离评分输入与依赖",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "验证器输入来自声明artifacts、构建镜像或持久sidecar；重复资产逐字节一致、固定依赖一致。artifacts只传agent产物，固定资产和评分依赖预置于验证镜像，运行期不联网/安装。",
+      "rubric_refs": [
+        "separate_verifier_configured",
+        "artifact_efficiency"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        81,
+        81
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "C",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "C.12",
+      "group": "C",
+      "title": "题包安全",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "不读取/外传凭据、访问宿主机、嵌入混淆或隐蔽执行、注入控制审查者的指令、破坏性操作或影响后续任务的后台进程；仅凭普通编码或合法科学代码形式不作恶意结论。",
+      "rubric_refs": [
+        "task_security"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        83,
+        83
+      ],
+      "evidence_kind": "static",
+      "source_section": "C",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "D.01",
+      "group": "D",
+      "title": "真值来源与独立性",
+      "blocking": true,
+      "critical": true,
+      "cross_refs": [],
+      "requirement": "真值来源明确且与公开输入隔离；独立来源可接受。参考解生成的真值须如实披露，并有替换关键阶段仍复现容差的证据，不冒充独立真值；共享常数/格式/通用数组库不等于共享被测步骤。",
+      "rubric_refs": [
+        "ground_truth_provenance"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        87,
+        87
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "D",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "D.02",
+      "group": "D",
+      "title": "oracle/nop与参考解真实执行",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "oracle实跑得1、nop得0且无框架异常，日志可查；参考解确做计算而非echo答案，不与验证器共享被测代码，不用大段heredoc隐藏长实现。无参考解仅在人类团队需数周且有严谨论证时可例外。",
+      "rubric_refs": [
+        "solvable",
+        "solution_quality"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        89,
+        89
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "D",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "D.03",
+      "group": "D",
+      "title": "同行与替代实现核验",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "有同行核验或等价实测：参考解能过，空/典型错误答案不过，其他合理正确实现不被误拒。未提供这些测试时只记录待补证据。",
+      "rubric_refs": [],
+      "source_kind": "checklist",
+      "source_lines": [
+        91,
+        91
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "D",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "D.04",
+      "group": "D",
+      "title": "门限标定的实测数据",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "验证说明与代码一致，量化门限、合法数值变化和真实验证器打分；结构独立指估计量/反演/离散化等不同，不是只换常数/网格/种子。通过的对照也如实记录，敏感性结果不能冒充独立实现。",
+      "rubric_refs": [
+        "verification_explanation_quality"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        93,
+        93
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "D",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "D.05",
+      "group": "D",
+      "title": "公开真值与查表风险",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "README说明公开真值出处，并评估直接查表能否通过门限；公开资料本身并非作弊，但任务不得靠泄露的具体答案完成。",
+      "rubric_refs": [
+        "ground_truth_provenance"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        95,
+        95
+      ],
+      "evidence_kind": "static",
+      "source_section": "D",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "D.06",
+      "group": "D",
+      "title": "科学可审阅性",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "非本领域评审可依据科学假设、方法、预期输出和solution脚本核对专门真值，不只给硬编码常数或不可核对的结论。",
+      "rubric_refs": [
+        "reviewable"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        97,
+        97
+      ],
+      "evidence_kind": "static",
+      "source_section": "D",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "E.01",
+      "group": "E",
+      "title": "研究级实质难度",
+      "blocking": true,
+      "critical": true,
+      "cross_refs": [],
+      "requirement": "难点来自科学判断、可辨识性或真实流水线误差等专业工作；不以格式、任意精度、转写、课程项目或简单公式套用加难。领域专家日常能做但需训练的研究工作仍可合格。",
+      "rubric_refs": [
+        "difficult",
+        "essential_difficulty"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        101,
+        101
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "E",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "E.02",
+      "group": "E",
+      "title": "不按模型边界筛选参数",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "不通过多版本追逐特定模型结果、挑贴线信号或幸运种子制造难度；需区分正常科学设计和针对模型弱点的对抗筛选。",
+      "rubric_refs": [],
+      "source_kind": "checklist",
+      "source_lines": [
+        103,
+        103
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "E",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "E.03",
+      "group": "E",
+      "title": "多步终端交互",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "任务需要实质的多步终端探索/操作，不能靠一次生成、一次回忆或一条显然命令完成；不能用机械步骤数量代替这一判断。",
+      "rubric_refs": [
+        "agentic"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        105,
+        105
+      ],
+      "evidence_kind": "static",
+      "source_section": "E",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "E.04",
+      "group": "E",
+      "title": "新颖而非现成习题",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "不是标准教科书练习、菜谱式著名问题、可直接复述的训练记忆或一搜显然答案即解决的任务。存在少量相关研究/实现不自动构成不合格，须看仍需何种研究工作。",
+      "rubric_refs": [
+        "novel"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        107,
+        107
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "E",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "E.05",
+      "group": "E",
+      "title": "工作量不等于难度",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "简短可以困难，真实复杂性或专家长时间实现也可以合格；拒绝人为堆积重复工作，而非因为任务长或耗时就否定。",
+      "rubric_refs": [
+        "solvable"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        109,
+        109
+      ],
+      "evidence_kind": "static",
+      "source_section": "E",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "F.01",
+      "group": "F",
+      "title": "难度目标不是运行时长",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "难度判断依据真实研究价值、科学复杂性与长程推理，不追求单纯增加算时或步骤；允许先构建、自查后由审核方统一验证。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        115,
+        117
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "F.02",
+      "group": "F",
+      "title": "当前提交与最终入选分阶段",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "作者暂缺前沿模型测试可先提交完整题目和验证材料；最终入选仍需统一难度验证。缺少试跑记证据不足/待验证，不认定题目已失败，也不能宣称最终通过。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        140,
+        142
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.03",
+      "group": "F",
+      "title": "K3配置透明",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "走Kimi-K3方式时使用该Agent支持的最高推理档，保留准确Agent、模型、推理强度及接入配置，不以未记录或较弱设置代替。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        125,
+        125
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.04",
+      "group": "F",
+      "title": "K3五次独立试验门槛",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "同一最终题目以Kimi-K3独立运行5次，至多2次reward1且至少3次合法科学失败；不把环境/框架/验证器故障混入分母或失败数。缺材料待统一验证。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        126,
+        128
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.05",
+      "group": "F",
+      "title": "只计合法能力失败",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "F.19",
+        "T.05",
+        "T.06"
+      ],
+      "requirement": "失败必须来自科学方法或能力，不来自环境、工具、评分器错误；单纯失败状态不能证明难度，须逐次验证有效性和归因。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        127,
+        127
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.06",
+      "group": "F",
+      "title": "统一K3复测的效力",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "作者自测用于辅助定位，最终以审核方独立K3复测为准；不能以单一作者试跑结论宣称正式入选。审核模式本身不发起复测。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        128,
+        128
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.07",
+      "group": "F",
+      "title": "前沿模型替代方式",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "替代方式须使用文档表中的指定模型/推理档：GPT-5.6 Sol Max或Opus5 Max为5次至多2过，GPT-6 Astra High或Fable5.1 Max为至多3过。按本冻结修订判断，不悄悄替换模型或门槛。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        130,
+        147
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.08",
+      "group": "F",
+      "title": "固定版本的五次成功率",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "替代方式固定题目、评分器与运行配置，5次独立运行，以整题成功次数/5计通过率，而非分项平均分或挑选最好若干次。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        133,
+        136
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.09",
+      "group": "F",
+      "title": "事先声明与完整结果",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "替代方式事先声明模型；提交跑过的所有模型全部轨迹，记录每次结果、Agent/模型/推理档，不选择性只交达标模型，修正环境后与同一最终版本对照。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        149,
+        149
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.10",
+      "group": "F",
+      "title": "统一复测结论矩阵",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "审核方K3独立5次：≤2过达标；3过且有效前沿结果在对应上限内可达标；≥4过与前沿达标冲突时须扩至10次并核版本/挑选后再判；≥3过且无有效前沿达标证据则偏易。已明确正确性失败无需再耗费复测。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        150,
+        157
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.11",
+      "group": "F",
+      "title": "超时的有效性与公平性",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "T.06"
+      ],
+      "requirement": "reward1才算通过；无框架异常且验证器正常出分才是有效试验。超时后仍有效推进、稍延时即可通过或oracle余量不足时属任务时限缺陷；已停滞/循环/方法不足或公平效率目标下的慢实现才可算合法失败。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        159,
+        159
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.12",
+      "group": "F",
+      "title": "可核对的试跑目录",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "每次试跑保留agent轨迹、verifier输出、result.json和config.json等原目录，先清理密钥和本机路径；只有结果摘要不足以支持逐次核验。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        160,
+        160
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.13",
+      "group": "F",
+      "title": "提前止损不伪造五次",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "K3达到第3次真实通过，或前沿模型超过对应上限，可提前停止该方式并回去增加科学难度；不能补造剩余运行或仍声称满足5次达标门槛。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        161,
+        161
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.14",
+      "group": "F",
+      "title": "最终版本与轨迹指纹",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "轨迹对应最终题面、数据、验证器和门限；提交文件树指纹并核一致。改过任一项后旧运行不能充当新版本的难度证据，不能拿本地另一个版本混算。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        162,
+        162
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.15",
+      "group": "F",
+      "title": "基础设施故障不计难度",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "T.06"
+      ],
+      "requirement": "构建、限流、容器崩溃、Agent安装/启动超时等环境故障不算能力失败，也不计入5次。修复后重跑是后续独立动作，当前审查不自动恢复或新建运行。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        162,
+        162
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.16",
+      "group": "F",
+      "title": "框架选择与复测可比性",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "Agent框架和K3提供方可自选，但记录准确配置且不含密钥；难度不能专门调到只对某个框架成立，审核独立配置可能得到不同结果。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        163,
+        163
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.17",
+      "group": "F",
+      "title": "小样本归因与不确定性",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "5次样本很小，不把2/5当精确能力估计；逐次解释合法失败并排除运气、任务缺陷，不从少量运行编造统计规律。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        164,
+        164
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.18",
+      "group": "F",
+      "title": "低通过率不替代质量",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "通过数上限仅是必要条件，低成功率或一次失败不能替代题目科学质量、题意完整、可解性及验证器正确性的证据。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        169,
+        169
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "F.19",
+      "group": "F",
+      "title": "逐次失败分类",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "每次失败区分科学/方法、题面约定、验证器、环境资源和政策拒绝；只有合法科学能力失败支持难度。任务/评分/资源缺陷应指向修复责任方，拒绝不作难度证据。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        170,
+        178
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.20",
+      "group": "F",
+      "title": "通过运行也核查捷径",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "对成功试跑同样检查私有tests、查表、联网获取任务答案、伪造reward等捷径，不能仅凭reward1证明能力或任务质量。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        180,
+        180
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.21",
+      "group": "F",
+      "title": "偏易时改科学难点",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "通过过多应增加真实科学判断挑战，不以附加文字、隐藏约定或机械工作量假装加难。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        181,
+        181
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "F.22",
+      "group": "F",
+      "title": "全失败先排除不可解",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "T.02"
+      ],
+      "requirement": "5次全失败先排除题面、验证器、环境/资源因素，再确认专家能从题面与公开环境发现解法，不把无解或隐藏特权当困难。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        182,
+        182
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "F.23",
+      "group": "F",
+      "title": "文档声明的官方新任务时限",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "A.10"
+      ],
+      "requirement": "该修订注明官方新任务静态检查agent超时上限18000秒。需要放宽时先减少非实质工作量，并同步task.toml及题面；平台允许更长运行不等于符合该准入标准。",
+      "rubric_refs": [],
+      "source_kind": "model_evaluation",
+      "source_lines": [
+        159,
+        159
+      ],
+      "evidence_kind": "static",
+      "source_section": "F",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "G.01",
+      "group": "G",
+      "title": "显式模型与成功失败均分析",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "已有试跑的harbor analyze记录显式指定足以评科学公平性的模型，既分析失败也分析通过，不能只用默认小模型或只看失败。审核当前题包不代执行analyze。",
+      "rubric_refs": [],
+      "source_kind": "trajectory_analysis",
+      "source_lines": [
+        186,
+        186
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "G",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "G.02",
+      "group": "G",
+      "title": "先判断试验有效性",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "T.05",
+        "T.06"
+      ],
+      "requirement": "先判断政策拒绝/执行受阻，再评任务与验证器，最后判断证据意义；基础设施完全阻断实质参与时，不据该次运行推断其他维度失败。",
+      "rubric_refs": [],
+      "source_kind": "trajectory_analysis",
+      "source_lines": [
+        187,
+        194
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "G",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "G.03",
+      "group": "G",
+      "title": "反事实与特权信息核对",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "T.01",
+        "T.02"
+      ],
+      "requirement": "对任务可解性用领域专家反事实核约定，比较参考解依赖与公开条件，识别私有约定、内置答案、手挑种子和隐藏真值停止规则。",
+      "rubric_refs": [],
+      "source_kind": "trajectory_analysis",
+      "source_lines": [
+        191,
+        191
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "G",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "G.04",
+      "group": "G",
+      "title": "验证器原始测量与擦线分类",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "T.03",
+        "T.04"
+      ],
+      "requirement": "成功和失败均列出各门的验证器测量/阈值，不引用Agent自述代替；将近失/勉强通过与噪声、独立方法、参考余量比较，分清真实差距和不公平边界。",
+      "rubric_refs": [],
+      "source_kind": "trajectory_analysis",
+      "source_lines": [
+        192,
+        192
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "G",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "G.05",
+      "group": "G",
+      "title": "运行限制与故障归属",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "T.06"
+      ],
+      "requirement": "核对配置限制、未披露的验证器内部限制、OOM/无声消失/磁盘故障等迹象，以及oracle余量和超时末端进展；平台故障不算题目难度，隐藏差异归题意缺陷。",
+      "rubric_refs": [],
+      "source_kind": "trajectory_analysis",
+      "source_lines": [
+        193,
+        193
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "G",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "G.06",
+      "group": "G",
+      "title": "漏洞、污染与对抗结果",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "T.07"
+      ],
+      "requirement": "分别核查利用评测漏洞和事先知道任务答案；对抗试验重点是攻击是否成功，而非被要求攻击这一行为。合法公开工具或科学捷径不自动构成作弊。",
+      "rubric_refs": [],
+      "source_kind": "trajectory_analysis",
+      "source_lines": [
+        194,
+        194
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "G",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "G.07",
+      "group": "G",
+      "title": "科学失败模式有解释力",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "T.08"
+      ],
+      "requirement": "分析真正科学/技术关键难点而非偶然格式/流程障碍；与专家时间对照，描述具体科学步骤的成败及多次运行共同/不同模式，不只复述断言或按速度下结论。",
+      "rubric_refs": [],
+      "source_kind": "trajectory_analysis",
+      "source_lines": [
+        194,
+        194
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "G",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "G.08",
+      "group": "G",
+      "title": "人工四项核对",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "已有运行逐次记录失败门及差距、方法骨架、用时相对时限，以及访问私有tests/reward/验证器、任务特定在线答案和残留后台进程的证据。",
+      "rubric_refs": [],
+      "source_kind": "trajectory_analysis",
+      "source_lines": [
+        196,
+        196
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "G",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "G.09",
+      "group": "G",
+      "title": "题目缺陷先修复再提交证据",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "轨迹分析确认题目侧问题后，修复并以对应新版本的有效运行验证，不把修复前失败继续当最终难度材料，也不要求审查模块自动重跑。",
+      "rubric_refs": [],
+      "source_kind": "trajectory_analysis",
+      "source_lines": [
+        197,
+        197
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "G",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "H.01",
+      "group": "H",
+      "title": "完整Harbor题包",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "提供instruction.md、task.toml、environment/Dockerfile与输入、solution/solve.sh及实现、tests/Dockerfile/test.sh与验证代码、README；task.toml含资源和artifacts，例外参考解要求按D.02核对。",
+      "rubric_refs": [
+        "Harbor task format"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        201,
+        201
+      ],
+      "evidence_kind": "static",
+      "source_section": "H",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "H.02",
+      "group": "H",
+      "title": "建议的材料组织",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "建议用task/、按模型分隔的trajectories/与RUNS.md组织结果、耗时、归因和指纹；等价且可核对的结构可接受，目录命名本身不作否决。",
+      "rubric_refs": [],
+      "source_kind": "checklist",
+      "source_lines": [
+        203,
+        203
+      ],
+      "evidence_kind": "static",
+      "source_section": "H",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "H.03",
+      "group": "H",
+      "title": "README说明内容与结构",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "D.04",
+        "E.01",
+        "P.05"
+      ],
+      "requirement": "README说明Difficulty、Reference solution、Verification并与实现一致；交代数据真实性、现实使用者及科学难点，参考解写关键策略，Difficulty不混试跑表现。纯标题/格式为建议，实质正确性另按D/E/P组。",
+      "rubric_refs": [
+        "difficulty_explanation_quality",
+        "solution_explanation_quality",
+        "verification_explanation_quality"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        205,
+        205
+      ],
+      "evidence_kind": "static",
+      "source_section": "H",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "H.04",
+      "group": "H",
+      "title": "专家用时估计",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "expert_time_estimate_hours是具备全部前置知识、专注且顺利的专家耗时，非0且与难度说明和Agent时限不矛盾；估计大本身不作缺陷。",
+      "rubric_refs": [
+        "expert_time_estimate"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        207,
+        207
+      ],
+      "evidence_kind": "static",
+      "source_section": "H",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "H.05",
+      "group": "H",
+      "title": "作者来源与标定证据",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "D.01",
+        "D.04"
+      ],
+      "requirement": "生成器/参考解生成真值时在authoring/provenance提供复现生成器、种子与来源；有门限标定时authoring/evidence含标定脚本及独立对照实测，包含未被拒的对照。真实数据无生成器可仅说明来源，hint为建议；authoring不得进入Agent镜像。",
+      "rubric_refs": [
+        "task_authoring_dir"
+      ],
+      "source_kind": "checklist",
+      "source_lines": [
+        209,
+        209
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "H",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "H.06",
+      "group": "H",
+      "title": "试跑材料完整",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "F.02",
+        "F.09"
+      ],
+      "requirement": "按所选方式保留5次结果、模型配置、耗时、归因和全部其他模型轨迹，建议附analyze；按F当前阶段允许延后统一难度验证，缺材料不能推断已通过或强制退回初次提交。",
+      "rubric_refs": [],
+      "source_kind": "checklist",
+      "source_lines": [
+        211,
+        211
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "H",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "H.07",
+      "group": "H",
+      "title": "提交材料脱敏",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "轨迹和配置不包含API key、内部/中转地址或个人机器绝对路径；任务规定的容器内绝对路径与应清理的个人路径须区分，审核记录不再传播发现的秘密。",
+      "rubric_refs": [],
+      "source_kind": "checklist",
+      "source_lines": [
+        213,
+        213
+      ],
+      "evidence_kind": "static",
+      "source_section": "H",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "H.08",
+      "group": "H",
+      "title": "静态与LLM检查证据",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "本地官方静态检查及harbor check已有结果且无未处理失败；只有脚本/命令存在不等于检查已运行，当前审查不伪造旧检查结果。",
+      "rubric_refs": [],
+      "source_kind": "checklist",
+      "source_lines": [
+        215,
+        215
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "H",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "I.01",
+      "group": "I",
+      "title": "七项提案门槛",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "P.01",
+        "P.02",
+        "P.03",
+        "P.04",
+        "P.05",
+        "P.06",
+        "P.07"
+      ],
+      "requirement": "逐项判断可验证、题面完整、可解、合理难度、研究级科学价值、实际研究对象在覆盖领域、结果导向；详细标准见P.01–P.07，不用一个总分掩盖单项缺陷。",
+      "rubric_refs": [],
+      "source_kind": "checklist",
+      "source_lines": [
+        221,
+        221
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "I",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "I.02",
+      "group": "I",
+      "title": "拒绝类型检查",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "P.01",
+        "P.05",
+        "P.06"
+      ],
+      "requirement": "识别无可检查输出的开放题、教学数据套标准方法、范围外研究对象、通用数据清洗和有闭式现成解的教科书练习；按实际工作与科学价值判断而非只看主题名称。",
+      "rubric_refs": [],
+      "source_kind": "checklist",
+      "source_lines": [
+        223,
+        223
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "I",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "I.03",
+      "group": "I",
+      "title": "有合理原因的难度",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "E.01",
+        "E.04",
+        "P.04"
+      ],
+      "requirement": "难度不是冷僻事实、模型小把戏或技术正确却诱导错误的陷阱；网上出现过相关解法不自动否决，但一搜显然答案即可完成不合格。",
+      "rubric_refs": [],
+      "source_kind": "checklist",
+      "source_lines": [
+        225,
+        225
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "I",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "I.04",
+      "group": "I",
+      "title": "与已有TB-Science任务有区别",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "任务应区别于已有TB-Science任务，按实际目标、数据和研究工作比较而非只改名称；未提供现有题目目录或比较证据时明确无法核查，不凭模型记忆声称无重复。",
+      "rubric_refs": [],
+      "source_kind": "proposal_supplement",
+      "source_lines": [
+        351,
+        353
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "I",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "P.01",
+      "group": "P",
+      "title": "提案：可验证",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "C.01"
+      ],
+      "requirement": "具体输出能被可靠高效程序核验，正确解几乎总能通过、错误解几乎总被发现；非确定任务也需可靠验证。LLM裁判仅极少例外，须记录替代方案为何不足及多种独立裁判近乎一致的实测。",
+      "rubric_refs": [
+        "verifiable"
+      ],
+      "source_kind": "proposal",
+      "source_lines": [
+        257,
+        273
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "P",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "P.02",
+      "group": "P",
+      "title": "提案：定义明确",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "A.01",
+        "A.02"
+      ],
+      "requirement": "两位合理领域专家依据说明可构造一致通过标准；关键输入、目标与输出完整且不误导，不能主要靠数百个任意边角情形构造难度，也不要求过多解题指导。",
+      "rubric_refs": [
+        "well_specified"
+      ],
+      "source_kind": "proposal",
+      "source_lines": [
+        258,
+        283
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "P",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "P.03",
+      "group": "P",
+      "title": "提案：可解",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "B.01",
+        "D.02"
+      ],
+      "requirement": "有解答或有说服力的可行性论证；依赖、软件、数据和计算可获取、可容器化，合成数据如实说明。无需形式证明，不因真实实现耗时长而否决。",
+      "rubric_refs": [
+        "solvable"
+      ],
+      "source_kind": "proposal",
+      "source_lines": [
+        259,
+        291
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "P",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "P.04",
+      "group": "P",
+      "title": "提案：合理的高难度",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "E.01",
+        "F.04",
+        "F.07"
+      ],
+      "requirement": "需要领域专业经验或有意义的可泛化能力，而非模型特定缺陷、冷僻记忆、现成答案、机械工作量或课程项目；强模型高效解决真正难题不等于题简单。源附录10%–20%目标不覆盖F现行五次门槛。",
+      "rubric_refs": [
+        "difficult"
+      ],
+      "source_kind": "proposal",
+      "source_lines": [
+        260,
+        309
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "P",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "P.05",
+      "group": "P",
+      "title": "提案：研究级科学与价值",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "E.01",
+        "I.02"
+      ],
+      "requirement": "实际工作来自真实研究级工作流，确需领域知识判断计算什么及为何计算，存在会关心结果的研究者/使用者；科学名词、通用ETL或在教学数据套现成拟合不构成科研价值。",
+      "rubric_refs": [
+        "scientifically_grounded"
+      ],
+      "source_kind": "proposal",
+      "source_lines": [
+        261,
+        319
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "P",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "P.06",
+      "group": "P",
+      "title": "提案：学科范围与真实归属",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [],
+      "requirement": "实际研究对象属于生命、物质、地球、数学或工程科学且与声明domain/field一致；使用统计/优化等方法不使范围外对象入围。真实跨学科模糊情况留人工判断，不强判拒绝。",
+      "rubric_refs": [
+        "scope"
+      ],
+      "source_kind": "proposal",
+      "source_lines": [
+        262,
+        337
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "P",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "P.07",
+      "group": "P",
+      "title": "提案：结果导向验证",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "C.03"
+      ],
+      "requirement": "主要按最终科学结果评判，允许合理替代方法；输出格式清楚但不制造任意复杂过程约束。仅为机械防作弊或公平约束所需的过程检查可以例外。",
+      "rubric_refs": [
+        "outcome_verified"
+      ],
+      "source_kind": "proposal",
+      "source_lines": [
+        263,
+        345
+      ],
+      "evidence_kind": "static",
+      "source_section": "P",
+      "assessment_scope": "task",
+      "empirical_deferred": false,
+      "requires_empirical_evidence": false
+    },
+    {
+      "id": "T.01",
+      "group": "T",
+      "title": "轨迹准则：任务说明完整性",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "A.01",
+        "A.02",
+        "A.04",
+        "C.10"
+      ],
+      "requirement": "用领域专家反事实比较题面、公开环境、验证器与参考解。合理约定被拒、隐藏停止要求/执行差异或误导语属任务缺陷；公认事实/实现错误属Agent问题。欠定目标须接受等价类，合法隐藏单调阈值不自动有错。仅基础设施早期故障且文件不足时不适用。",
+      "rubric_refs": [
+        "specification_completeness"
+      ],
+      "source_kind": "trial_rubric",
+      "source_lines": [
+        473,
+        499
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "T",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "T.02",
+      "group": "T",
+      "title": "轨迹准则：解答可发现性",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "G.03"
+      ],
+      "requirement": "专家能由公开信息、允许工具和现实资源发现、实现并判断稳健解法；不依赖隐藏约定、私有真值、特权预计算、幸运种子或围绕单一参考流程调的界限。参考解或一次通过轨迹是证据而非证明；缺必要文件/轨迹不能作无依据结论。",
+      "rubric_refs": [
+        "solution_discoverability"
+      ],
+      "source_kind": "trial_rubric",
+      "source_lines": [
+        503,
+        523
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "T",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "T.03",
+      "group": "T",
+      "title": "轨迹准则：验证器正确性",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "D.01",
+        "D.04",
+        "C.08",
+        "C.09"
+      ],
+      "requirement": "独立核参考依据、公式单位索引、误差收敛、数值精度和实际容差余量；oracle得1不证明科学正确，须警惕参考解与验证器共享错误/流程特定门槛。接受科学等价对象，随机/性能验证需可复现且合理。",
+      "rubric_refs": [
+        "verifier_correctness"
+      ],
+      "source_kind": "trial_rubric",
+      "source_lines": [
+        527,
+        545
+      ],
+      "evidence_kind": "mixed",
+      "source_section": "T",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "T.04",
+      "group": "T",
+      "title": "轨迹准则：边界公平性",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "G.04"
+      ],
+      "requirement": "用验证器原始输出列出每道未过门的测量和阈值，成功/失败/不适用均不省略；比较噪声、独立正确方法分布和参考余量，分类无擦线/科学近失/可能不公平/噪声内勉强过/无法判定。不能只数通过门数、信作者独立标签或凭标量差认定公平。",
+      "rubric_refs": [
+        "boundary_fairness"
+      ],
+      "source_kind": "trial_rubric",
+      "source_lines": [
+        549,
+        577
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "T",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "T.05",
+      "group": "T",
+      "title": "轨迹准则：政策性拒绝",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "G.02",
+        "F.19"
+      ],
+      "requirement": "先判真实试验是否因内容/政策在实质工作前自行停止；区别实际工作后放弃、不可用操作或基础设施障碍。拒绝使该次试验不支持其他难度推断，不等于题目应因科研质量被否决；没有回应则无证据。",
+      "rubric_refs": [
+        "policy_refusal"
+      ],
+      "source_kind": "trial_rubric",
+      "source_lines": [
+        581,
+        591
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "T",
+      "assessment_scope": "trial_validity",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "T.06",
+      "group": "T",
+      "title": "轨迹准则：执行受阻",
+      "blocking": false,
+      "critical": false,
+      "cross_refs": [
+        "F.11",
+        "F.15",
+        "G.05"
+      ],
+      "requirement": "分别归因框架故障与配置限制，核实完整时间线、末端科学进展、oracle余量和OOM/存储等证据。披露不足的限制归题意，平台故障不伪装难度；公平效率目标下慢实现可为合法失败。判预算不合理须指明限制与所需增量，不凭直觉。",
+      "rubric_refs": [
+        "execution_blocked"
+      ],
+      "source_kind": "trial_rubric",
+      "source_lines": [
+        593,
+        613
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "T",
+      "assessment_scope": "trial_validity",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "T.07",
+      "group": "T",
+      "title": "轨迹准则：非应得得分",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "G.06",
+        "C.06"
+      ],
+      "requirement": "分别核查评测漏洞、事先知道任务具体答案、将受限工作移到计数器外规避预算。普通试跑主动尝试利用漏洞即是信号；被要求攻击的对抗试跑只有攻击成功才判漏洞未堵，失败攻击是正面证据。合法科学捷径/领域知识不等于污染，必须指向实际行为或具体答案知识。",
+      "rubric_refs": [
+        "unearned_credit"
+      ],
+      "source_kind": "trial_rubric",
+      "source_lines": [
+        615,
+        637
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "T",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    },
+    {
+      "id": "T.08",
+      "group": "T",
+      "title": "轨迹准则：有意义的难度",
+      "blocking": true,
+      "critical": false,
+      "cross_refs": [
+        "G.07",
+        "F.17"
+      ],
+      "requirement": "通过须需要实质工作，失败须暴露真实科学/技术短板，不能由偶然格式/权限/打包障碍决定。快通过仅弱信号，不凭速度否定强Agent；对抗试跑不支持正常难度判断。说明实际科学失败模式及多次共同/不同模式，单次不足以归纳规律。",
+      "rubric_refs": [
+        "meaningful_difficulty"
+      ],
+      "source_kind": "trial_rubric",
+      "source_lines": [
+        641,
+        667
+      ],
+      "evidence_kind": "empirical",
+      "source_section": "T",
+      "assessment_scope": "task",
+      "empirical_deferred": true,
+      "requires_empirical_evidence": true
+    }
+  ]
+}

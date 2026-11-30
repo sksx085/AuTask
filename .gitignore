@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.lock
+workspaces/
+exports/
+state/eval-jobs/
+state/cohort/
+state/qwen4-rewrite-drafts/
+state/stress-test-*.json
+.venv/

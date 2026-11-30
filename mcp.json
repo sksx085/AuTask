@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "autask": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "-B",
+        "./mcp/autask_mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

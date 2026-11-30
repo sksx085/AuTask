@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "subjects": {
+    "数学": {
+      "category": "数学",
+      "discipline": "计算数学",
+      "keywords": ["mathematics", "computational-mathematics", "scientific-computing"],
+      "skill_name": "revise-math",
+      "skill_path": "./skills/revise-math/SKILL.md",
+      "default_question_type": "optimization",
+      "default_truth_mode": "theoretical_sota_bound"
+    },
+    "流体力学": {
+      "category": "工程科学",
+      "discipline": "流体力学",
+      "keywords": ["fluid-mechanics", "continuum-mechanics", "transport-modeling"],
+      "skill_name": "revise-fluids",
+      "skill_path": "./skills/revise-fluids/SKILL.md",
+      "default_question_type": "truth-prediction",
+      "default_truth_mode": "high_fidelity_surrogate_ood"
+    },
+    "材料学": {
+      "category": "材料科学",
+      "discipline": "材料物理",
+      "keywords": ["materials-science", "materials-physics", "property-prediction"],
+      "skill_name": "revise-materials",
+      "skill_path": "./skills/revise-materials/SKILL.md",
+      "default_question_type": "truth-prediction",
+      "default_truth_mode": "empirical_ood"
+    },
+    "生物学": {
+      "category": "生命科学",
+      "discipline": "系统生物学",
+      "keywords": ["biology", "systems-biology", "quantitative-biology"],
+      "skill_name": "revise-biology",
+      "skill_path": "./skills/revise-biology/SKILL.md",
+      "default_question_type": "truth-prediction",
+      "default_truth_mode": "empirical_ood"
+    },
+    "环境科学": {
+      "category": "地球科学",
+      "discipline": "环境科学",
+      "keywords": ["environmental-science", "earth-system", "spatiotemporal-inference"],
+      "skill_name": "revise-environment",
+      "skill_path": "./skills/revise-environment/SKILL.md",
+      "default_question_type": "truth-prediction",
+      "default_truth_mode": "empirical_ood"
+    }
+  }
+}

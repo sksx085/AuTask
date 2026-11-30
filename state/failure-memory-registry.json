@@ -1,0 +1,305 @@
+{
+  "schema_version": "autask-failure-memory-v1",
+  "updated_at": "2026-11-27T09:48:36Z",
+  "patterns": [
+    {
+      "pattern_id": "FM-001",
+      "title": "禁止离散时间步/统计估计量口诀式直喂（Prose-Pseudocode Spoonfeeding）",
+      "stage": "bohrium_above_70",
+      "subjects": [
+        "all"
+      ],
+      "detector": "prose_pseudocode_spoonfeeding",
+      "why_failed": "公开 instruction.md 把本应由作答者推导的两壳层显式欧拉更新步骤、不完全检测权重（1-sensitivity）或 Manski 上下界代数拼装式逐句写出，带 Python 解释器的模型直接按句翻译即得 78～100 分。",
+      "generalized_constraint": "公开题面只准声明连续控制方程/守恒律、生成观测概率机制或非参数识别假设及输入输出契约；严禁写出逐步离散推进公式、修正权重代数式、约化 ODE、显式 ansatz 或局部矩阵拼装步骤。",
+      "pre_submit_check": "冷读 instruction.md：若删去领域背景后仍像一份可直接翻译成 for 循环或四则运算的说明书，必须在原工单重做。",
+      "incidents": [
+        {
+          "sample_key": "812696551573946368@58f2516e54b19ce9d854130dc082b47c187d4bf9d0501b923a90e2632cfdf741",
+          "candidate": "runs/wave-01-materials/candidates/paper-812696551573946368/v2",
+          "observed": "Bohrium qwen4-max scored 78.4859 (>70, return_to_screening)",
+          "evidence": "runs/wave-01-materials/bohrium-acceptance/paper-812696551573946368-v2/gate.json",
+          "recorded_at": "2026-11-26T07:50:55Z"
+        },
+        {
+          "sample_key": "811961729259929602@811163edf4bcd20a4b6e76e98dedcc1c7849c6e13478d291589f3aaa3b470fc6",
+          "candidate": "runs/wave-01-biology/candidates/paper-811961729259929602/v1",
+          "observed": "Gemini Chief Editor VETO: explicit (1-sensitivity), Aalen-Johansen & Manski algebra in instruction.md",
+          "evidence": "runs/wave-01-biology/candidates/paper-811961729259929602/gemini-review.md",
+          "recorded_at": "2026-11-26T08:04:40Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-002",
+      "title": "禁止小整数隐藏真值配合零噪声轨迹（Anti-Grid-Search & Spline Differentiation）",
+      "stage": "bohrium_above_70",
+      "subjects": [
+        "all"
+      ],
+      "detector": "small_integer_hidden_truth",
+      "why_failed": "隐藏物理参数取小整数（如 ω=23、整数多项式根）且公开观测为零噪声双精度序列时，模型通过 15 轮 Python 网格暴力枚举与高阶样条数值微分即可绕过正向边值/PDE 求解拿 85+ 分。",
+      "generalized_constraint": "反演题隐藏真值须取非整数实数，并配异方差/重复测量微噪观测（公开均值与标准误 sigma），令直接高阶数值微分发散而正向 PDE/ODE 流形加权最小二乘（WLS）在双独立求解器下仍收敛一致（对照：生物 814588320355975170/v2 实测压至 32 分）。",
+      "pre_submit_check": "检查 grading_spec.json 的 hidden_truth 与观测噪声：不得全为小整数，且直接三次样条求导代入残差不得恢复真值。",
+      "incidents": [
+        {
+          "sample_key": "1048080394341056521@b1d9c85ca11c8c2ec0356e11e2616bca488b924ff853631c1f5538f2bd9ee787",
+          "candidate": "runs/math-canary-batch-01/candidates/paper-1048080394341056521/v6",
+          "observed": "Bohrium qwen4-max scored 85.0 (>70) via integer omega=23 & noiseless spline derivatives",
+          "evidence": "runs/math-canary-batch-01/bohrium-acceptance/paper-1048080394341056521-v6/gate.json",
+          "recorded_at": "2026-11-26T06:45:00Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-003",
+      "title": "禁止尾挂小问式假提难（首稿须实跑旧解法适配回放并击穿核心判断）",
+      "stage": "dual_sign_veto",
+      "subjects": [
+        "all"
+      ],
+      "detector": "legacy_shortcut_replay_ceiling",
+      "why_failed": "仅在原题末尾追加一个 10 分代数支线而不改变主干约束，导致旧满分算法适配新输出格式后仍直接拿 90 分。",
+      "generalized_constraint": "首稿必须在原题对象上引入会翻转核心科学结论的新耦合约束或可辨识性判据；交付前在同一工位把原题旧解法适配新格式实跑回放，若旧解法仍能完成核心判断或得分 > 40 分，必须在原工单当场换设计后再交付。",
+      "pre_submit_check": "verification/regression_summary.json 中全部 shortcut / paper / 旧算法适配回放得分必须 <= 40 分。",
+      "incidents": [
+        {
+          "sample_key": "1048080394341056521@b1d9c85ca11c8c2ec0356e11e2616bca488b924ff853631c1f5538f2bd9ee787",
+          "candidate": "runs/887-pilot/math/v5-review",
+          "observed": "Shadow replay of 3 prior 100-pt submissions all scored 90.0 on append-only tanh_set v5",
+          "evidence": "runs/887-pilot/math/v5-review/gemini-direction.md",
+          "recorded_at": "2026-11-26T07:07:57Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-004",
+      "title": "禁止单一上游误差连坐清零或重复扣分（Single-Error Follow-Through Scoring）",
+      "stage": "replay_cascade",
+      "subjects": [
+        "all"
+      ],
+      "detector": "single_error_follow_through",
+      "why_failed": "评分器全部按固定绝对金标比对，导致上游一个色散尺度或标定系数算错后，按所报前提自洽推出的多个下游量被重复扣分。",
+      "generalized_constraint": "同一上游错误只准扣一次分；若下游量可由作答者已提交的上游参数/状态唯一自洽推出，评分器须实现跟随条件给分，并用『单一上游错但下游自洽卷』与『再添一项独立错误卷』两份对照卷实测核验分差。",
+      "pre_submit_check": "回放单一上游错误自洽卷：验证只扣该上游跳分值，下游自洽推导保留对应分数。",
+      "incidents": [
+        {
+          "sample_key": "1048080394341056521@b1d9c85ca11c8c2ec0356e11e2616bca488b924ff853631c1f5538f2bd9ee787",
+          "candidate": "runs/ORCA-BATCH/math-judgment/v6",
+          "observed": "Upstream dispersion error lost 40 pts across 3 coupled downstream checks",
+          "evidence": "runs/ORCA-BATCH/math-judgment/v6/a912dc435b8de707e626d750c0627d6ac66393ae5d1b6d2659da865839b6138b/receipt.json",
+          "recorded_at": "2026-11-26T07:58:00Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-005",
+      "title": "禁止未经符号/可行域反例检验的相区分类与半正定秩判据",
+      "stage": "dual_sign_veto",
+      "subjects": [
+        "数学",
+        "流体力学",
+        "材料科学"
+      ],
+      "detector": "domain_feasibility_and_rank_guard",
+      "why_failed": "（1）仅用奇异值阈值 2e-7 判秩而未检最小特征值符号，放过了 det<0 的不定矩阵伪秩 2 解；（2）相区分类漏算超临界通量在 E > -P_0(u_max) 下仍存在单支有界周期波的反例。",
+      "generalized_constraint": "凡涉及 PSD/协方差矩阵判秩必须同时校验最小特征值非负容差；凡涉及分岔/相区完备性计数，必须在每个相区（含临界与超临界高能区）构造显式数值实例双解交叉核验。",
+      "pre_submit_check": "对所有分类相区逐一用数值积分器实测实根数与有界轨道数，禁止凭定性直觉写死 0 解。",
+      "incidents": [
+        {
+          "sample_key": "1048080394341056521@b1d9c85ca11c8c2ec0356e11e2616bca488b924ff853631c1f5538f2bd9ee787",
+          "candidate": "runs/887-pilot/math/v4-draft",
+          "observed": "Indefinite nominal inverse (lambda_min = -1.30e-7 < 0) passed RANK_TOL=2e-7 as fake rank 2",
+          "evidence": "runs/887-pilot/math/v4-draft/gemini-decision.md",
+          "recorded_at": "2026-11-26T06:55:00Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-006",
+      "title": "禁止假独立第二求解器与未收敛局部极小金标",
+      "stage": "static_gate",
+      "subjects": [
+        "all"
+      ],
+      "detector": "standalone_second_solver",
+      "why_failed": "verification/independent.py 直接 import solution/phys 掩盖了坐标下降提前停在局部次优（SSE=24.28 vs 真极小 22.60）的金标错误。",
+      "generalized_constraint": "verification/independent.py 严禁导入 solution/、solve 或 phys，必须用截然不同的第二种纯标准库数值/优化算法（如自动微分 LM vs Nelder-Mead/Gauss-Newton，谱配置 vs 有限体积/RK4）独立收敛至与参考解相对差远小于评分容差。",
+      "pre_submit_check": "静态扫描 independent.py 零 solution 导入，并比较两套独立优化器的目标函数最优值完全一致。",
+      "incidents": [
+        {
+          "sample_key": "812696551573946368@58f2516e54b19ce9d854130dc082b47c187d4bf9d0501b923a90e2632cfdf741",
+          "candidate": "runs/wave-01-materials/candidates/paper-812696551573946368/v1",
+          "observed": "independent.py imported solve and missed suboptimal coordinate-descent SSE 24.2845 vs 22.6023",
+          "evidence": "runs/wave-01-materials/candidates/paper-812696551573946368/v1/verification/independent.py",
+          "recorded_at": "2026-11-26T06:50:00Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-007",
+      "title": "禁止 0600 文件权限与残留缓存导致无特权评分容器崩溃",
+      "stage": "static_gate",
+      "subjects": [
+        "all"
+      ],
+      "detector": "docker_permissions_and_hygiene",
+      "why_failed": "宿主机 0600 权限的 tests/checker.py 在 --cap-drop=ALL 断网评分容器内触发 PermissionError 导致整场作废。",
+      "generalized_constraint": "候选包内所有目录及 solution/solve.sh、tests/test.sh 必须为 0755，其余普通文件必须含全局读权限 0644，严禁符号链接、__pycache__、.pyc 与 .DS_Store。",
+      "pre_submit_check": "交付前运行 validate_task.py 确认权限与目录卫生项 0 FAIL。",
+      "incidents": [
+        {
+          "sample_key": "1048080394341056521@b1d9c85ca11c8c2ec0356e11e2616bca488b924ff853631c1f5538f2bd9ee787",
+          "candidate": "runs/math-canary-batch-01/candidates/paper-1048080394341056521/v4",
+          "observed": "Permission denied: '/tests/checker.py' inside --cap-drop=ALL verifier container",
+          "evidence": "runs/math-canary-batch-01/candidates/paper-1048080394341056521/v4/tests/checker.py",
+          "recorded_at": "2026-11-26T05:40:00Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-008",
+      "title": "禁止把 Crossref DOI 注册时刻、arXiv 投稿时刻或无钟点日期午夜当作公开时刻",
+      "stage": "provenance_audit",
+      "subjects": [
+        "all"
+      ],
+      "detector": "provenance_public_clock_authenticity",
+      "why_failed": "误把 Crossref created（DOI 注册，甚至晚于 1999 原文三年至 2002）、arXiv Atom published（投稿处理）或仅含日期的期刊页拼成 T00:00:00Z 写入公开截止时间，违反 source-policy.md 真实首发原则。",
+      "generalized_constraint": "（1）严禁使用 Crossref created / license.start 作为公开时刻；（2）arXiv 必须核对真实公开上架时刻并附非投稿页且非通用说明页的独立证据 URL；（3）仅有日期无具体钟点证据时严禁伪造 00:00:00Z，须在 source_provenance.json 标 pending_public_event_time（first_public_at: null）。",
+      "pre_submit_check": "运行 orca_failure_harness.py check <cand_dir> 确认无 Crossref created、info.arxiv.org 占位或可疑午夜假钟点。",
+      "incidents": [
+        {
+          "sample_key": "813121210043858945@unknown",
+          "candidate": "runs/wave-03-fluids/candidates/paper-813121210043858945/v1",
+          "observed": "Claimed 2002-07-27T01:55:02Z (Crossref created) whereas APS published 1999-09-01 (date only)",
+          "evidence": "runs/wave-03-fluids/candidates/paper-813121210043858945/v1/tests/source_provenance.json",
+          "recorded_at": "2026-11-26T07:50:00Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-009",
+      "title": "白盒闭式规格说明书在多轮交互式 Agent（terminus-2）下被逐项编码击穿",
+      "stage": "bohrium_above_70",
+      "subjects": [
+        "all"
+      ],
+      "detector": "manual_review_only",
+      "why_failed": "旧版加难针对单轮/限轮 API 设计，虽删去了显式中间公式，但仍在 instruction.md 中把完整生成模型假设、分步估计流程（如先 OLS 去偏、再经验贝叶斯、再九参数边际极大似然）及中间阶梯字段（pairing/calibration/H1..H4）写成白盒规格书；terminus-2 具备多轮交互式 Python/SciPy REPL，可通过残差自检在 7～15 轮内把任何显式规格书调试至机器精度。",
+      "generalized_constraint": "面向 TaskFoundry + TaskArena（terminus-2 交互式 Agent）加难时，必须从『白盒分步规格书』切换为 TaskFoundry 的结果导向黑盒科学问题（inverse-problem / optimization / inverse-synthesis）：(1) 题面只给物理/实验场景、带混杂或机制未知的公开观测数据 /app/data/* 与最终目标预测/优化指标，严禁口授分步建模流程（OLS->EB->MLE 等）或暴露真实干扰机制列表；(2) 删除校准/配对等中间阶梯计分项，只对留出干预预测或连续目标函数计分；(3) 引入机制辨析或非凸多峰/多物理场耦合约束，使直接套标准 SciPy 模板落入局部解或模型误设（目标 qwen4-max <= 50～70 分）。",
+      "pre_submit_check": "交卷前必须过 simple_60_pipeline.py local-eval（terminus-2 + qwen4-max 真实多轮容器快筛），得分 > 70 一律按 FM-009 剥离题面建模路线并只保留终态科学目标。",
+      "incidents": [
+        {
+          "sample_key": "1052434501566726154@biology-and-4-siblings",
+          "candidate": "runs/simple-60/packages/{paper-1052434501566726154,paper-1192444162624978949,paper-811925942766141441,paper-812605511458357249,paper-812715358761779202}",
+          "observed": "Harbor terminus-2 + qwen4-max（25 轮交互式 Bash/Python/SciPy，零外部联网）五学科代表题分别得：生物 100、数学 86、流体 100、材料 100、环境 100（7～15 轮全部跑通）",
+          "evidence": "runs/simple-60/local-eval-jobs/summary-local-eval-20261126-142625-76cab8.json",
+          "recorded_at": "2026-11-26T14:45:12Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-010",
+      "title": "交互式 Agent 用尽 max_turns 未写出答案文件导致的假 0 分陷阱（Max-Turns Truncation False-Zero）",
+      "stage": "eval_false_zero",
+      "subjects": [
+        "all"
+      ],
+      "detector": "manual_review_only",
+      "why_failed": "terminus-2 不向模型提示剩余轮次，黑盒科研题下 qwen4-max 在 25 轮内仍在精细验模，被硬截断后触发 no_answers_file=0.0，极易误导自动调难器盲目降难。",
+      "generalized_constraint": "diagnose 必须拦截 turns>=max_turns 且 no_answers_file 的假 0 分，归类为 auto_rerun_eval_more_turns（提至 >=50 轮/3600s）以测出真实科学得分；同时优先用非凸优化/强外推竞争机制控分，而非靠堆叠清洗轮次卡死。",
+      "pre_submit_check": "运行 autask diagnose 确认无 max_turns_exhausted_no_output 假 0 分，再决定加难或校准。",
+      "incidents": [
+        {
+          "slug": "paper-1192444162624978949",
+          "observed": "数学 v3 / 材料学 v3 / 生物学 v5 / 环境科学 v5 在 max_turns=25 下均于第 26 轮因未写出 /app/outputs/*.json 得 0.0；但轨迹末轮显示数学 v3 已算出 3.2668（金标 3.2696，误差 0.08%），仅差 1 轮写文件。",
+          "evidence": "autask-eval-20261127-035210-ed51fc trajectories",
+          "recorded_at": "2026-11-27T04:38:31Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-011",
+      "title": "闭合合成参数反演的『残差神谕』天花板（Residual-Oracle Synthetic Inverse Ceiling）",
+      "stage": "frontier_above_70",
+      "subjects": [
+        "all"
+      ],
+      "detector": "manual_review_only",
+      "why_failed": "只要数据来自 5-11 参数闭合解析式加高斯/二项噪声，强编程 Agent 就能利用 χ²/dof → 1.0 作为『残差神谕』反复试错反推出精确真方程，导致得分呈 0/95 悬崖分布而非 15-65 连续梯度。",
+      "generalized_constraint": "防最强模型满分必须跳出闭合参数反演，转向四大无残差神谕范式：1) 高维非凸/组合前沿优化与逆向设计（公开方程与约束、按距全局最优连续给分）；2) 高保真细尺度模拟/PDE 场反演；3) 训练残差不可分辨的真 OOD 第一性原理外推；4) 易验难构的极值数学/算法构造。",
+      "pre_submit_check": "通用 SciPy 默认求解器（SLSQP/DE/样条）须落在 20-45 分，而非 0 或 95。",
+      "incidents": [
+        {
+          "slug": "paper-1052434501566726154",
+          "observed": "即使完全去白盒（零公式、无步骤、带混杂与噪声），生物学 v5 在 kimi-k3.1-pro 下仍拿 90.0 分、流体力学 v2 在 qwen4-max 下拿 100.0 分、数学 v3 在第 26 轮已算至 0.08% 误差。",
+          "evidence": "TaskArena 990c6291 (kimi-k3.1-pro=90.0) & local evals",
+          "recorded_at": "2026-11-27T06:41:19Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-012",
+      "title": "封闭数值优化题用 30 秒参考脚本定标 J_ref 被强编程 Agent 60 分钟正面反超（30s-Reference Optimization Ceiling）",
+      "stage": "frontier_above_70",
+      "subjects": [
+        "all"
+      ],
+      "detector": "manual_review_only",
+      "why_failed": "100 行内的纯 Python 确定性模拟器可被强 Agent 在 5 分钟内重写为向量化 NumPy + 解析梯度，随后用剩余 50 分钟跑保库存 2-opt + 可行插值修复，轻松碾压任何 30 秒级作者参考解定标出来的满分线。",
+      "generalized_constraint": "[P0 最高优先级] 防最强编程 Agent 满分必须将标尺升级至三大 60 分钟代码暴力不穿的维度之一：1) 锚定真实人类 SOTA / 数学对偶上界或离线深搜前沿（严禁 30 秒脚本定标 J_ref）；2) 真实科研实验/观测数据的跨批次/跨设备/跨论文真 OOD 泛化（淘汰人造封闭生成器）；3) 需要非平凡定理构造、渐近分析、精确组合/代数反例或深度领域机理判断的硬构造难题。",
+      "pre_submit_check": "高难题必须标明所属 P0 支柱，严禁用 30 秒作者脚本直接作为优化满分天花板。",
+      "incidents": [
+        {
+          "slug": "paper-812605511458357249",
+          "observed": "材料学 v4（312 维非凸 MINLP，无残差神谕）在 TaskArena kimi-code(v5)+kimi-k3.1-pro（Run b3537808）下 61 步 60 分钟跑出 J=0.742346，反超我们 34 秒参考解（J=0.6371）+16.5% 拿到 100.00 分。",
+          "evidence": "TaskArena b3537808-21be-4020-b793-105ed345cf3c (J=0.7423 vs J_ref=0.6330)",
+          "recorded_at": "2026-11-27T09:18:31Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-013",
+      "title": "同代模型能力对称陷阱：AI 自编封闭题考同代最强 AI（Same-Tier Author-vs-Testee Symmetry Trap）",
+      "stage": "frontier_above_70",
+      "subjects": [
+        "all"
+      ],
+      "detector": "manual_review_only",
+      "why_failed": "出题模型与被测前沿模型处于同一能力世代，凡出题模型能构造封闭公式/模拟器并写出 1.00 满分 solve.py 的题，同代强编程 Agent 给足 60 分钟大概率同样暴力推导或优化打穿。",
+      "generalized_constraint": "[P0 唯一首选主范式] 面向 out 887 题全集（一题不丢），优先彻底转向『外部真实科研真值预测』：实证论文取原论文/SI/公开库真实测量值做去标识化真 OOD 留出预测（empirical_ood）；综述论文汇编综述引用一手实验做 Leave-One-Study/System-Out 预测（review_meta_ood）；仿真论文取真实实验基准或昂贵离线 DNS/DFT/3D-FEM 输出外推（high_fidelity_surrogate_ood）；纯数学锚定文献严格 SOTA/数学对偶上界（theoretical_sota_bound）。采用三档本地验包门控（Truth-Ceiling=1.0、Nop=0.0/朴素<=0.15、无泄漏参考基线 0.22-0.38（领先朴素>=+0.10，评分映射线性/轻幂<=1.15））。",
+      "pre_submit_check": "task.toml 明确声明 truth_mode；autask audit 过 P0.01（去标识化+truth_ceiling.json+引文溯源）且 autask verify-local 过三档门控。",
+      "incidents": [
+        {
+          "slug": "paper-812605511458357249",
+          "observed": "连续两类完全去白盒封闭题（生物学 v5 90.62 分、材料学 v4 100.00 分）均被同代前沿模型 kimi-k3.1-pro 凭 60 分钟 Python/SciPy 打穿，证实出题模型自己能写出 1.00 满分参考解的封闭题天然缺乏对同代最强 AI 的上限隔离。",
+          "evidence": "TaskArena ca9d392c (90.62) & b3537808 (100.00)",
+          "recorded_at": "2026-11-27T09:48:36Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-014",
+      "title": "纯优化/组合 SOTA 题未用原生 C/C++ -O3 压测摸底导致编译加速穿顶（Native-Compiled Search Ceiling Bypass）",
+      "stage": "frontier_above_70",
+      "subjects": [
+        "数学",
+        "all"
+      ],
+      "detector": "manual_review_only",
+      "why_failed": "即使锚定真实发表人类 SOTA 且秘密同构防查表，若目标函数支持低成本 O(n) 封闭增量求值且仅用 2 分钟 Python NumPy 摸底（60.71 分），前沿编程 Agent 在 40 分钟容器内可写出原生 gcc/g++ -O3 多起点增量 Robust Tabu Search / BLS，把迭代吞吐提速 50–100 倍，在 3.0% 误差带内将相对 SOTA 鸿沟压至 ~0.5% 并突破 80 分上限。",
+      "generalized_constraint": "凡轨道四（theoretical_sota_bound）封闭目标组合/数值优化题，本地标尺定标严禁只用 Python 摸底，必须编写并运行原生 gcc/clang++ -O3 增量强搜索（Tabu/BLS/ILS）实测压测 30–60 秒/题，据此收紧 SOTA 相对误差带（或提升问题维度/单次评估成本），使原生 C++ -O3 强基线稳定落在 35–60 分区间，同时走三档本地验包门控（Truth-Ceiling=1.0、Nop=0.0、Naive<=0.15、5m-Ref ∈ [0.22, 0.38]、Gap>=+0.10）。",
+      "pre_submit_check": "轨道四数学题在 README.md 与 verification/ 记录原生 C/C++ -O3 压测实测分（须 <= 60 分），确认高吞吐编译搜索不会击穿 70 分红线。",
+      "incidents": [
+        {
+          "slug": "paper-1095942584557109257",
+          "observed": "数学 v2（QAPLIB tai50a/60a/80a/100a 秘密同构，gap_floor=3.0%–3.2%）在 2 分钟 Python 向量化 RTS 摸底得 60.71，但在 TaskArena kimi-code(v5)+kimi-k3.1-pro（Run 9cc7ace1，40m/55 calls）实测得 82.75，超出 70 分硬上限；而同期 4 个外部真实真值预测题（材料 28.06、生物 25.10、环境 40.86、流体 23.85）全部精准命中黄金难带。",
+          "evidence": "TaskArena 9cc7ace1-157a-491b-86c2-464e11a1b658 (82.75)",
+          "recorded_at": "2026-11-28T04:15:00Z"
+        }
+      ]
+    }
+  ]
+}

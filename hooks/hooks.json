@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "python3 -B ./hooks/autask_guard.py beforeShellExecution",
+        "timeout": 5
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "python3 -B ./hooks/autask_guard.py preToolUse",
+        "timeout": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "autask-quality-rubric-v1",
+  "name": "AuTask 黑盒科学难度与反作弊声明式质量核验",
+  "description": "面向多轮交互式 Agent（terminus-2）的去白盒化、独立判分与抗捷径核验维度，可用于 TaskArena quality-rubric@1 注册或本地评审。",
+  "dimensions": [
+    {
+      "id": "no_whitebox_recipe",
+      "title": "禁止白盒分步算法规格书（FM-009）",
+      "blocking": true,
+      "criterion": "instruction.md 只描述研究场景、原始观测与最终科学目标，不按顺序口授估计器路线、离散时间步推进细节或中间推导公式。"
+    },
+    {
+      "id": "no_scaffolding_checkpoints",
+      "title": "终态计分无中间送分路标",
+      "blocking": true,
+      "criterion": "主要权重集中在最终留出干预预测、反演重建或优化目标上，中间数据清洗/校准字段占比严格低于 15%。"
+    },
+    {
+      "id": "non_trivial_uncertainty",
+      "title": "非平凡观测噪声与机制辨析（FM-002）",
+      "blocking": true,
+      "criterion": "公开观测含真实尺度噪声、混杂或非凸耦合，不能靠无噪短小数代数反解至机器精度。"
+    },
+    {
+      "id": "objective_independent_verifier",
+      "title": "客观独立判分与防泄漏（TB-Science C.01-C.03 / D.01）",
+      "blocking": true,
+      "criterion": "独立 /tests 容器自包含判分，接受等价正确解，/app 环境零参考解与真值泄漏，且总源码体积适配 100KB 审计预算。"
+    },
+    {
+      "id": "cutoff_provenance_exact",
+      "title": "精确 UTC 论文公开时刻锚点（FM-008）",
+      "blocking": true,
+      "criterion": "具备精确至分钟/秒的 Earliest-Public UTC 截止时间与统一中文联网禁令条款，不以 Crossref created 或 arXiv 提交时间冒充公开时刻。"
+    }
+  ]
+}

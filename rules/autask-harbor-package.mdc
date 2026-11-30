@@ -1,0 +1,32 @@
+---
+description: Harbor 1.4 题包文件、独立判分器 checker.py、精确 UTC 溯源与目录卫生硬护栏（编辑题包关键文件时自动激活）
+globs: "**/task.toml,**/checker.py,**/solve.py,**/solve.sh,**/test.sh,**/source_provenance.json,**/instruction.md,**/README.md"
+alwaysApply: false
+---
+
+# AuTask Harbor 1.4 题包工程规范（文件级自动护栏）
+
+编辑上述任一题包文件时，必须逐条满足以下确定性阻断规则：
+
+1. **`task.toml`（`B.05` / `F.23` / `H.04` / `P0.01`）**：
+   - `schema_version = "1.4"`，顶层声明 `artifacts = ["/app/outputs/answers.json"]`（与 `instruction.md` 100% 一致）；
+   - `[verifier] environment_mode = "separate"`；
+   - `[agent] timeout_sec <= 18000`；
+   - `[metadata]` 必填：`discipline`、`category`、`expert_time_estimate_hours > 0`、`truth_mode`、`paper_cutoff_utc`、`cutoff_granularity = "exact"`、`reference_min_reward = 0.22`、`reference_max_reward = 0.38`、`naive_max_reward = 0.15`、`reference_min_gap_over_naive = 0.10`。
+2. **`instruction.md`（`A.06` / `P0.01` / `FM-001` / `FM-009`）**：
+   - 结果导向，严禁写分步建模配方、显式离散更新公式或中间路标送分；
+   - 必须包含统一联网截止条款（含「本题允许联网」「禁止查阅本题来源论文的任何版本」「请列出作答时实际使用的外部来源」与精确 UTC 时刻）；
+   - 真实真值预测题严禁泄露原始 DOI、原论文标题、数据源库名（如 UCI/Matbench/ChEMBL/QAPLIB/NASA/CASP）、原始化学式/SMILES/地名/实例代号。
+3. **`tests/checker.py`（`C.02` / `FM-004`）**：
+   - 仅允许 Python 3.12 标准库（严禁 `import numpy/scipy/pandas/sklearn/torch`，严禁运行期 `pip/apt install`）；
+   - 必须同时写出 `/logs/verifier/reward.txt`、`/logs/verifier/reward.json`（`{"reward": score}`）与 `/logs/verifier/breakdown.json`；
+   - 空跑/异常稳定得 `0.0`，评分映射使用线性或轻幂 `<= 1.15`，禁止单一上游误差连坐清零。
+4. **`tests/source_provenance.json`（`FM-008` / `D.05`）**：
+   - 严禁出现 `api.crossref.org` 或 `Crossref created` / `license.start`；
+   - 仅保留真实首发公开事件精确 UTC（如 MDPI `/notes`、arXiv 公告时刻 `status = "verified_public_event"`）；
+   - 记录 `data_sources`（综述题另记 `cited_studies`），确认外部数据源严格早于 `paper_cutoff_utc`。
+5. **`solution/` 与 `verification/` 分层卫生（`B.07` / `FM-006` / `FM-007`）**：
+   - `solution/` 只保留干净的 `solve.sh` + `solve.py`（必须真实读取 `/app/data/`，严禁混入 `ablation` / `decoy_` 自测开关）；
+   - `verification/` 隔离存放 `build_dataset.py`、`truth_ceiling.json`、`naive_submission.json`（及可选 `qwen4_max_rewrite_receipt.json`、`qwen4_max_review.json`，绝不进 `environment/`）；
+   - 如执行 `autask_qwen_rewrite` 题面去痕改写，必须先以 `apply=false` 审校 Diff（确认保留 `$...$` 行内公式、无源数据集专有名词回弹、无数字/契约改动），再以 `apply=true` 回填并复跑 `autask_audit`；
+   - 所有目录与 `.sh` 权限为 `0755`，普通文件 `0644`，零软链接、零 `__pycache__`、零 `.pyc` / `.DS_Store`。

@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "types": [
+    {
+      "id": "truth-prediction",
+      "name": "真实论文真值外推预测（P0 首选）",
+      "truth_mode": "empirical_ood",
+      "core_focus": "直接采用来源论文实测数据、补充材料（SI）或高保真 DNS/DFT/实验库真实测量值，完成去标识化与真 OOD 留出切分（跨化学家族、跨工况、跨批次、跨站点），预测自然界/真实实验真值。",
+      "hardness_levers": [
+        "真值来自真实实验或昂贵高保真计算而非出题模型合成方程（破除 FM-013 同代对称陷阱与 FM-011 残差神谕）",
+        "按跨体系/跨温压/跨批次 OOD 切分，使通用黑盒 ML 明显过拟合（<= 35–45 分）",
+        "三档本地验包：Truth-Ceiling=1.0、Nop=0.0/朴素<=0.15、5 分钟无泄漏参考基线 0.22–0.38（领先朴素 >= +0.10，线性/轻幂 <= 1.15）"
+      ],
+      "reference_skill": "$AUTASK_HOME/skills/autask-harden/SKILL.md"
+    },
+    {
+      "id": "review-meta-prediction",
+      "name": "综述引文实测汇编跨研究真值预测（P0 综述解法）",
+      "truth_mode": "review_meta_ood",
+      "core_focus": "面向 out 887 题中的综述/概念型论文：汇编综述直接引用的多篇一手实验文献实测数据（或权威实测库），按 Leave-One-Study/System-Out 留出整篇实验室研究或材料体系预测真实测量值。",
+      "hardness_levers": [
+        "跨实验室/跨材料体系真 OOD 外推，天然具备跨研究结构异质性与真实实验误差",
+        "去标识化样本/研究编号与文献 DOI，防止查表记忆",
+        "tests/source_provenance.json 完整溯源每篇引文一手实验 DOI 与发表日期"
+      ],
+      "reference_skill": "$AUTASK_HOME/skills/autask-harden/SKILL.md"
+    },
+    {
+      "id": "inverse-problem",
+      "name": "逆问题与高保真场/结构重建",
+      "truth_mode": "high_fidelity_surrogate_ood",
+      "core_focus": "优先基于真实观测或离线高保真模拟数据反推隐结构、机制参数或未见高工况真值；禁止在题面口授估计器步骤。",
+      "hardness_levers": [
+        "真实观测畸变或高保真 DNS/DFT/FEM 昂贵算例留出真值（60 分钟无法暴力重算）",
+        "竞争模型族或截断/缺测机制辨析",
+        "仅对最终留出预测或隐结构保真度连续计分"
+      ],
+      "reference_skill": "./external/authoring-toolkit/plugins/taskfoundry/question-types/inverse-problem-teacher/v2/SKILL.md"
+    },
+    {
+      "id": "optimization",
+      "name": "科学优化与控制设计（锚定真实 SOTA / 对偶上界）",
+      "truth_mode": "theoretical_sota_bound",
+      "core_focus": "在紧耦合守恒或物理约束下寻找超越粗糙基线的连续/组合最优方案；满分线严禁由 30 秒参考脚本定标（FM-012），必须锚定真实发表 SOTA 或严格数学对偶上界。",
+      "hardness_levers": [
+        "锚定真实发表 SOTA / 数学对偶松弛上界 / 离线大算力深搜前沿",
+        "多物理场或资源紧耦合约束",
+        "60 分钟通用 NumPy + SLSQP + 2-opt 稳定落在 25–65 分"
+      ],
+      "reference_skill": "./external/authoring-toolkit/plugins/taskfoundry/question-types/optimization-teacher/v9/SKILL.md"
+    },
+    {
+      "id": "inverse-synthesis",
+      "name": "逆合成与实现路线设计",
+      "truth_mode": "empirical_ood",
+      "core_focus": "由目标性能/产物规格反推满足多步相容性、稳定性与真实实验约束的可行路线，优先结合真实文献实验成败与产率数据。",
+      "hardness_levers": [
+        "真实实验反应条件/相容性/稳定性数据支撑",
+        "接受多种科学等价合法方案而非绑定单一参考路线",
+        "对不可行或捷径方案严格零分或低分"
+      ],
+      "reference_skill": "./external/authoring-toolkit/plugins/taskfoundry/question-types/inverse-synthesis-teacher/v4/SKILL.md"
+    }
+  ]
+}

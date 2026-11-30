@@ -1,0 +1,14 @@
+{
+  "name": "autask",
+  "displayName": "AuTask",
+  "version": "0.3.0",
+  "description": "AuTask v0.3 (Autonomous + Authoring Task)：面向 out 887 题全集的「外部真实科研真值预测（含综述引文汇编）」主范式引擎，内置三档 Harbor 1.4 验包、本地 TB-Science 106 项准则审计与 TaskArena kimi-k3.1-pro 零本机 token 难度闭环。",
+  "author": {
+    "name": "AuTask"
+  },
+  "suggestedPrompts": [
+    "用 AuTask v0.3 按真实论文真值预测主范式（empirical_ood / review_meta_ood）升级 out 原题并跑三档本地验包",
+    "用 AuTask v0.3 对当前题包执行本地 TB-Science 106 项准则审计（含 P0.01 去标识化检查）并自动修复阻断项",
+    "用 AuTask v0.3 零本机 token 提交 TaskArena kimi-k3.1-pro 实测并执行 diagnose + iterate 自动闭环"
+  ]
+}

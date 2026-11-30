@@ -1,0 +1,38 @@
+{
+  "name": "autask",
+  "displayName": "AuTask v0.3",
+  "version": "0.3.1",
+  "description": "AuTask v0.3 + FM-014 科学评测题自治生产引擎（Cursor / Antigravity / Codex 单源三端兼容）：面向 out 887 题全集的外部真实科研真值预测四轨范式、三档 Harbor 1.4 本地验包、本地 TB-Science 106 项准则审计、原生 C++ -O3 数学压测护栏与 TaskArena 零本机 token 并发闭环。",
+  "author": {
+    "name": "AuTask"
+  },
+  "license": "MIT",
+  "keywords": [
+    "autask",
+    "harbor",
+    "benchmark",
+    "science",
+    "taskarena",
+    "ood",
+    "tb-science",
+    "mcp"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "science-benchmark",
+    "harbor-1.4",
+    "taskarena",
+    "mcp",
+    "rules",
+    "skills",
+    "commands"
+  ],
+  "rules": "./rules/",
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./mcp.json",
+  "logo": "assets/logo.jpg",
+  "homepage": "https://sksx085.github.io/AuTask/",
+  "repository": "https://github.com/sksx085/AuTask"
+}
