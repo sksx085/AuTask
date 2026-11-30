@@ -861,16 +861,28 @@ def _evaluate_lock3_and_lock4(
     ledger_path = cand_dir / "verification" / "receipts" / "fm015-eval-ledger.json"
 
     if truth_mode == "theoretical_sota_bound":
-        # Uses FM-014 C++ -O3 probe receipt if present
-        cpp_rec_p = cand_dir / "verification" / "cpp_o3_calibration.json"
-        if not cpp_rec_p.is_file():
+        # Uses FM-014 C++ -O3 probe receipt (cpp_o3_calibration.json or cpp_stress_summary.json)
+        cpp_rec_p = next(
+            (cand_dir / "verification" / fn for fn in ("cpp_o3_calibration.json", "cpp_stress_summary.json") if (cand_dir / "verification" / fn).is_file()),
+            None,
+        )
+        if cpp_rec_p is None:
             return (
-                {"status": "PENDING", "reason": "理论/组合 SOTA 题缺少 verification/cpp_o3_calibration.json 原生编译强搜索摸底回执"},
+                {"status": "PENDING", "reason": "理论/组合 SOTA 题缺少 verification/cpp_o3_calibration.json (或 cpp_stress_summary.json) 原生编译强搜索摸底回执"},
                 {"status": "PENDING", "reason": "待提供原生编译阶梯答卷回放验证锁 4"},
             )
         cpp_rec = read_json(cpp_rec_p, {})
-        probe_pts = float(cpp_rec.get("cpp_o3_points_100", 0.0))
-        base_pts = float((ref_reward or 0.0) * 100.0)
+        ts = cpp_rec.get("tier_summary") or {}
+        env_up = (cpp_rec.get("multi_seed_raw_60s_envelope") or {}).get("envelope_reward_upper_bound")
+        raw_probe = cpp_rec.get("cpp_o3_points_100")
+        if raw_probe is None:
+            raw_r = env_up if env_up is not None else ts.get("cpp_o3_4min_reward", 0.0)
+            raw_probe = float(raw_r) * 100.0 if float(raw_r) <= 1.0 else float(raw_r)
+        probe_pts = float(raw_probe)
+        base_r = ref_reward if ref_reward is not None else ts.get("reference_5m_reward", 0.0)
+        naive_r = naive_reward if naive_reward is not None else ts.get("naive_reward", 0.0)
+        base_pts = float(base_r) * 100.0 if float(base_r) <= 1.0 else float(base_r)
+        naive_pts = float(naive_r) * 100.0 if float(naive_r) <= 1.0 else float(naive_r)
         gap = probe_pts - base_pts
         ok3 = (45.0 <= probe_pts <= 75.0) and (gap >= 18.0)
         l3 = {
@@ -878,11 +890,14 @@ def _evaluate_lock3_and_lock4(
             "base_max_100": round(base_pts, 2),
             "probe_100": round(probe_pts, 2),
             "gap_100": round(gap, 2),
-            "reason": f"FM-014 C++ -O3 探针={probe_pts:.2f} ∈ [45,75], 领先参考解 +{gap:.2f} (>=+18)" if ok3 else f"C++ -O3 探针={probe_pts:.2f}, Gap=+{gap:.2f} 未满足 [45,75] 且 >=+18",
+            "reason": f"FM-014 C++ -O3 探针包络={probe_pts:.2f} ∈ [45,75], 领先参考解 +{gap:.2f} (>=+18)" if ok3 else f"C++ -O3 探针={probe_pts:.2f}, Gap=+{gap:.2f} 未满足 [45,75] 且 >=+18",
         }
+        ladder = [0.0, round(naive_pts, 2), round(base_pts, 2), round(probe_pts, 2), 100.0]
+        mono_ok = all(ladder[i] < ladder[i + 1] - 0.5 for i in range(len(ladder) - 1))
         l4 = {
-            "status": "PASS" if (base_pts > (naive_reward or 0.0) * 100.0 and probe_pts > base_pts) else "PENDING",
-            "reason": "组合目标严格单调阶梯核验通过",
+            "status": "PASS" if mono_ok else "FAIL",
+            "ladder_100": ladder,
+            "reason": f"组合目标五级阶梯严格单调 {ladder}" if mono_ok else f"组合目标阶梯未单调 {ladder}",
         }
         return l3, l4
 

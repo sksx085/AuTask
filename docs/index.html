@@ -328,84 +328,134 @@
     .badge.dark { background: #141619; color: #FFFFFF; }
     .badge.amber { background: rgba(217, 119, 6, 0.10); color: #B45309; border: 1px solid rgba(217, 119, 6, 0.30); }
 
-    /* Pipeline Flowchart */
-    .pipe-wrap {
+    /* Architecture Diagram & Research-Value Proof */
+    .arch-card {
       background: #FFFFFF;
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 16px;
+      padding: 28px 28px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
     }
-    .pipe-flow {
-      display: grid;
-      grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr;
-      align-items: stretch;
-      gap: 6px;
-    }
-    .pipe-node {
-      background: var(--bg-subtle);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px 14px;
+    .arch-card-head {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: border-color 0.15s, transform 0.15s;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
     }
-    .pipe-node:hover { border-color: var(--ink); transform: translateY(-2px); }
-    .pipe-node.accent-node {
-      background: linear-gradient(180deg, #FFF7F7 0%, #FFFFFF 100%);
-      border-color: var(--red-border);
-    }
-    .pipe-step {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--red);
-      letter-spacing: 0.05em;
-    }
-    .pipe-node h3 { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
-    .pipe-node p { font-size: 12.2px; color: var(--ink-2); line-height: 1.5; }
-    .pipe-tag {
-      margin-top: auto;
-      padding-top: 8px;
-      font-size: 11px;
-      color: var(--muted);
-      border-top: 1px dashed var(--line-strong);
-    }
-    .pipe-arrow {
+    .arch-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
       display: flex;
       align-items: center;
-      justify-content: center;
-      color: var(--red);
-      font-weight: 800;
-      font-size: 18px;
+      gap: 10px;
+    }
+    .arch-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .arch-svg {
+      display: block;
+      width: 100%;
+      min-width: 880px;
+      height: auto;
     }
 
-    /* Five-tier Gate Bar */
-    .gate-bar-card {
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px 26px;
+    /* Four Research-Value Pillars */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
       margin-bottom: 22px;
     }
-    .gate-bar-title {
-      font-size: 15px; font-weight: 700; margin-bottom: 16px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-    }
-    .tier-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-    .tier-step {
+    .value-card {
+      background: #FFFFFF;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px;
-      background: var(--bg-subtle);
+      border-radius: 14px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s, transform 0.16s;
     }
-    .tier-step.highlight { background: #FFF6F6; border-color: var(--red-border); }
-    .tier-score { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
-    .tier-step.highlight .tier-score { color: var(--red); }
-    .tier-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-    .tier-note { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .value-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .value-card.featured-val {
+      background: linear-gradient(180deg, #FFF8F8 0%, #FFFFFF 65%);
+      border-color: var(--red-border);
+    }
+    .value-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .value-lock {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #F3F4F6;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .value-card.featured-val .value-lock {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+    .value-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .value-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .value-card p {
+      font-size: 13.2px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+    .value-metric {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line-strong);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .value-card.featured-val .value-metric { color: var(--red); }
+
+    /* Reward Runway Card */
+    .runway-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .runway-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .runway-title { font-size: 15.5px; font-weight: 800; color: var(--ink); }
 
     /* 5-Layer QC Strip */
     .qc-grid {
@@ -564,16 +614,14 @@
 
     @media (max-width: 980px) {
       .hero-top, .track-grid, .client-grid, .tools-grid, .qc-grid { grid-template-columns: 1fr; }
-      .pipe-flow { grid-template-columns: 1fr; gap: 10px; }
-      .pipe-arrow { transform: rotate(90deg); height: 20px; }
+      .value-grid { grid-template-columns: repeat(2, 1fr); }
       .kpi-grid { grid-template-columns: repeat(3, 1fr); }
-      .tier-steps { grid-template-columns: 1fr; }
       .bench-row { grid-template-columns: 1fr; gap: 10px; }
       .bench-score-box { text-align: left; }
       nav { display: none; }
     }
     @media (max-width: 560px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid, .value-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -585,10 +633,10 @@
         <span class="version-pill mono">v0.3.1 · FM-014</span>
       </a>
       <nav>
-        <a href="#pipeline">核心流程</a>
+        <a href="#pipeline">闭环架构</a>
         <a href="#tracks">四轨路由</a>
         <a href="#qc">五层质控</a>
-        <a href="#benchmarks">15 题总览</a>
+        <a href="#benchmarks">10 题黄金榜</a>
         <a href="#plugins">多端插件</a>
       </nav>
       <div class="nav-actions">
@@ -616,9 +664,9 @@
             <div class="hero-cta">
               <a class="btn btn-primary" href="https://github.com/sksx085/AuTask/releases/latest" target="_blank" rel="noopener">下载 Cursor 便携包 v0.3.1</a>
               <a class="btn btn-dark" href="https://github.com/sksx085/AuTask/blob/main/DESIGN_AND_METHODOLOGY.md" target="_blank" rel="noopener">阅读完整设计思路 (.md)</a>
-              <a class="btn btn-outline" href="#benchmarks">查看 15 题交付总榜</a>
+              <a class="btn btn-outline" href="#benchmarks">查看 10 题实测黄金榜</a>
             </div>
-            <p class="hero-subnote">10 题实测全命中 [22.45, 53.70] + 5 题 Cursor 扩产本地验绿 · 17/17 单测通过 · MIT 开源</p>
+            <p class="hero-subnote">10/10 全五学科真机命中 [22.45, 53.70] · FM-015 五道锁 + FM-016 铁腕鉴真 · 18/18 单测通过</p>
           </div>
 
           <div class="install-card">
@@ -632,7 +680,7 @@
             </div>
             <div class="install-body" id="installCode"></div>
             <div class="install-footer">
-              <a class="dl-pill" id="directDlLink" href="https://github.com/sksx085/AuTask/releases/download/v0.3.1/autask-cursor-plugin-v0.3.1.zip" target="_blank" rel="noopener">↓ 直接下载插件包 (.zip · 302 KB)</a>
+              <a class="dl-pill" id="directDlLink" href="https://github.com/sksx085/AuTask/releases/download/v0.3.1/autask-cursor-plugin-v0.3.1.zip" target="_blank" rel="noopener">↓ 直接下载插件包 (.zip · 330 KB)</a>
               <span><span class="dot-green"></span>复制上方提示词发给 Agent 自动下载安装</span>
             </div>
           </div>
@@ -640,114 +688,229 @@
 
         <div class="kpi-grid">
           <div class="kpi">
-            <div class="kpi-val red mono">15 题</div>
-            <div class="kpi-label">10 黄金实测 + 5 Cursor 扩产验绿</div>
-          </div>
-          <div class="kpi">
             <div class="kpi-val red mono">10 / 10</div>
-            <div class="kpi-label">全五学科命中 [22.45, 53.70]</div>
+            <div class="kpi-label">全五学科真机命中 [22.45, 53.70]</div>
           </div>
           <div class="kpi">
-            <div class="kpi-val mono">32.41</div>
-            <div class="kpi-label">kimi-k3.1-pro 实测均分</div>
+            <div class="kpi-val red mono">FM-015</div>
+            <div class="kpi-label">RL 可学习梯度五道锁门控</div>
           </div>
           <div class="kpi">
-            <div class="kpi-val mono">10 / 10</div>
-            <div class="kpi-label">qwen4-max 去痕审校过检</div>
+            <div class="kpi-val mono">FM-016</div>
+            <div class="kpi-label">铁腕封杀无量纲黑盒与玩具集</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val mono">1.8 ms</div>
+            <div class="kpi-label">out-887 历史轨迹 O(1) 秒查</div>
           </div>
           <div class="kpi">
             <div class="kpi-val mono">106 项</div>
             <div class="kpi-label">本地确定性科学准则（0 阻断）</div>
           </div>
           <div class="kpi">
-            <div class="kpi-val mono">FM-014</div>
-            <div class="kpi-label">原生 C++ -O3 算力防穿顶</div>
+            <div class="kpi-val mono">18 / 18</div>
+            <div class="kpi-label">全链路自动化单测通过</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PIPELINE FLOWCHART & FIVE-TIER GATE -->
+    <!-- ARCHITECTURE DIAGRAM & RESEARCH-VALUE PROOF -->
     <section id="pipeline">
       <div class="container">
         <div class="sec-head">
           <div>
-            <div class="sec-eyebrow">End-to-End Autonomous Pipeline</div>
-            <h2>AuTask v0.3 标准化出题与校准流水线</h2>
-            <p class="sec-desc">从原论文精确溯源到多端插件化交付，五步确定性闭环确保每道题兼具真实科研深度与可验证可解性。</p>
+            <div class="sec-eyebrow">Research-Grade RL Task Architecture · FM-015 &amp; FM-016</div>
+            <h2>AuTask 科学出题与可学习梯度闭环架构</h2>
+            <p class="sec-desc">不止“防满分”，更以确定性工程证明每一道题<strong>真有科研价值、真有训练梯度</strong>——保留真实物理量纲、不可查表反推、留出域确定可学、奖励随科学建模深度单调上升。</p>
           </div>
         </div>
 
-        <div class="pipe-wrap">
-          <div class="pipe-flow">
-            <div class="pipe-node">
-              <span class="pipe-step mono">STEP 01</span>
-              <h3>原题溯源与四轨判型</h3>
-              <p>核验论文首发精确 UTC（禁 Crossref created），按论文类型路由至四条外部真值轨道。</p>
-              <div class="pipe-tag mono">FM-008 · 4 Tracks</div>
+        <!-- 1. Vector Closed-Loop System Architecture Diagram -->
+        <div class="arch-card">
+          <div class="arch-card-head">
+            <div class="arch-card-title">
+              <span class="badge red">端到端自治闭环</span>
+              <span>从历史轨迹秒查到五道锁 SHA-256 回执与真机挂测</span>
             </div>
-            <div class="pipe-arrow" aria-hidden="true">→</div>
-            <div class="pipe-node">
-              <span class="pipe-step mono">STEP 02</span>
-              <h3>外部真值与去标识化</h3>
-              <p>获取早于截断时刻的真实实验/高保真/人类 SOTA 数据，去标识化防查表并构造真 OOD 留出或秘密同构。</p>
-              <div class="pipe-tag mono">P0.01 · Zero Lookup</div>
-            </div>
-            <div class="pipe-arrow" aria-hidden="true">→</div>
-            <div class="pipe-node accent-node">
-              <span class="pipe-step mono">STEP 03</span>
-              <h3>温和标尺与五档摸底</h3>
-              <p>纯标准库 <code class="mono">checker.py</code>（轻幂 ≤ 1.15）；实测 Naive、5m 参考解（Gap ≥ +10）与强模型 / <code class="mono">clang++ -O3</code> 摸底。</p>
-              <div class="pipe-tag mono">Ref ∈ [22, 38] · FM-014</div>
-            </div>
-            <div class="pipe-arrow" aria-hidden="true">→</div>
-            <div class="pipe-node accent-node">
-              <span class="pipe-step mono">STEP 04</span>
-              <h3>本地验包、审计与审校</h3>
-              <p>无网 Harbor 1.4 Docker 跑通三档门控 + 本地 106 项准则 0 阻断 + <code class="mono">qwen4-max</code> 题面去痕审校。</p>
-              <div class="pipe-tag mono">verify-local · audit · qwen4</div>
-            </div>
-            <div class="pipe-arrow" aria-hidden="true">→</div>
-            <div class="pipe-node">
-              <span class="pipe-step mono">STEP 05</span>
-              <h3>并发实测与看板归档</h3>
-              <p>零本机 token 并发挂测 TaskArena（<code class="mono">--no-wait</code>），回执自动归档并更新多端插件队列看板。</p>
-              <div class="pipe-tag mono">TaskArena · [22.45, 53.70]</div>
-            </div>
+            <span class="mono" style="font-size:12px;color:var(--muted);">PASS 准入训练库 · PENDING 待验禁入 · FAIL 自动打回重构</span>
+          </div>
+
+          <div class="arch-svg-wrap">
+            <svg class="arch-svg" viewBox="0 0 1060 326" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AuTask 端到端科学出题与五道锁闭环架构图">
+              <defs>
+                <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#141619" />
+                </marker>
+                <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D9232E" />
+                </marker>
+                <linearGradient id="redCardBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFF6F6" />
+                  <stop offset="100%" stop-color="#FFFFFF" />
+                </linearGradient>
+              </defs>
+
+              <!-- Stage 01 -->
+              <rect x="12" y="14" width="232" height="208" rx="14" fill="#FAFAFB" stroke="#D1D5DB" stroke-width="1.5" />
+              <rect x="28" y="30" width="76" height="22" rx="6" fill="#141619" />
+              <text x="66" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">STAGE 01</text>
+              <text x="28" y="78" font-family="Inter, PingFang SC, sans-serif" font-size="16.5" font-weight="800" fill="#141619">轨迹分诊与精确溯源</text>
+              <text x="28" y="106" font-family="Inter, PingFang SC, sans-serif" font-size="12.8" fill="#374151">• 1.8ms 秒查旧分与捷径信号</text>
+              <text x="28" y="130" font-family="Inter, PingFang SC, sans-serif" font-size="12.8" fill="#374151">• 锁定 MDPI/arXiv 精确 UTC</text>
+              <text x="28" y="154" font-family="Inter, PingFang SC, sans-serif" font-size="12.8" fill="#374151">• 按论文判型路由至四轨真值</text>
+              <rect x="28" y="178" width="200" height="28" rx="7" fill="#FFFFFF" stroke="#E5E7EB" />
+              <text x="128" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="600" fill="#4B5563">trajectory_lookup · FM-008</text>
+
+              <!-- Arrow 01 -> 02 -->
+              <line x1="246" y1="118" x2="276" y2="118" stroke="#141619" stroke-width="2" marker-end="url(#arrowInk)" />
+
+              <!-- Stage 02 -->
+              <rect x="280" y="14" width="232" height="208" rx="14" fill="#FAFAFB" stroke="#D1D5DB" stroke-width="1.5" />
+              <rect x="296" y="30" width="76" height="22" rx="6" fill="#141619" />
+              <text x="334" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">STAGE 02</text>
+              <text x="296" y="78" font-family="Inter, PingFang SC, sans-serif" font-size="16.5" font-weight="800" fill="#141619">真科学数据与防查表</text>
+              <text x="296" y="106" font-family="Inter, PingFang SC, sans-serif" font-size="12.8" fill="#374151">• 原论文/权威科研库真实测量</text>
+              <text x="296" y="130" font-family="Inter, PingFang SC, sans-serif" font-size="12.8" font-weight="700" fill="#141619">• 保留真实物理量纲（禁 f01）</text>
+              <text x="296" y="154" font-family="Inter, PingFang SC, sans-serif" font-size="12.8" fill="#374151">• 多对一物理特征 (k-匿名 ≥ 5)</text>
+              <rect x="296" y="178" width="200" height="28" rx="7" fill="#FFF1F2" stroke="#FECDD3" />
+              <text x="396" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="700" fill="#D9232E">FM-016 鉴真 · 锁0 防反查</text>
+
+              <!-- Arrow 02 -> 03 -->
+              <line x1="514" y1="118" x2="544" y2="118" stroke="#D9232E" stroke-width="2.2" marker-end="url(#arrowRed)" />
+
+              <!-- Stage 03 (Core Highlighted) -->
+              <rect x="548" y="14" width="232" height="208" rx="14" fill="url(#redCardBg)" stroke="#D9232E" stroke-width="2" />
+              <rect x="564" y="30" width="76" height="22" rx="6" fill="#D9232E" />
+              <text x="602" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">STAGE 03</text>
+              <text x="764" y="45" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#D9232E">CORE GATE</text>
+              <text x="564" y="78" font-family="Inter, PingFang SC, sans-serif" font-size="16.5" font-weight="800" fill="#141619">可学习梯度五道锁验包</text>
+              <text x="564" y="106" font-family="Inter, PingFang SC, sans-serif" font-size="12.8" fill="#374151">• 留出域 GroupKFold R² ≥ 0.65</text>
+              <text x="564" y="130" font-family="Inter, PingFang SC, sans-serif" font-size="12.8" fill="#374151">• 扣噪声地板标尺 + 探针 [45,75]</text>
+              <text x="564" y="154" font-family="Inter, PingFang SC, sans-serif" font-size="12.8" fill="#374151">• 签发 6 项 SHA-256 指纹回执</text>
+              <rect x="564" y="178" width="200" height="28" rx="7" fill="#D9232E" />
+              <text x="664" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="700" fill="#FFFFFF">verify-local · fm015.json</text>
+
+              <!-- Arrow 03 -> 04 -->
+              <line x1="782" y1="118" x2="812" y2="118" stroke="#141619" stroke-width="2" marker-end="url(#arrowInk)" />
+
+              <!-- Stage 04 -->
+              <rect x="816" y="14" width="232" height="208" rx="14" fill="#FAFAFB" stroke="#141619" stroke-width="1.6" />
+              <rect x="832" y="30" width="76" height="22" rx="6" fill="#141619" />
+              <text x="870" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">STAGE 04</text>
+              <text x="832" y="78" font-family="Inter, PingFang SC, sans-serif" font-size="16.5" font-weight="800" fill="#141619">秒审、去痕与真机入库</text>
+              <text x="832" y="106" font-family="Inter, PingFang SC, sans-serif" font-size="12.8" fill="#374151">• 3s 核对回执指纹 + 106 项审计</text>
+              <text x="832" y="130" font-family="Inter, PingFang SC, sans-serif" font-size="12.8" fill="#374151">• qwen4-max 独立题面去痕审校</text>
+              <text x="832" y="154" font-family="Inter, PingFang SC, sans-serif" font-size="12.8" fill="#374151">• TaskArena 实测 ≤ 70 准入训练池</text>
+              <rect x="832" y="178" width="200" height="28" rx="7" fill="#ECFDF5" stroke="#A7F3D0" />
+              <text x="932" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="700" fill="#047857">PASS → RL Training Pool</text>
+
+              <!-- Closed-Loop Reject / Recalibrate Return Bus -->
+              <path d="M 664 222 L 664 290" stroke="#D9232E" stroke-width="1.8" stroke-dasharray="5,4" fill="none" />
+              <path d="M 932 222 L 932 290 L 396 290 L 396 227" stroke="#D9232E" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrowRed)" />
+              <rect x="424" y="272" width="490" height="36" rx="18" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4" />
+              <text x="669" y="294" text-anchor="middle" font-family="Inter, PingFang SC, sans-serif" font-size="12.3" font-weight="700" fill="#B91C1C">↺ 自动阻断退回重构：FM-016 黑盒列/玩具表 · 锁1 R²&lt;0.65 · 锁3 探针∉[45,75] 或分差&lt;+18 · 实测&gt;70</text>
+            </svg>
           </div>
         </div>
 
-        <div class="gate-bar-card">
-          <div class="gate-bar-title">
-            <span>五档可解性单调爬坡硬证据（彻底区分“真实科研壁垒”与“伪不可解”）</span>
-            <span class="mono" style="font-size:12.5px;color:var(--red);">Ref − Naive ≥ +10 pts · 轻幂 ≤ 1.15 · 非连坐 FM-004</span>
+        <!-- 2. Four Pillars Proving Real Scientific Research Value (FM-015 & FM-016) -->
+        <div class="value-grid">
+          <div class="value-card">
+            <div class="value-top">
+              <span class="value-lock mono">FM-016 + 锁 0</span>
+              <span class="value-num mono">PILLAR 01</span>
+            </div>
+            <h3>真物理量纲 &amp; 不可查表</h3>
+            <p>一票否决 <code class="mono">f01..f09</code> 无量纲仿射黑盒与 UCI 玩具集顶包，强制保留真实物理单位；禁直接给分子图/配位谱/接触矩阵，只给多对一物理统计描述符。</p>
+            <div class="value-metric mono">k-匿名 ≥ 5 · 精确再识别 ≤ 2%</div>
           </div>
-          <div class="tier-steps">
-            <div class="tier-step">
-              <div class="tier-score mono">0.00</div>
-              <div class="tier-name">Nop 空跑</div>
-              <div class="tier-note">无产物或异常提交稳定归零，无崩盘与误给分。</div>
+
+          <div class="value-card featured-val">
+            <div class="value-top">
+              <span class="value-lock mono">锁 1 · GroupKFold</span>
+              <span class="value-num mono">PILLAR 02</span>
             </div>
-            <div class="tier-step">
-              <div class="tier-score mono">≤ 15</div>
-              <div class="tier-name">Naive 朴素基线</div>
-              <div class="tier-note">均值 / 普通线性 Ridge，杜绝简单回归躺赢。</div>
+            <h3>留出域确定可学（零纯噪）</h3>
+            <p>按骨架/批次/论文分组（折内独立标准化与调参），诊断留出域可解释方差天花板，精准淘汰去标识化过度或跨研究方差失控的纯噪声废题。</p>
+            <div class="value-metric mono">R²_ceiling ≥ 0.65 (目标 0.75–0.92)</div>
+          </div>
+
+          <div class="value-card">
+            <div class="value-top">
+              <span class="value-lock mono">锁 2 · 噪声地板互核</span>
+              <span class="value-num mono">PILLAR 03</span>
             </div>
-            <div class="tier-step highlight">
-              <div class="tier-score mono">22 – 38</div>
-              <div class="tier-name">5m 无泄漏参考解</div>
-              <div class="tier-note">只读公开训练集，实测领先朴素 <strong>+13.2 ~ +25.7 分</strong>，硬证明特征确有可外推信号。</div>
+            <h3>扣除实验噪声释放有效标尺</h3>
+            <p>先定单次或复测口径（综述含研究间偏差 τ²），将物理噪声地板 <code class="mono">MAE_noise</code> 锚定至 <code class="mono">0.80</code> 分段线性映射，彻底消灭 [40, 100] 不可逾越的噪声死区。</p>
+            <div class="value-metric mono">MAE_noise ≤ 0.6 · MAE_naive</div>
+          </div>
+
+          <div class="value-card featured-val">
+            <div class="value-top">
+              <span class="value-lock mono">锁 3 + 锁 4 · 探针账本</span>
+              <span class="value-num mono">PILLAR 04</span>
             </div>
-            <div class="tier-step">
-              <div class="tier-score mono">40 – 60</div>
-              <div class="tier-name">强模型 / 4m C++ -O3</div>
-              <div class="tier-note">物理相似律 GP 或原生 <code class="mono">clang++ -O3</code> 千万级交换压测，证实投入越深分越高且不穿顶。</div>
-            </div>
-            <div class="tier-step">
-              <div class="tier-score mono">100.0</div>
-              <div class="tier-name">Truth-Ceiling</div>
-              <div class="tier-note">真实留出实验值或人类 SOTA 解跑独立判分器必得 1.00，排除约束矛盾。</div>
-            </div>
+            <h3>强正向单调 RL 奖励空间</h3>
+            <p>无泄漏探针限评 ≤ 3 次防过拟合，必须显著击败均值/kNN/线性/树/5m 参考解基线池；阶梯严格单调，常数/p95 截断/最近邻等投机卷全部 ≤ Naive。</p>
+            <div class="value-metric mono">Probe ∈ [45, 75] · 领先 ≥ +18 pts</div>
+          </div>
+        </div>
+
+        <!-- 3. Proportional 0-100 Continuous RL Reward Runway Diagram -->
+        <div class="runway-card">
+          <div class="runway-head">
+            <div class="runway-title">0 – 100 分段线性可学习奖励跑道（锁 2 标尺 + 锁 3 空间 + 锁 4 单调阶梯）</div>
+            <span class="mono" style="font-size:12px;color:var(--red);font-weight:700;">配对 Bootstrap 95% CI 下界 ≥ +10 pts · 非连坐 FM-004</span>
+          </div>
+          <div class="arch-svg-wrap">
+            <svg class="arch-svg" viewBox="0 0 1060 142" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="0到100可学习奖励跑道标尺图">
+              <!-- Base Track 0..100 (x=40 to x=1020, 9.8px per point) -->
+              <rect x="40" y="56" width="980" height="22" rx="11" fill="#F3F4F6" stroke="#E5E7EB" />
+
+              <!-- 0..15 Anti-gaming zone -->
+              <rect x="40" y="56" width="147" height="22" rx="11" fill="#E5E7EB" />
+              <!-- 22..38 Reference Baseline band -->
+              <rect x="255.6" y="56" width="156.8" height="22" rx="6" fill="#CBD5E1" />
+              <!-- 45..75 Core RL Learnable Probe Runway -->
+              <rect x="481" y="52" width="294" height="30" rx="8" fill="#FEE2E2" stroke="#D9232E" stroke-width="2" />
+
+              <!-- Advantage Span Callout above 30 -> 60 -->
+              <path d="M 334 44 L 334 26 L 628 26 L 628 44" stroke="#D9232E" stroke-width="1.8" fill="none" />
+              <rect x="372" y="10" width="218" height="24" rx="12" fill="#D9232E" />
+              <text x="481" y="26" text-anchor="middle" font-family="JetBrains Mono, PingFang SC, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">RL 正向可学习梯度 ΔR ≥ +18 pts</text>
+
+              <!-- Key Tick Pins -->
+              <!-- 0: Nop -->
+              <circle cx="40" cy="67" r="6" fill="#6B7280" />
+              <text x="40" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#141619">0</text>
+              <text x="58" y="122" text-anchor="middle" font-family="Inter, PingFang SC, sans-serif" font-size="11.8" fill="#6B7280">Nop / ≥2×Naive</text>
+
+              <!-- 10-15: Naive & Gaming Cap -->
+              <circle cx="138" cy="67" r="6" fill="#4B5563" />
+              <text x="148" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#141619">10 (≤15)</text>
+              <text x="152" y="122" text-anchor="middle" font-family="Inter, PingFang SC, sans-serif" font-size="11.8" fill="#4B5563">Naive / 投机上限</text>
+
+              <!-- 22-38: Base_max / 5m Ref -->
+              <circle cx="334" cy="67" r="6.5" fill="#141619" />
+              <text x="334" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#141619">22 – 38</text>
+              <text x="334" y="122" text-anchor="middle" font-family="Inter, PingFang SC, sans-serif" font-size="11.8" font-weight="600" fill="#141619">Base_max 基线池</text>
+
+              <!-- 45-75: Probe & Frontier RL Zone -->
+              <text x="628" y="71" text-anchor="middle" font-family="JetBrains Mono, PingFang SC, sans-serif" font-size="12.2" font-weight="800" fill="#B91C1C">45 ≤ Probe 探针 ≤ 75（发布门槛 ≤ 70）</text>
+              <text x="628" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#D9232E">45 – 75</text>
+              <text x="628" y="122" text-anchor="middle" font-family="Inter, PingFang SC, sans-serif" font-size="11.8" font-weight="700" fill="#D9232E">机理建模核心得分区（拒绝穿顶）</text>
+
+              <!-- 80: Noise Floor s_floor -->
+              <line x1="824" y1="48" x2="824" y2="86" stroke="#0F766E" stroke-width="2.5" />
+              <text x="824" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#0F766E">80 (s_floor)</text>
+              <text x="824" y="122" text-anchor="middle" font-family="Inter, PingFang SC, sans-serif" font-size="11.8" font-weight="600" fill="#0F766E">同口径噪声地板 MAE_noise</text>
+
+              <!-- 100: Truth Ceiling -->
+              <circle cx="1020" cy="67" r="7" fill="#141619" />
+              <text x="1008" y="102" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#141619">100.0</text>
+              <text x="1020" y="122" text-anchor="end" font-family="Inter, PingFang SC, sans-serif" font-size="11.8" font-weight="600" fill="#141619">Truth-Ceiling 真值</text>
+            </svg>
           </div>
         </div>
       </div>
@@ -861,30 +1024,25 @@
       </div>
     </section>
 
-    <!-- 15-TASK BENCHMARKS -->
+    <!-- 10-TASK VERIFIED GOLDEN BENCHMARKS -->
     <section id="benchmarks">
       <div class="container">
         <div class="sec-head">
           <div>
-            <div class="sec-eyebrow">Verified Deliverables · 15 Tasks Across All 5 Subjects</div>
-            <h2>15 道全五学科提难题交付总榜</h2>
-            <p class="sec-desc">包含 <strong>10 道 TaskArena 实测闭环黄金题</strong>（全员 qwen4-max 审校过检，实测 22.45–53.70）与 <strong>5 道 Cursor 插件扩产新题</strong>（全员本地三档与 106 项 0 阻断，待平台恢复挂测）。</p>
+            <div class="sec-eyebrow">Verified Deliverables · 10 Golden Tasks Across All 5 Subjects</div>
+            <h2>10 道全五学科实测闭环黄金样板榜</h2>
+            <p class="sec-desc">10/10 经 TaskArena 真机 <code class="mono">kimi-k3.1-pro</code> 实测落于 <strong>[22.45, 53.70]</strong>（均分 32.41，0 穿顶、0 贴底），全员通过 <code class="mono">FM-016</code> 科学真实性鉴真与 <code class="mono">qwen4-max</code> 去痕审校。</p>
           </div>
         </div>
 
         <div class="controls-row">
-          <div class="filter-bar" id="tierFilters">
-            <button class="filter-btn tier-active" data-tier="all">全部梯队 (15)</button>
-            <button class="filter-btn" data-tier="golden">第一梯队 · 黄金实测 (10)</button>
-            <button class="filter-btn" data-tier="batch05">第二梯队 · Cursor 扩产待测 (5)</button>
-          </div>
           <div class="filter-bar" id="subjectFilters">
-            <button class="filter-btn active" data-subj="all">全学科</button>
-            <button class="filter-btn" data-subj="材料学">材料学</button>
-            <button class="filter-btn" data-subj="生物学">生物学</button>
-            <button class="filter-btn" data-subj="环境科学">环境科学</button>
-            <button class="filter-btn" data-subj="流体力学">流体力学</button>
-            <button class="filter-btn" data-subj="数学">数学</button>
+            <button class="filter-btn active" data-subj="all">全部五学科 (10)</button>
+            <button class="filter-btn" data-subj="材料学">材料学 (3)</button>
+            <button class="filter-btn" data-subj="生物学">生物学 (2)</button>
+            <button class="filter-btn" data-subj="环境科学">环境科学 (2)</button>
+            <button class="filter-btn" data-subj="流体力学">流体力学 (2)</button>
+            <button class="filter-btn" data-subj="数学">数学 (1)</button>
           </div>
         </div>
 
@@ -1021,14 +1179,14 @@
 3. 完成后调用 <span class="hl-code">autask_doctor</span> 验证就绪。`,
       antigravity: `<span class="prompt-lead">发给 Antigravity Agent 的一键下载安装指令</span>请帮我从 <span class="hl-url">https://github.com/sksx085/AuTask</span> 下载并安装 <strong>AuTask v0.3.1</strong> 插件到 <span class="hl-code">~/.gemini/config/plugins/autask</span>：
 1. 启用 <span class="hl-code">plugin.json</span>、<span class="hl-code">rules/AGENTS.md</span> 与三大自治技能（<span class="hl-code">autask</span> / <span class="hl-code">autask-harden</span> / <span class="hl-code">autask-calibrate</span>）；
-2. 运行环境自检与 17 项单测，确认 Docker、Harbor 1.4 与 FM-001~FM-014 就绪。`,
+2. 运行环境自检与 18 项单测，确认 Docker、Harbor 1.4 与 FM-001~FM-016 就绪。`,
       codex: `<span class="prompt-lead">发给 Codex Agent 的一键下载安装指令</span>请帮我从 <span class="hl-url">https://github.com/sksx085/AuTask</span> 下载并加载 <strong>AuTask v0.3.1</strong> 插件：
 1. 识别 <span class="hl-code">.codex-plugin/plugin.json</span> 与 <span class="hl-code">skills/</span> 技能目录，并接入零依赖 <span class="hl-code">autask</span> 10 工具 MCP Server；
 2. 验证三档本地验包、106 项本地准则审计、<span class="hl-code">autask_trajectory_lookup</span> 与 <span class="hl-code">autask_qwen_rewrite</span> 可用。`
     };
     const INSTALL_RAW = {
       cursor: `请帮我下载并安装 AuTask v0.3.1 Cursor 插件：\n1. 下载便携插件包 https://github.com/sksx085/AuTask/releases/download/v0.3.1/autask-cursor-plugin-v0.3.1.zip（或克隆 https://github.com/sksx085/AuTask）；\n2. 自动安装 .cursor-plugin、3 条 .mdc 规则、5 条 /autask-* 命令与 10 工具 MCP Server（无损保留已有 MCP 配置）；\n3. 完成后调用 autask_doctor 验证就绪。`,
-      antigravity: `请帮我从 https://github.com/sksx085/AuTask 下载并安装 AuTask v0.3.1 插件到 ~/.gemini/config/plugins/autask：\n1. 启用 plugin.json、rules/AGENTS.md 与三大自治技能（autask / autask-harden / autask-calibrate）；\n2. 运行环境自检与 17 项单测，确认 Docker、Harbor 1.4 与 FM-001~FM-014 就绪。`,
+      antigravity: `请帮我从 https://github.com/sksx085/AuTask 下载并安装 AuTask v0.3.1 插件到 ~/.gemini/config/plugins/autask：\n1. 启用 plugin.json、rules/AGENTS.md 与三大自治技能（autask / autask-harden / autask-calibrate）；\n2. 运行环境自检与 18 项单测，确认 Docker、Harbor 1.4 与 FM-001~FM-016 就绪。`,
       codex: `请帮我从 https://github.com/sksx085/AuTask 下载并加载 AuTask v0.3.1 插件：\n1. 识别 .codex-plugin/plugin.json 与 skills/ 技能目录，并接入零依赖 autask 10 工具 MCP Server；\n2. 验证三档本地验包、106 项本地准则审计、autask_trajectory_lookup 与 autask_qwen_rewrite 可用。`
     };
 
@@ -1059,12 +1217,7 @@
       { tier: 'golden', subj: '环境科学', id: 'paper-898633096998420874 v1', track: 'empirical_ood', desc: '低成本 MOX 传感阵列预测参比 NOx · 跨严冬漂移 OOD', naive: 12.09, ref: 31.08, probe: 34.60, live: 22.45, run: '3f264ea6', qwen: true },
       { tier: 'golden', subj: '流体力学', id: 'paper-812507412727595009 v3', track: 'high_fidelity_surrogate_ood', desc: '消声风洞翼型边界层自噪声 · 跨高攻角强分离流态 OOD', naive: 9.12, ref: 29.85, probe: 40.57, live: 23.85, run: '39efecfc', qwen: true },
       { tier: 'golden', subj: '流体力学', id: 'paper-1251123759620816913 v1', track: 'high_fidelity_surrogate_ood', desc: '联合循环涡轮无量纲净功 · 深真空高膨胀比 OOD', naive: 13.08, ref: 28.12, probe: 49.52, live: 50.95, run: 'f0cb76ec', qwen: true },
-      { tier: 'golden', subj: '数学', id: 'paper-1095942584557109257 v3', track: 'theoretical_sota_bound', desc: '大规模二次置换优化 · 人类 SOTA + FM-014 C++ -O3 压测', naive: 12.70, ref: 26.16, probe: 43.49, live: 53.70, run: '66bc0ea5', qwen: true },
-      { tier: 'batch05', subj: '材料学', id: 'paper-817337302639443968 v2', track: 'empirical_ood', desc: '未见化学族留出下的低温电子相变指数域外预测（Cursor 扩产）', naive: 13.16, ref: 29.82, probe: null, live: null, run: null, qwen: false },
-      { tier: 'batch05', subj: '生物学', id: 'paper-812520333587251202 v1', track: 'empirical_ood', desc: '大体型留出队列中海洋无脊椎动物成熟度指数域外预测（Cursor 扩产）', naive: 10.38, ref: 30.61, probe: null, live: null, run: null, qwen: false },
-      { tier: 'batch05', subj: '环境科学', id: 'paper-812645441211465728 v1', track: 'empirical_ood', desc: '跨地理带留出的海气边界热力指数域外预测（Cursor 扩产）', naive: 9.76, ref: 30.51, probe: null, live: null, run: null, qwen: false },
-      { tier: 'batch05', subj: '流体力学', id: 'paper-812541073866883073 v1', track: 'high_fidelity_surrogate_ood', desc: '高航速比留出工况下拖曳水池剩余阻力指数域外外推（Cursor 扩产）', naive: 14.14, ref: 29.38, probe: null, live: null, run: null, qwen: false },
-      { tier: 'batch05', subj: '数学', id: 'paper-1048080394341056521 v8', track: 'theoretical_sota_bound', desc: '四个隐藏同构二次置换问题的高精度近似全局极小化（Cursor 扩产）', naive: 10.62, ref: 28.82, probe: null, live: null, run: null, qwen: false }
+      { tier: 'golden', subj: '数学', id: 'paper-1095942584557109257 v3', track: 'theoretical_sota_bound', desc: '大规模二次置换优化 · 人类 SOTA + FM-014 C++ -O3 压测', naive: 12.70, ref: 26.16, probe: 43.49, live: 53.70, run: '66bc0ea5', qwen: true }
     ];
 
     let curTier = 'all';
