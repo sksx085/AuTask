@@ -42,6 +42,7 @@ EXPORT_INCLUDE_FILES = (
     "mcp.json",
     "README.md",
     "CURSOR.md",
+    "DESIGN_AND_METHODOLOGY.md",
     "state/failure-memory-registry.json",
     "state/FAILURE_HARNESS.md",
 )

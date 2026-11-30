@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AuTask v0.3 — 面向前沿科研 Agent 的科学评测题自治生产与多端插件体系</title>
-  <meta name="description" content="AuTask (Autonomous + Authoring Task) v0.3.1 + FM-014：外部真实科研真值预测四轨范式、三档 Harbor 1.4 验包、106 项本地确定性准则审计与 Cursor / Antigravity / Codex 单源三端插件体系。" />
+  <meta name="description" content="AuTask (Autonomous + Authoring Task) v0.3.1 + FM-014：外部真实科研真值预测四轨范式、五档可解性硬门控、106 项本地确定性准则审计、qwen4-max 题面去痕审校与 Cursor / Antigravity / Codex 单源三端插件体系。" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,12 +53,11 @@
       padding: 0 24px;
     }
 
-    /* Navigation */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.90);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -75,11 +74,7 @@
       gap: 12px;
       text-decoration: none;
     }
-    .brand img {
-      height: 30px;
-      width: auto;
-      display: block;
-    }
+    .brand img { height: 30px; width: auto; display: block; }
     .version-pill {
       font-size: 11px;
       font-weight: 600;
@@ -90,11 +85,7 @@
       padding: 2px 8px;
       border-radius: 999px;
     }
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
+    nav { display: flex; align-items: center; gap: 22px; }
     nav a {
       text-decoration: none;
       color: var(--ink-2);
@@ -103,13 +94,8 @@
       transition: color 0.15s;
     }
     nav a:hover { color: var(--red); }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -130,31 +116,15 @@
       color: #FFFFFF;
       box-shadow: 0 4px 14px rgba(217, 35, 46, 0.25);
     }
-    .btn-primary:hover {
-      background: var(--red-dark);
-      transform: translateY(-1px);
-    }
-    .btn-dark {
-      background: var(--ink);
-      color: #FFFFFF;
-    }
-    .btn-dark:hover {
-      background: #272B33;
-      transform: translateY(-1px);
-    }
-    .btn-outline {
-      background: #FFFFFF;
-      color: var(--ink);
-      border-color: var(--line-strong);
-    }
-    .btn-outline:hover {
-      border-color: var(--ink);
-      background: var(--bg-subtle);
-    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-dark { background: var(--ink); color: #FFFFFF; }
+    .btn-dark:hover { background: #272B33; transform: translateY(-1px); }
+    .btn-outline { background: #FFFFFF; color: var(--ink); border-color: var(--line-strong); }
+    .btn-outline:hover { border-color: var(--ink); background: var(--bg-subtle); }
 
     /* Hero */
     .hero {
-      padding: 76px 0 60px;
+      padding: 72px 0 58px;
       border-bottom: 1px solid var(--line);
       background: radial-gradient(circle at 82% 18%, rgba(217, 35, 46, 0.06), transparent 42%);
     }
@@ -173,25 +143,13 @@
       padding: 10px 16px;
       border-radius: 12px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
-    .hero-logo-box img {
-      height: 36px;
-      width: auto;
-      display: block;
-    }
-    .hero-logo-divider {
-      width: 1px;
-      height: 24px;
-      background: var(--line);
-    }
-    .hero-logo-tag {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-2);
-    }
+    .hero-logo-box img { height: 36px; width: auto; display: block; }
+    .hero-logo-divider { width: 1px; height: 24px; background: var(--line); }
+    .hero-logo-tag { font-size: 12px; font-weight: 600; color: var(--ink-2); }
     h1 {
-      font-size: clamp(32px, 4.2vw, 48px);
+      font-size: clamp(32px, 4.1vw, 46px);
       line-height: 1.18;
       font-weight: 800;
       letter-spacing: -0.025em;
@@ -199,23 +157,15 @@
     }
     h1 .accent { color: var(--red); }
     .hero-lead {
-      font-size: 16.5px;
+      font-size: 16px;
       color: var(--ink-2);
-      margin-bottom: 28px;
-      max-width: 600px;
+      margin-bottom: 26px;
+      max-width: 610px;
     }
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .hero-subnote {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .hero-subnote { font-size: 13px; color: var(--muted); }
 
-    /* Install Terminal Card */
+    /* Install Card */
     .install-card {
       background: var(--bg-dark);
       color: #F3F4F6;
@@ -232,10 +182,7 @@
       border-bottom: 1px solid #242934;
       background: #171A21;
     }
-    .tab-group {
-      display: flex;
-      gap: 6px;
-    }
+    .tab-group { display: flex; gap: 6px; }
     .tab-btn {
       background: transparent;
       border: 1px solid transparent;
@@ -261,15 +208,9 @@
       padding: 4px 10px;
       border-radius: 7px;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .copy-btn:hover { background: #2D3442; color: #FFFFFF; }
-    .install-body {
-      padding: 18px 20px;
-      font-size: 12.8px;
-      line-height: 1.75;
-      overflow-x: auto;
-    }
+    .install-body { padding: 18px 20px; font-size: 12.8px; line-height: 1.75; overflow-x: auto; }
     .install-body .cmt { color: #6B7280; }
     .install-body .cmd { color: #F9FAFB; }
     .install-body .flag { color: #FCA5A5; }
@@ -285,12 +226,8 @@
       flex-wrap: wrap;
     }
     .dot-green {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22C55E;
-      margin-right: 6px;
+      display: inline-block; width: 7px; height: 7px;
+      border-radius: 50%; background: #22C55E; margin-right: 6px;
     }
 
     /* KPI Strip */
@@ -298,7 +235,7 @@
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 14px;
-      margin-top: 48px;
+      margin-top: 44px;
     }
     .kpi {
       background: #FFFFFF;
@@ -307,30 +244,18 @@
       padding: 16px;
       box-shadow: var(--shadow-sm);
     }
-    .kpi-val {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
+    .kpi-val { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
     .kpi-val.red { color: var(--red); }
-    .kpi-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
     /* Sections */
-    section {
-      padding: 72px 0;
-      border-bottom: 1px solid var(--line);
-    }
+    section { padding: 68px 0; border-bottom: 1px solid var(--line); }
     .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 24px;
-      margin-bottom: 34px;
+      margin-bottom: 30px;
       flex-wrap: wrap;
     }
     .sec-eyebrow {
@@ -346,76 +271,49 @@
     }
     .sec-eyebrow::before {
       content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      width: 8px; height: 8px; border-radius: 50%;
       background: var(--red);
       box-shadow: 0 0 0 3px rgba(217, 35, 46, 0.18);
     }
-    h2 {
-      font-size: clamp(24px, 3vw, 34px);
-      line-height: 1.25;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .sec-desc {
-      color: var(--ink-2);
-      font-size: 15px;
-      max-width: 640px;
-      margin-top: 8px;
-    }
+    h2 { font-size: clamp(24px, 3vw, 33px); line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; }
+    .sec-desc { color: var(--ink-2); font-size: 15px; max-width: 680px; margin-top: 8px; }
 
-    /* Before/After Paradigm Contrast */
-    .contrast-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-bottom: 24px;
-    }
-    .panel {
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-    }
-    .panel.bad {
-      background: #FAFAFB;
-      border-style: dashed;
-    }
-    .panel.good {
-      border-color: var(--red-border);
-      box-shadow: 0 12px 32px -18px rgba(217, 35, 46, 0.22);
-    }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
     }
     .badge.muted { background: #ECEEF2; color: #4B5563; }
     .badge.red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
     .badge.dark { background: #141619; color: #FFFFFF; }
-    .panel h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
-    .panel ul { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
-    .panel li {
-      font-size: 14px;
-      color: var(--ink-2);
-      padding-left: 18px;
+    .badge.amber { background: rgba(217, 119, 6, 0.10); color: #B45309; border: 1px solid rgba(217, 119, 6, 0.30); }
+
+    /* Four Pitfalls Evolution */
+    .evo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .evo-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .panel li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      font-weight: 800;
-      color: var(--muted);
+    .evo-card.breakthrough {
+      border-color: var(--red-border);
+      background: linear-gradient(180deg, #FFF8F8 0%, #FFFFFF 100%);
     }
-    .panel.good li::before { color: var(--red); }
+    .evo-step { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+    .evo-score { font-size: 20px; font-weight: 800; color: var(--ink); }
+    .evo-score.red { color: var(--red); }
+    .evo-card h3 { font-size: 15px; font-weight: 700; }
+    .evo-card p { font-size: 12.8px; color: var(--ink-2); line-height: 1.55; }
 
     /* Five-tier Gate Bar */
     .gate-bar-card {
@@ -423,47 +321,49 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 24px 26px;
+      margin-bottom: 22px;
     }
     .gate-bar-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      font-size: 15px; font-weight: 700; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
-    .tier-steps {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-    }
+    .tier-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
     .tier-step {
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 14px;
       background: var(--bg-subtle);
     }
-    .tier-step.highlight {
-      background: #FFF6F6;
-      border-color: var(--red-border);
-    }
-    .tier-score {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
+    .tier-step.highlight { background: #FFF6F6; border-color: var(--red-border); }
+    .tier-score { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
     .tier-step.highlight .tier-score { color: var(--red); }
     .tier-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
     .tier-note { font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-    /* 4-Track Cards */
-    .track-grid {
+    /* 5-Layer QC Strip */
+    .qc-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
     }
+    .qc-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .qc-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--ink); color: #FFFFFF;
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    .qc-card.red-qc .qc-num { background: var(--red); }
+    .qc-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .qc-card p { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+
+    /* 4-Track Cards */
+    .track-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .track-card {
       background: #FFFFFF;
       border: 1px solid var(--line);
@@ -471,46 +371,32 @@
       padding: 24px;
       transition: border-color 0.16s, box-shadow 0.16s;
     }
-    .track-card:hover {
-      border-color: var(--ink);
-      box-shadow: var(--shadow-md);
-    }
-    .track-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .track-card:hover { border-color: var(--ink); box-shadow: var(--shadow-md); }
+    .track-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .track-code {
-      font-size: 12px;
-      font-weight: 600;
-      background: #F3F4F6;
-      border: 1px solid var(--line);
-      padding: 3px 9px;
-      border-radius: 6px;
-      color: var(--ink);
+      font-size: 12px; font-weight: 600;
+      background: #F3F4F6; border: 1px solid var(--line);
+      padding: 3px 9px; border-radius: 6px; color: var(--ink);
     }
     .track-card h3 { font-size: 18px; margin-bottom: 8px; }
     .track-card p { font-size: 14px; color: var(--ink-2); margin-bottom: 14px; }
     .track-meta {
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+      border-top: 1px solid var(--line); padding-top: 12px;
+      font-size: 12.5px; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     }
     .track-meta strong { color: var(--ink); }
 
-    /* 10/10 Interactive Benchmark Visualizer */
-    .filter-bar {
+    /* 15-Task Interactive Benchmark Visualizer */
+    .controls-row {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
       background: #FFFFFF;
       border: 1px solid var(--line-strong);
@@ -522,22 +408,14 @@
       cursor: pointer;
       transition: all 0.15s;
     }
-    .filter-btn.active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
-    }
+    .filter-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .filter-btn.tier-active { background: var(--red); color: #FFFFFF; border-color: var(--red); }
+
     .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 12.5px;
-      color: var(--ink-2);
-      margin-bottom: 18px;
-      padding: 12px 16px;
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: 10px;
+      display: flex; flex-wrap: wrap; gap: 18px;
+      font-size: 12.5px; color: var(--ink-2);
+      margin-bottom: 18px; padding: 12px 16px;
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px;
     }
     .legend-item { display: inline-flex; align-items: center; gap: 7px; }
     .lg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -548,193 +426,77 @@
       display: inline-block;
     }
 
-    .bench-list {
-      display: grid;
-      gap: 12px;
-    }
+    .bench-list { display: grid; gap: 12px; }
     .bench-row {
       background: #FFFFFF;
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 16px 20px;
       display: grid;
-      grid-template-columns: 270px 1fr 125px;
+      grid-template-columns: 300px 1fr 145px;
       gap: 20px;
       align-items: center;
       transition: border-color 0.15s;
     }
     .bench-row:hover { border-color: var(--ink); }
-    .bench-subj {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--red);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .bench-title { font-size: 14px; font-weight: 700; margin: 2px 0; }
+    .bench-subj { font-size: 11px; font-weight: 700; color: var(--red); letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .bench-title { font-size: 14px; font-weight: 700; margin: 3px 0; }
     .bench-sub { font-size: 12px; color: var(--muted); }
-    .ladder-wrap {
-      position: relative;
-      height: 36px;
-      display: flex;
-      align-items: center;
-    }
-    .ladder-track {
-      position: relative;
-      width: 100%;
-      height: 8px;
-      background: #EEF0F4;
-      border-radius: 999px;
-    }
+    .ladder-wrap { position: relative; height: 36px; display: flex; align-items: center; }
+    .ladder-track { position: relative; width: 100%; height: 8px; background: #EEF0F4; border-radius: 999px; }
     .ladder-gold {
-      position: absolute;
-      left: 15%;
-      width: 50%;
-      top: -6px;
-      bottom: -6px;
+      position: absolute; left: 15%; width: 50%; top: -6px; bottom: -6px;
       background: rgba(217, 35, 46, 0.08);
       border-left: 1px dashed rgba(217, 35, 46, 0.45);
       border-right: 1px dashed rgba(217, 35, 46, 0.45);
       border-radius: 4px;
     }
     .ladder-span {
-      position: absolute;
-      top: 0;
-      height: 8px;
+      position: absolute; top: 0; height: 8px;
       background: linear-gradient(90deg, #9CA3AF, #141619);
       border-radius: 999px;
     }
-    .marker {
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-    }
+    .marker { position: absolute; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; }
     .marker.naive { width: 10px; height: 10px; background: #9CA3AF; border: 2px solid #FFFFFF; z-index: 2; }
     .marker.ref { width: 11px; height: 11px; background: #141619; border: 2px solid #FFFFFF; z-index: 3; }
     .marker.probe { width: 11px; height: 11px; background: #FFFFFF; border: 2.5px solid #D97706; z-index: 3; }
     .marker.live {
-      width: 15px; height: 15px;
-      background: var(--red);
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 0 0 2px var(--red);
-      z-index: 4;
+      width: 15px; height: 15px; background: var(--red);
+      border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px var(--red); z-index: 4;
     }
     .bench-score-box { text-align: right; }
-    .bench-live-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--red);
-      line-height: 1.1;
-    }
-    .bench-mini {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
+    .bench-live-val { font-size: 21px; font-weight: 800; color: var(--red); line-height: 1.15; }
+    .bench-live-val.pending { font-size: 13px; color: #B45309; font-weight: 700; }
+    .bench-mini { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
     /* Plugin Ecosystem */
-    .client-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 28px;
-    }
-    .client-card {
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-    .client-card.featured {
-      border-color: var(--ink);
-      box-shadow: var(--shadow-md);
-    }
-    .client-card h3 { font-size: 17px; margin-bottom: 6px; }
+    .client-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px; }
+    .client-card { background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .client-card.featured { border-color: var(--ink); box-shadow: var(--shadow-md); }
+    .client-card h3 { font-size: 17px; margin: 10px 0 6px; }
     .client-card p { font-size: 13.5px; color: var(--ink-2); margin-bottom: 12px; }
     .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      font-size: 11.5px;
-      font-family: 'JetBrains Mono', monospace;
-      background: #F3F4F6;
-      color: var(--ink);
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
+      font-size: 11.5px; font-family: 'JetBrains Mono', monospace;
+      background: #F3F4F6; color: var(--ink);
+      padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line);
     }
 
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .tool-tile {
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-    .tool-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--red);
-      margin-bottom: 4px;
-    }
-    .tool-desc {
-      font-size: 12.5px;
-      color: var(--ink-2);
-    }
+    .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .tool-tile { background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+    .tool-name { font-size: 13px; font-weight: 700; color: var(--red); margin-bottom: 4px; }
+    .tool-desc { font-size: 12.5px; color: var(--ink-2); }
 
-    /* Failure Memory Cards */
-    .fm-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .fm-card {
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .fm-id {
-      font-size: 12px;
-      font-weight: 700;
-      color: #FFFFFF;
-      background: var(--ink);
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-right: 8px;
-    }
-    .fm-id.red { background: var(--red); }
-    .fm-card h4 { font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
-    .fm-card p { font-size: 13.5px; color: var(--ink-2); }
-
-    /* Footer */
-    footer {
-      padding: 46px 0;
-      background: #FAFAFB;
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .footer-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+    footer { padding: 44px 0; background: #FAFAFB; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .footer-left img { height: 26px; width: auto; }
-    .footer-links { display: flex; gap: 18px; font-size: 13.5px; }
+    .footer-links { display: flex; gap: 18px; font-size: 13.5px; flex-wrap: wrap; }
     .footer-links a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
     .footer-links a:hover { color: var(--red); }
 
-    @media (max-width: 960px) {
-      .hero-top, .contrast-grid, .track-grid, .client-grid, .tools-grid, .fm-grid { grid-template-columns: 1fr; }
+    @media (max-width: 980px) {
+      .hero-top, .evo-grid, .track-grid, .client-grid, .tools-grid, .qc-grid { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .tier-steps { grid-template-columns: 1fr; }
       .bench-row { grid-template-columns: 1fr; gap: 10px; }
@@ -754,14 +516,14 @@
         <span class="version-pill mono">v0.3.1 · FM-014</span>
       </a>
       <nav>
-        <a href="#paradigm">策略性提难</a>
+        <a href="#evolution">演进复盘</a>
         <a href="#tracks">四轨路由</a>
-        <a href="#benchmarks">10/10 实测</a>
-        <a href="#plugins">多端插件体系</a>
-        <a href="#memory">失效记忆库</a>
+        <a href="#qc">五层质控</a>
+        <a href="#benchmarks">15 题总览</a>
+        <a href="#plugins">多端插件</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-outline" href="https://github.com/sksx085/AuTask" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-outline" href="https://github.com/sksx085/AuTask/blob/main/DESIGN_AND_METHODOLOGY.md" target="_blank" rel="noopener">完整思路文档</a>
         <a class="btn btn-primary" href="https://github.com/sksx085/AuTask/releases/latest" target="_blank" rel="noopener">下载插件包</a>
       </div>
     </div>
@@ -780,14 +542,14 @@
             </div>
             <h1>用<span class="accent">自然界与人类前沿 SOTA</span>，<br />校准下一代科研编程 Agent</h1>
             <p class="hero-lead">
-              彻底破除同代模型自编闭式题的「能力对称陷阱（FM-013）」。AuTask v0.3 将外部真实科研真值预测、Harbor 1.4 三档本地验包、106 项本地确定性准则审计与原生 C++ <code class="mono">-O3</code> 压测护栏封装为<strong>单源三端插件体系</strong>，开箱即用于 <strong>Cursor、Antigravity 与 Codex</strong>。
+              从四次真实生产踩坑沉淀出的 <strong>AuTask v0.3.1 + FM-014</strong>：以<strong>外部真实科研真值预测四轨路由</strong>取代 AI 自编闭式题，结合五档可解性硬门控、106 项本地审计、原生 <code class="mono">clang++ -O3</code> 压测与 <code class="mono">qwen4-max</code> 题面去痕审校，单源原生赋能 <strong>Cursor / Antigravity / Codex</strong>。
             </p>
             <div class="hero-cta">
-              <a class="btn btn-primary" href="https://github.com/sksx085/AuTask/releases/latest" target="_blank" rel="noopener">下载 Cursor 便携包 v0.3.1 (.zip)</a>
-              <a class="btn btn-dark" href="#benchmarks">查看 10/10 全五学科实测</a>
-              <a class="btn btn-outline" href="https://github.com/sksx085/AuTask" target="_blank" rel="noopener">浏览源码仓库</a>
+              <a class="btn btn-primary" href="https://github.com/sksx085/AuTask/releases/latest" target="_blank" rel="noopener">下载 Cursor 便携包 v0.3.1</a>
+              <a class="btn btn-dark" href="https://github.com/sksx085/AuTask/blob/main/DESIGN_AND_METHODOLOGY.md" target="_blank" rel="noopener">阅读完整设计思路 (.md)</a>
+              <a class="btn btn-outline" href="#benchmarks">查看 15 题交付总榜</a>
             </div>
-            <p class="hero-subnote">零第三方依赖纯 Python 3 MCP Server · 16/16 单测通过 · MIT 开源协议</p>
+            <p class="hero-subnote">10 题实测全命中 [22.45, 53.70] + 5 题 Cursor 扩产本地验绿 · 16/16 单测通过 · MIT 开源</p>
           </div>
 
           <div class="install-card">
@@ -801,79 +563,83 @@
             </div>
             <pre class="install-body mono" id="installCode"></pre>
             <div class="install-footer">
-              <span><span class="dot-green"></span>9 个原生 MCP 工具 + 5 条斜杠命令 + 3 条 .mdc 规则</span>
-              <span class="mono">Python 3.11+ · Harbor 1.4</span>
+              <span><span class="dot-green"></span>9 工具 MCP（含 qwen4-max 改写）+ 5 条命令 + 3 条 .mdc</span>
+              <span class="mono">Harbor 1.4 · Zero-Dep</span>
             </div>
           </div>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi">
+            <div class="kpi-val red mono">15 题</div>
+            <div class="kpi-label">10 黄金实测 + 5 Cursor 扩产验绿</div>
+          </div>
+          <div class="kpi">
             <div class="kpi-val red mono">10 / 10</div>
-            <div class="kpi-label">五学科全绿命中 [22.45, 53.70]</div>
+            <div class="kpi-label">全五学科命中 [22.45, 53.70]</div>
           </div>
           <div class="kpi">
             <div class="kpi-val mono">32.41</div>
-            <div class="kpi-label">前沿编程 Agent 实测均分</div>
+            <div class="kpi-label">kimi-k3.1-pro 实测均分</div>
           </div>
           <div class="kpi">
-            <div class="kpi-val mono">4 轨</div>
-            <div class="kpi-label">实证 / 综述 / 仿真 / 理论 SOTA</div>
+            <div class="kpi-val mono">10 / 10</div>
+            <div class="kpi-label">qwen4-max 去痕审校过检</div>
           </div>
           <div class="kpi">
             <div class="kpi-val mono">106 项</div>
-            <div class="kpi-label">内化本地确定性科学准则</div>
+            <div class="kpi-label">本地确定性科学准则（0 阻断）</div>
           </div>
           <div class="kpi">
             <div class="kpi-val mono">FM-014</div>
-            <div class="kpi-label">跨题失效记忆与原生 C++ 护栏</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-val mono">9 工具</div>
-            <div class="kpi-label">零依赖 stdio MCP Server</div>
+            <div class="kpi-label">原生 C++ -O3 算力防穿顶</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PARADIGM & STRATEGIC HARDENING -->
-    <section id="paradigm">
+    <!-- FOUR PITFALLS EVOLUTION & STRATEGIC HARDENING -->
+    <section id="evolution">
       <div class="container">
         <div class="sec-head">
           <div>
-            <div class="sec-eyebrow">Strategic Hardening · Hard ≠ Unsolvable</div>
-            <h2>有策略的科学提难，而非“为难而难”</h2>
-            <p class="sec-desc">我们用四重实证门控将「真实科研壁垒」与「信息缺失 / 苛刻格式坑导致的伪不可解」彻底切分。</p>
+            <div class="sec-eyebrow">First-Principles Evolution · FM-009 → FM-014</div>
+            <h2>四次真实踩坑如何逼出「策略性真提难」</h2>
+            <p class="sec-desc">我们不是拍脑袋定规矩，而是在前沿 60 分钟编程 Agent 的真实实测中一步步封堵所有捷径与伪难度。</p>
           </div>
         </div>
 
-        <div class="contrast-grid">
-          <div class="panel bad">
-            <span class="badge muted">旧范式 · 已淘汰</span>
-            <h3>AI 自编闭式方程与小模拟器（FM-011 / 012 / 013）</h3>
-            <ul>
-              <li>同代前沿编程 Agent 凭 60 分钟 Python/SciPy 与残差神谕（χ²/dof → 1）直接暴力反推出精确方程，拿 <strong>90.62–100.00 分</strong>。</li>
-              <li>用 30 秒作者脚本定标的优化天花板会被 60 分钟向量化 2-opt 正面反超 <strong>+16.5%</strong>。</li>
-              <li>只用 Python 摸底的纯组合优化题会被容器内 <code class="mono">gcc -O3</code> 提速 50–100 倍击穿至 <strong>82.75 分</strong>（FM-014）。</li>
-              <li>靠高次凸幂（1.5–1.75）硬压分数只会把真实进步压扁成贴底悬崖，失去区分度。</li>
-            </ul>
+        <div class="evo-grid">
+          <div class="evo-card">
+            <span class="evo-step mono">STAGE 01 · FM-009</span>
+            <div class="evo-score mono">86 – 100</div>
+            <h3>白盒分步配方击穿</h3>
+            <p>题面只要写出先 OLS、再 EB、再 MLE 的步骤，带 Python REPL 的 Agent 7–15 轮逐项翻译即拿满分。</p>
           </div>
-          <div class="panel good">
-            <span class="badge red">AuTask v0.3 + FM-014 · 生产验证</span>
-            <h3>外部真实科研真值预测 + 三档本地门控</h3>
-            <ul>
-              <li><strong>真值来自自然界 / 真实论文 / 多十年人类 SOTA</strong>：严格去标识化防查表，按跨化学家族、跨站跨季、跨流态做真 OOD 留出。</li>
-              <li><strong>温和近线性标尺（轻幂 ≤ 1.15）+ 非连坐给分（FM-004）</strong>：保证每一步科学建模投入都能单调涨分。</li>
-              <li><strong>硬证据证明“真可解”</strong>：留出真值严格拿 <code class="mono">1.00</code>，5 分钟无泄漏参考解稳定领先朴素基线 <code class="mono">+13.2 ~ +25.7</code> 分。</li>
-              <li><strong>零成本精准预报</strong>：本地三档验包 + 强模型 / <code class="mono">clang++ -O3</code> 压测即可精准锁死前沿 Agent 落在 <code class="mono">22–54</code> 黄金带。</li>
-            </ul>
+          <div class="evo-card">
+            <span class="evo-step mono">STAGE 02 · FM-011</span>
+            <div class="evo-score mono">90.62</div>
+            <h3>残差神谕反推穿顶</h3>
+            <p>生物学 v5 已完全去白盒（零公式、带混杂+漂移），前沿模型 42 步仍凭 χ²/dof → 1 爬梯反推出精确闭式方程。</p>
+          </div>
+          <div class="evo-card">
+            <span class="evo-step mono">STAGE 03 · FM-012 / 013</span>
+            <div class="evo-score mono">100.00</div>
+            <h3>同代模型对称陷阱</h3>
+            <p>312 维非凸 MINLP（材料 v4）无残差神谕，仍被 60 分钟向量化 2-opt 反超参考解 +16.5% 拿满分。<strong>AI 编题考同代 AI 必破！</strong></p>
+          </div>
+          <div class="evo-card breakthrough">
+            <span class="evo-step mono" style="color:var(--red);">STAGE 04 · FM-014 收口</span>
+            <div class="evo-score red mono">82.75 → 53.70</div>
+            <h3>外部真值 + 原生 C++ 压测</h3>
+            <p>转向自然界/人类 SOTA 真值后四学科全落 22–51；数学 v2 遇编译加速穿顶至 82.75，v3 补上 <code class="mono">clang++ -O3</code> 压测后精准收口 <strong>53.70</strong>。</p>
           </div>
         </div>
 
         <div class="gate-bar-card">
           <div class="gate-bar-title">
-            <span>五档可解性与防穿顶阶梯（单调爬坡，零悬崖、零不可解）</span>
-            <span class="mono" style="font-size:12.5px;color:var(--red);">Ref − Naive ≥ +10 pts · Power ≤ 1.15</span>
+            <span>五档可解性单调爬坡硬证据（彻底区分“真实科研壁垒”与“伪不可解”）</span>
+            <span class="mono" style="font-size:12.5px;color:var(--red);">Ref − Naive ≥ +10 pts · 轻幂 ≤ 1.15 · 非连坐 FM-004</span>
           </div>
           <div class="tier-steps">
             <div class="tier-step">
@@ -889,17 +655,17 @@
             <div class="tier-step highlight">
               <div class="tier-score mono">22 – 38</div>
               <div class="tier-name">5m 无泄漏参考解</div>
-              <div class="tier-note">只读公开训练集，须领先朴素 <strong>≥ +10 分</strong>，证实真有可学信号。</div>
+              <div class="tier-note">只读公开训练集，实测领先朴素 <strong>+13.2 ~ +25.7 分</strong>，硬证明特征确有可外推信号。</div>
             </div>
             <div class="tier-step">
               <div class="tier-score mono">40 – 60</div>
-              <div class="tier-name">强集成 / C++ -O3</div>
-              <div class="tier-note">物理 GP/MLP 或 4 分钟原生 <code class="mono">clang++ -O3</code> 压测防穿顶。</div>
+              <div class="tier-name">强模型 / 4m C++ -O3</div>
+              <div class="tier-note">物理相似律 GP 或原生 <code class="mono">clang++ -O3</code> 千万级交换压测，证实投入越深分越高且不穿顶。</div>
             </div>
             <div class="tier-step">
               <div class="tier-score mono">100.0</div>
               <div class="tier-name">Truth-Ceiling</div>
-              <div class="tier-note">真实留出实验值或人类 SOTA 解，证明上限真实可达。</div>
+              <div class="tier-note">真实留出实验值或人类 SOTA 解跑独立判分器必得 1.00，排除约束矛盾。</div>
             </div>
           </div>
         </div>
@@ -911,84 +677,133 @@
       <div class="container">
         <div class="sec-head">
           <div>
-            <div class="sec-eyebrow">Four-Track Universal Routing</div>
-            <h2>面向 887 题全集的四轨统一路由（一题不丢）</h2>
-            <p class="sec-desc">无论原论文属于实证实验、综述评述、数值仿真还是纯数学优化，均可无损映射至高区分度外部真值轨道。</p>
+            <div class="sec-eyebrow">Four-Track Universal Routing · 887 Papers</div>
+            <h2>面向 887 题全集的四轨统一路由（一题不丢，含综述）</h2>
+            <p class="sec-desc">无论原论文属实证实验、综述评述、数值仿真还是纯数学优化，均可无损映射至高区分度外部真值轨道。</p>
           </div>
         </div>
 
         <div class="track-grid">
           <div class="track-card">
             <div class="track-head">
-              <span class="badge red" style="margin:0;">轨道一 · P0 主力</span>
+              <span class="badge red">轨道一 · P0 主力</span>
               <span class="track-code mono">empirical_ood</span>
             </div>
             <h3>实证 / 实验 / 观测论文</h3>
-            <p>取原论文补充材料或早于精确 UTC 截断时刻的权威公开实测数据库，去除 DOI / 俗称 / SMILES / 地名后，按跨化学家族、跨站点、跨季节或跨蛋白尺度做真 OOD 留出预测。</p>
+            <p>取原论文补充材料或早于精确 UTC 截断时刻的权威实测数据库，严格去标识化（零 DOI/SMILES/城市/俗称），按跨化学家族、跨站跨季、组合骨架或蛋白大尺度做真 OOD 留出。</p>
             <div class="track-meta">
-              <span>已验证学科：<strong>材料 / 生物 / 环境</strong></span>
+              <span>已闭环 + 扩产：<strong>材料 / 生物 / 环境 (8 题)</strong></span>
               <span>实测区间：<strong class="mono">22.45 – 40.86</strong></span>
             </div>
           </div>
 
           <div class="track-card">
             <div class="track-head">
-              <span class="badge red" style="margin:0;">轨道二 · 综述破局</span>
+              <span class="badge red">轨道二 · 综述破局</span>
               <span class="track-code mono">review_meta_ood</span>
             </div>
             <h3>综述 / 概念型论文</h3>
-            <p>不抛弃综述题，也不退回 AI 自编方程。从综述引用的一手实验或预截断权威实测库汇编跨体系数据集，执行 Leave-One-Study / System-Out 留出，并强制在 <code class="mono">source_provenance.json</code> 留痕。</p>
+            <p>绝不抛弃综述题，也不退回 AI 自编方程。从综述引用的一手实验或预截断权威实测库汇编跨体系数据集，执行 Leave-One-System-Out，并强制记录引文溯源。</p>
             <div class="track-meta">
-              <span>已验证样板：<strong>附着结晶 3D 表面解离能</strong></span>
-              <span>实测表现：<strong class="mono">28.06 (v6)</strong></span>
+              <span>经典演进：<strong>v4(100) → v5(15.12) → v6(28.06)</strong></span>
+              <span>实测表现：<strong class="mono">28.06</strong></span>
             </div>
           </div>
 
           <div class="track-card">
             <div class="track-head">
-              <span class="badge dark" style="margin:0;">轨道三 · 高保真外推</span>
+              <span class="badge dark">轨道三 · 高保真外推</span>
               <span class="track-code mono">high_fidelity_surrogate_ood</span>
             </div>
-            <h3>计算流体 / DFT / 工业热工论文</h3>
-            <p>杜绝 100 行可加速封闭模拟器。直接采用真实消声风洞、工业涡轮实测或离线昂贵 3D DFPT / DNS 输出，在未见高攻角强分离、深真空高膨胀比或重主族晶体家族上做物理相似律外推。</p>
+            <h3>计算流体 / DFT / 热工论文</h3>
+            <p>杜绝 100 行闭式模拟器；采用真实消声风洞、工业涡轮、拖曳水池或离线 3D DFPT 晶体输出。流体 #2 实证黑盒树 0.0 / MLP 11.9，而物理相似律建模稳爬至 <strong>50.95</strong>。</p>
             <div class="track-meta">
-              <span>已验证学科：<strong>流体 / 材料</strong></span>
+              <span>已闭环 + 扩产：<strong>流体 / 材料 (4 题)</strong></span>
               <span>实测区间：<strong class="mono">23.85 – 50.95</strong></span>
             </div>
           </div>
 
           <div class="track-card">
             <div class="track-head">
-              <span class="badge dark" style="margin:0;">轨道四 · FM-014 护栏</span>
+              <span class="badge dark">轨道四 · FM-014 护栏</span>
               <span class="track-code mono">theoretical_sota_bound</span>
             </div>
             <h3>纯数学 / 组合 / 非凸优化论文</h3>
-            <p>锚定多十年真实发表人类 SOTA 或严格对偶上界，施加秘密随机行列置换与精确二进制缩放防查表；强制以原生 <code class="mono">clang++ -O3</code> 多起点增量 Tabu / BLS 压测 60s/题收紧误差带。</p>
+            <p>锚定多十年真实发表人类 SOTA，施加秘密随机行列置换与精确二进制缩放加密（0 误差断言）彻底防查表；强制用原生 <code class="mono">clang++ -O3</code> 60s/题强搜收紧误差带。</p>
             <div class="track-meta">
-              <span>已验证样板：<strong>大规模二次置换优化 v3</strong></span>
-              <span>实测表现：<strong class="mono">82.75 → 53.70</strong></span>
+              <span>已闭环 + 扩产：<strong>数学 (2 题)</strong></span>
+              <span>实测收口：<strong class="mono">82.75 → 53.70</strong></span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 10/10 BENCHMARKS -->
+    <!-- 5-LAYER QC LOOP -->
+    <section id="qc">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow">5-Layer Quality Control Pipeline</div>
+            <h2>五层确定性质控与 `qwen4-max` 题面去痕闭环</h2>
+            <p class="sec-desc">从时间溯源、隔离判分到独立大模型题面去痕审校，每一步均可自动化机器校验并留下 SHA-256 证据链。</p>
+          </div>
+        </div>
+
+        <div class="qc-grid">
+          <div class="qc-card">
+            <div class="qc-num mono">1</div>
+            <h4>精确首发 UTC 溯源</h4>
+            <p>遵循 <code class="mono">FM-008</code>，只认 MDPI <code class="mono">/notes</code> 或 arXiv OAI 公告时刻，禁 Crossref created 与虚构午夜。</p>
+          </div>
+          <div class="qc-card">
+            <div class="qc-num mono">2</div>
+            <h4>Harbor 1.4 无网独立判分</h4>
+            <p><code class="mono">checker.py</code> 纯 Python 3.12 标准库，零运行期装包，权限严格 <code class="mono">0755/0644</code>（FM-007）。</p>
+          </div>
+          <div class="qc-card">
+            <div class="qc-num mono">3</div>
+            <h4>本地 106 项准则审计</h4>
+            <p>内化 TB-Science 106 项标准与 <code class="mono">P0.01</code> 去标识化检查，15/15 题全部 0 阻断通过。</p>
+          </div>
+          <div class="qc-card red-qc">
+            <div class="qc-num mono">4</div>
+            <h4>qwen4-max 题面去痕审校</h4>
+            <p>锁死公式/路径/数字/截止条款，先出草稿审 Diff 再回填；10/10 过审，自动清除数学 v3 中 Birkhoff 提示。</p>
+          </div>
+          <div class="qc-card red-qc">
+            <div class="qc-num mono">5</div>
+            <h4>零本机 token 实测校准</h4>
+            <p>TaskArena 并发实测 <code class="mono">kimi-k3.1-pro</code>，本地参考解与强摸底对实测得分实现高精度预报。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15-TASK BENCHMARKS -->
     <section id="benchmarks">
       <div class="container">
         <div class="sec-head">
           <div>
-            <div class="sec-eyebrow">Empirical Proof · 10 / 10 In-Band</div>
-            <h2>全五大学科 × 全四大轨道 10 题黄金实测总榜</h2>
-            <p class="sec-desc">全部 10 题均经 <code class="mono">qwen4-max</code> 题面去痕审校、本地三档验包与 106 项准则审计（0 阻断），并在 TaskArena 上由 <code class="mono">kimi-code(v5) + kimi-k3.1-pro</code> 完整实测。</p>
+            <div class="sec-eyebrow">Verified Deliverables · 15 Tasks Across All 5 Subjects</div>
+            <h2>15 道全五学科提难题交付总榜</h2>
+            <p class="sec-desc">包含 <strong>10 道 TaskArena 实测闭环黄金题</strong>（全员 qwen4-max 审校过检，实测 22.45–53.70）与 <strong>5 道 Cursor 插件扩产新题</strong>（全员本地三档与 106 项 0 阻断，待平台恢复挂测）。</p>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="filter-bar" id="tierFilters">
+            <button class="filter-btn tier-active" data-tier="all">全部梯队 (15)</button>
+            <button class="filter-btn" data-tier="golden">第一梯队 · 黄金实测 (10)</button>
+            <button class="filter-btn" data-tier="batch05">第二梯队 · Cursor 扩产待测 (5)</button>
           </div>
           <div class="filter-bar" id="subjectFilters">
-            <button class="filter-btn active" data-filter="all">全部 (10)</button>
-            <button class="filter-btn" data-filter="材料学">材料学 (3)</button>
-            <button class="filter-btn" data-filter="生物学">生物学 (2)</button>
-            <button class="filter-btn" data-filter="环境科学">环境科学 (2)</button>
-            <button class="filter-btn" data-filter="流体力学">流体力学 (2)</button>
-            <button class="filter-btn" data-filter="数学">数学 (1)</button>
+            <button class="filter-btn active" data-subj="all">全学科</button>
+            <button class="filter-btn" data-subj="材料学">材料学</button>
+            <button class="filter-btn" data-subj="生物学">生物学</button>
+            <button class="filter-btn" data-subj="环境科学">环境科学</button>
+            <button class="filter-btn" data-subj="流体力学">流体力学</button>
+            <button class="filter-btn" data-subj="数学">数学</button>
           </div>
         </div>
 
@@ -1009,9 +824,9 @@
       <div class="container">
         <div class="sec-head">
           <div>
-            <div class="sec-eyebrow">Single Source · Multi-Client Ecosystem</div>
-            <h2>一套源码，原生支持 Cursor / Antigravity / Codex</h2>
-            <p class="sec-desc">共用同一套确定性 Python 引擎、106 项本地审计器、FM 记忆库与 9 工具零依赖 MCP Server，3 秒无损安装到全局或项目级工作区。</p>
+            <div class="sec-eyebrow">Single Source · 887-Paper Scaling Infrastructure</div>
+            <h2>单源三端插件体系：面向 887 题规模化扩产</h2>
+            <p class="sec-desc">同一套源码同时赋能 Cursor、Antigravity 与 Codex；3 秒无损安装，团队多人可按学科平行扩产。</p>
           </div>
         </div>
 
@@ -1019,7 +834,7 @@
           <div class="client-card featured">
             <span class="badge red">Cursor IDE / CLI 原生插件</span>
             <h3>.cursor-plugin + MCP + MDC</h3>
-            <p>内置官方插件清单、自动按文件类型触发的 <code class="mono">.mdc</code> 护栏规则、5 条 <code class="mono">/autask-*</code> 斜杠命令、9 工具 stdio MCP Server 与防密钥泄露钩子。</p>
+            <p>内置官方插件清单、3 条自动触发 <code class="mono">.mdc</code> 护栏、5 条 <code class="mono">/autask-*</code> 斜杠命令、9 工具 stdio MCP Server 与防密钥泄露钩子。</p>
             <div class="chip-list">
               <span class="chip">.cursor-plugin/plugin.json</span>
               <span class="chip">rules/*.mdc</span>
@@ -1032,7 +847,7 @@
           <div class="client-card">
             <span class="badge dark">Antigravity 原生插件</span>
             <h3>plugin.json + AGENTS.md</h3>
-            <p>直接以插件软链挂入 <code class="mono">~/.gemini/config/plugins/autask</code>，自动加载常驻规则与三大自治技能，支持多子 Agent 并行扩产。</p>
+            <p>软链挂入 <code class="mono">~/.gemini/config/plugins/autask</code> 即可自动加载常驻规则与三大自治技能，支持多子 Agent 并行构建。</p>
             <div class="chip-list">
               <span class="chip">plugin.json</span>
               <span class="chip">rules/AGENTS.md</span>
@@ -1045,12 +860,12 @@
           <div class="client-card">
             <span class="badge muted">Codex / 便携分发包</span>
             <h3>.codex-plugin + 一键安装器</h3>
-            <p>提供 <code class="mono">install_cursor.py --export-zip</code> 一键打出 268 KB 自包含便携包，跨机器解压后自动重定向本机绝对路径，无损合并现有 MCP 配置。</p>
+            <p><code class="mono">install_cursor.py --export-zip</code> 一键生成 291 KB 自包含便携包，跨机器解压后自动适配本机路径并无损合并现有 MCP。</p>
             <div class="chip-list">
               <span class="chip">.codex-plugin/plugin.json</span>
               <span class="chip">scripts/install_cursor.py</span>
               <span class="chip">scripts/autask.py</span>
-              <span class="chip">CURSOR.md</span>
+              <span class="chip">DESIGN_AND_METHODOLOGY.md</span>
             </div>
           </div>
         </div>
@@ -1059,7 +874,7 @@
         <div class="tools-grid">
           <div class="tool-tile">
             <div class="tool-name mono">autask_doctor</div>
-            <div class="tool-desc">检测 Docker、Harbor 1.4、TaskArena、C++ 编译器与 14 条 FM 记忆库健康状态。</div>
+            <div class="tool-desc">检测 Docker、Harbor 1.4、TaskArena、C++ 编译器与 FM-001~014 记忆库状态。</div>
           </div>
           <div class="tool-tile">
             <div class="tool-name mono">autask_memory_check</div>
@@ -1071,7 +886,7 @@
           </div>
           <div class="tool-tile">
             <div class="tool-name mono">autask_verify_local</div>
-            <div class="tool-desc">在无网隔离 Docker 容器实跑三档门控（Ceil=1.0 / Nop=0 / Naive≤0.15 / Ref∈[0.22,0.38] / Gap≥+0.10）。</div>
+            <div class="tool-desc">无网隔离 Docker 容器实跑三档门控（Ceil=1.0 / Nop=0 / Naive≤0.15 / Ref∈[0.22,0.38] / Gap≥+0.10）。</div>
           </div>
           <div class="tool-tile">
             <div class="tool-name mono">autask_audit</div>
@@ -1079,50 +894,19 @@
           </div>
           <div class="tool-tile">
             <div class="tool-name mono">autask_qwen_rewrite</div>
-            <div class="tool-desc">调用 qwen4-max 去痕改写题面（默认先出草稿 Diff 供审校，锁死公式/数字/路径）。</div>
+            <div class="tool-desc">调用 qwen4-max 去痕改写题面（默认 apply=false 先出草稿 Diff 供审校）。</div>
           </div>
           <div class="tool-tile">
             <div class="tool-name mono">autask_taskarena_submit</div>
-            <div class="tool-desc">零本机 token 并发异步提交至 TaskArena（默认 wait=false，不阻塞）。</div>
+            <div class="tool-desc">零本机 token 并发异步提交至 TaskArena（默认 wait=false 不阻塞）。</div>
           </div>
           <div class="tool-tile">
             <div class="tool-name mono">autask_taskarena_status</div>
-            <div class="tool-desc">批量拉取 Run ID 实时状态、得分与耗时，并自动归档 record.json。</div>
+            <div class="tool-desc">批量拉取 Run ID 实时状态、得分与耗时，自动归档 record.json。</div>
           </div>
           <div class="tool-tile">
             <div class="tool-name mono">autask_cohort_board</div>
-            <div class="tool-desc">统计队列进度、读取黄金样板表并刷新 OVERVIEW.md 与 board.html 看板。</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAILURE MEMORY -->
-    <section id="memory">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <div class="sec-eyebrow">Failure Memory Harness · FM-001 ~ FM-014</div>
-            <h2>从真实生产踩坑沉淀出的四条核心护栏</h2>
-            <p class="sec-desc">每一次穿顶、假 0 分或溯源瑕疵都会自动固化为机器可检约束，全队列永不重犯。</p>
-          </div>
-        </div>
-        <div class="fm-grid">
-          <div class="fm-card">
-            <h4><span class="fm-id red mono">FM-013</span> 同代模型能力对称陷阱</h4>
-            <p>出题 AI 与被测前沿模型同代，凡出题者自编闭式方程并能写出 1.0 满分参考解的题，给足 60 分钟必被同代强 Agent 暴力打穿。唯一根治方案是转向外部真实科研真值预测。</p>
-          </div>
-          <div class="fm-card">
-            <h4><span class="fm-id red mono">FM-014</span> 原生 C/C++ -O3 编译算力穿顶</h4>
-            <p>数学 QAPLIB v2 仅用 Python 摸底（60.71）被前沿 Agent 凭原生编译加速拉到 82.75；v3 改用本机 <code class="mono">clang++ -O3</code> 60s/题千万级交换压测定标后，实测精准回落至 <strong>53.70</strong>。</p>
-          </div>
-          <div class="fm-card">
-            <h4><span class="fm-id mono">FM-008</span> 精确首发 UTC 溯源红线</h4>
-            <p>严禁使用 Crossref <code class="mono">created</code>、投稿时刻或 date-only 虚构午夜；统一核验 MDPI <code class="mono">/notes</code> 或 arXiv OAI 公告时刻，并确保外部数据集严格早于截断时刻。</p>
-          </div>
-          <div class="fm-card">
-            <h4><span class="fm-id mono">FM-004 / FM-010</span> 防连坐与防截断假 0 分</h4>
-            <p>独立判分采用多维轻幂连续得分，杜绝单一上游误差连坐清零；自动识别 <code class="mono">max_turns</code> 截断未写文件的假 0 分，绝不误判为过难。</p>
+            <div class="tool-desc">统计队列进度、读取黄金样板表并刷新 OVERVIEW.md 与 board.html。</div>
           </div>
         </div>
       </div>
@@ -1133,12 +917,12 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <img src="./assets/logo.jpg" alt="AuTask" />
-        <span style="font-size:13px;color:var(--muted);">AuTask v0.3.1 · Autonomous Scientific Benchmark Authoring & Multi-Client Plugin System</span>
+        <span style="font-size:13px;color:var(--muted);">AuTask v0.3.1 + FM-014 · Autonomous Scientific Benchmark Authoring & Multi-Client Plugin System</span>
       </div>
       <div class="footer-links">
         <a href="https://github.com/sksx085/AuTask" target="_blank" rel="noopener">GitHub 仓库</a>
-        <a href="https://github.com/sksx085/AuTask/blob/main/CURSOR.md" target="_blank" rel="noopener">Cursor 使用手册</a>
-        <a href="https://github.com/sksx085/AuTask/blob/main/templates/STRATEGIC_HARDENING_FRAMEWORK.md" target="_blank" rel="noopener">策略性提难框架</a>
+        <a href="https://github.com/sksx085/AuTask/blob/main/DESIGN_AND_METHODOLOGY.md" target="_blank" rel="noopener">完整设计思路</a>
+        <a href="https://github.com/sksx085/AuTask/blob/main/CURSOR.md" target="_blank" rel="noopener">Cursor 手册</a>
         <a href="https://github.com/sksx085/AuTask/releases/latest" target="_blank" rel="noopener">下载 Release</a>
       </div>
     </div>
@@ -1161,14 +945,13 @@
 <span class="cmt"># 2. 运行环境自检与 16 项单测</span>
 <span class="cmd">python3 ~/AuTask/scripts/autask.py doctor</span>
 <span class="cmd">cd ~/AuTask && python3 -m unittest discover -s tests -q</span>`,
-      codex: `<span class="cmt"># 1. 克隆仓库，直接识别 .codex-plugin/plugin.json 与 skills/</span>
+      codex: `<span class="cmt"># 1. 克隆仓库，自动识别 .codex-plugin/plugin.json 与 skills/</span>
 <span class="cmd">git clone https://github.com/sksx085/AuTask.git ~/AuTask</span>
 
-<span class="cmt"># 2. 直接调用统一确定性 CLI 完成验包与 106 项本地审计</span>
+<span class="cmt"># 2. 调用统一确定性 CLI 完成三档验包与 106 项本地审计</span>
 <span class="cmd">python3 ~/AuTask/scripts/autask.py verify-local <span class="flag">--slug</span> paper-xxx <span class="flag">--candidate</span> ./v2</span>
 <span class="cmd">python3 ~/AuTask/scripts/autask.py audit <span class="flag">--slug</span> paper-xxx <span class="flag">--candidate</span> ./v2</span>`
     };
-
     const INSTALL_RAW = {
       cursor: `git clone https://github.com/sksx085/AuTask.git\ncd AuTask\npython3 scripts/install_cursor.py --scope both --project-dir /path/to/your/workspace`,
       antigravity: `git clone https://github.com/sksx085/AuTask.git ~/AuTask\nln -s ~/AuTask ~/.gemini/config/plugins/autask\npython3 ~/AuTask/scripts/autask.py doctor`,
@@ -1178,7 +961,6 @@
     let currentTab = 'cursor';
     const installCode = document.getElementById('installCode');
     const copyBtn = document.getElementById('copyInstallBtn');
-
     function renderTab(tab) {
       currentTab = tab;
       installCode.innerHTML = INSTALL_SNIPPETS[tab];
@@ -1194,60 +976,89 @@
     renderTab('cursor');
 
     const BENCHMARKS = [
-      { subj: '材料学', id: 'paper-811088422855770112 v2', track: '轨道一 empirical_ood', desc: '无机晶体带隙 · 未见重阴离子 {Se,Te,Br,I} OOD', naive: 11.40, ref: 23.38, probe: null, live: 25.43, run: '5e21018d' },
-      { subj: '材料学', id: 'paper-812605511458357249 v6', track: '轨道二 review_meta_ood', desc: '综述引文汇编 · 3D 表面解离能跨 {O,C,B,Si,Ge} OOD', naive: 9.53, ref: 22.72, probe: null, live: 28.06, run: '03dde7c1' },
-      { subj: '材料学', id: 'paper-1055814042905477162 v3', track: '轨道三 high_fidelity_surrogate_ood', desc: '3D 晶体 DFPT 光学折射率 · 跨 {As,Sb,Bi} 重氮族 OOD', naive: 12.07, ref: 29.90, probe: null, live: 27.18, run: '1ed20504' },
-      { subj: '生物学', id: 'paper-1052434501566726154 v6', track: '轨道一 empirical_ood', desc: '生理 pH 7.4 生物膜 logD · 含硫-含卤大骨架组合 OOD', naive: 12.26, ref: 26.74, probe: null, live: 25.10, run: '43e70975' },
-      { subj: '生物学', id: 'paper-811961729259929602 v2', track: '轨道一 empirical_ood', desc: '蛋白三级折叠原生 RMSD · 跨大分子量长链蛋白族 OOD', naive: 11.07, ref: 26.45, probe: null, live: 26.49, run: '80eb6de2' },
-      { subj: '环境科学', id: 'paper-812715358761779202 v6', track: '轨道一 empirical_ood', desc: '多站气象预测未来 12h 颗粒物 · 跨未见站 + 未见冬季双 OOD', naive: 7.29, ref: 32.18, probe: null, live: 40.86, run: '588dfe33' },
-      { subj: '环境科学', id: 'paper-898633096998420874 v1', track: '轨道一 empirical_ood', desc: '低成本 MOX 传感阵列预测参比 NOx · 跨严冬漂移 OOD', naive: 12.09, ref: 31.08, probe: 34.60, live: 22.45, run: '3f264ea6' },
-      { subj: '流体力学', id: 'paper-812507412727595009 v3', track: '轨道三 high_fidelity_surrogate_ood', desc: '消声风洞翼型边界层自噪声 · 跨高攻角强分离流态 OOD', naive: 9.12, ref: 29.85, probe: 40.57, live: 23.85, run: '39efecfc' },
-      { subj: '流体力学', id: 'paper-1251123759620816913 v1', track: '轨道三 high_fidelity_surrogate_ood', desc: '耦合涡轮流体热工无量纲净功 · 深真空高膨胀比 OOD', naive: 13.08, ref: 28.12, probe: 49.52, live: 50.95, run: 'f0cb76ec' },
-      { subj: '数学', id: 'paper-1095942584557109257 v3', track: '轨道四 theoretical_sota_bound', desc: '大规模二次置换优化 · 人类 SOTA + FM-014 C++ -O3 压测', naive: 12.70, ref: 26.16, probe: 43.49, live: 53.70, run: '66bc0ea5' }
+      { tier: 'golden', subj: '材料学', id: 'paper-811088422855770112 v2', track: 'empirical_ood', desc: '无机晶体带隙 · 未见重阴离子 {Se,Te,Br,I} OOD', naive: 11.40, ref: 23.38, probe: null, live: 25.43, run: '5e21018d', qwen: true },
+      { tier: 'golden', subj: '材料学', id: 'paper-812605511458357249 v6', track: 'review_meta_ood', desc: '综述引文汇编 · 3D 表面解离能跨 {O,C,B,Si,Ge} OOD', naive: 9.53, ref: 22.72, probe: null, live: 28.06, run: '03dde7c1', qwen: true },
+      { tier: 'golden', subj: '材料学', id: 'paper-1055814042905477162 v3', track: 'high_fidelity_surrogate_ood', desc: '3D 晶体 DFPT 光学折射率 · 跨 {As,Sb,Bi} 重氮族 OOD', naive: 12.07, ref: 29.90, probe: null, live: 27.18, run: '1ed20504', qwen: true },
+      { tier: 'golden', subj: '生物学', id: 'paper-1052434501566726154 v6', track: 'empirical_ood', desc: '生理 pH 7.4 生物膜 logD · 含硫-含卤大骨架组合 OOD', naive: 12.26, ref: 26.74, probe: null, live: 25.10, run: '43e70975', qwen: true },
+      { tier: 'golden', subj: '生物学', id: 'paper-811961729259929602 v2', track: 'empirical_ood', desc: '蛋白三级折叠原生 RMSD · 跨大分子量长链蛋白族 OOD', naive: 11.07, ref: 26.45, probe: null, live: 26.49, run: '80eb6de2', qwen: true },
+      { tier: 'golden', subj: '环境科学', id: 'paper-812715358761779202 v6', track: 'empirical_ood', desc: '多站气象预测未来 12h 颗粒物 · 跨未见站 + 未见冬季双 OOD', naive: 7.29, ref: 32.18, probe: null, live: 40.86, run: '588dfe33', qwen: true },
+      { tier: 'golden', subj: '环境科学', id: 'paper-898633096998420874 v1', track: 'empirical_ood', desc: '低成本 MOX 传感阵列预测参比 NOx · 跨严冬漂移 OOD', naive: 12.09, ref: 31.08, probe: 34.60, live: 22.45, run: '3f264ea6', qwen: true },
+      { tier: 'golden', subj: '流体力学', id: 'paper-812507412727595009 v3', track: 'high_fidelity_surrogate_ood', desc: '消声风洞翼型边界层自噪声 · 跨高攻角强分离流态 OOD', naive: 9.12, ref: 29.85, probe: 40.57, live: 23.85, run: '39efecfc', qwen: true },
+      { tier: 'golden', subj: '流体力学', id: 'paper-1251123759620816913 v1', track: 'high_fidelity_surrogate_ood', desc: '联合循环涡轮无量纲净功 · 深真空高膨胀比 OOD', naive: 13.08, ref: 28.12, probe: 49.52, live: 50.95, run: 'f0cb76ec', qwen: true },
+      { tier: 'golden', subj: '数学', id: 'paper-1095942584557109257 v3', track: 'theoretical_sota_bound', desc: '大规模二次置换优化 · 人类 SOTA + FM-014 C++ -O3 压测', naive: 12.70, ref: 26.16, probe: 43.49, live: 53.70, run: '66bc0ea5', qwen: true },
+      { tier: 'batch05', subj: '材料学', id: 'paper-817337302639443968 v2', track: 'empirical_ood', desc: '未见化学族留出下的低温电子相变指数域外预测（Cursor 扩产）', naive: 13.16, ref: 29.82, probe: null, live: null, run: null, qwen: false },
+      { tier: 'batch05', subj: '生物学', id: 'paper-812520333587251202 v1', track: 'empirical_ood', desc: '大体型留出队列中海洋无脊椎动物成熟度指数域外预测（Cursor 扩产）', naive: 10.38, ref: 30.61, probe: null, live: null, run: null, qwen: false },
+      { tier: 'batch05', subj: '环境科学', id: 'paper-812645441211465728 v1', track: 'empirical_ood', desc: '跨地理带留出的海气边界热力指数域外预测（Cursor 扩产）', naive: 9.76, ref: 30.51, probe: null, live: null, run: null, qwen: false },
+      { tier: 'batch05', subj: '流体力学', id: 'paper-812541073866883073 v1', track: 'high_fidelity_surrogate_ood', desc: '高航速比留出工况下拖曳水池剩余阻力指数域外外推（Cursor 扩产）', naive: 14.14, ref: 29.38, probe: null, live: null, run: null, qwen: false },
+      { tier: 'batch05', subj: '数学', id: 'paper-1048080394341056521 v8', track: 'theoretical_sota_bound', desc: '四个隐藏同构二次置换问题的高精度近似全局极小化（Cursor 扩产）', naive: 10.62, ref: 28.82, probe: null, live: null, run: null, qwen: false }
     ];
 
+    let curTier = 'all';
+    let curSubj = 'all';
     const benchList = document.getElementById('benchList');
-    function renderBenchmarks(filter) {
-      const rows = filter === 'all' ? BENCHMARKS : BENCHMARKS.filter(b => b.subj === filter);
+
+    function renderBenchmarks() {
+      const rows = BENCHMARKS.filter(b =>
+        (curTier === 'all' || b.tier === curTier) &&
+        (curSubj === 'all' || b.subj === curSubj)
+      );
       benchList.innerHTML = rows.map(b => {
-        const spanLeft = Math.min(b.naive, b.ref, b.live);
-        const spanRight = Math.max(b.naive, b.ref, b.live, b.probe || 0);
+        const vals = [b.naive, b.ref];
+        if (b.probe !== null) vals.push(b.probe);
+        if (b.live !== null) vals.push(b.live);
+        const spanLeft = Math.min(...vals);
+        const spanRight = Math.max(...vals);
         const probeDot = b.probe !== null
-          ? `<span class="marker probe" style="left:${b.probe}%;" title="本地强摸底 / 4m C++ -O3: ${b.probe}"></span>`
-          : '';
+          ? `<span class="marker probe" style="left:${b.probe}%;" title="强摸底 / 4m C++ -O3: ${b.probe}"></span>` : '';
+        const liveDot = b.live !== null
+          ? `<span class="marker live" style="left:${b.live}%;" title="kimi-k3.1-pro 实测: ${b.live}"></span>` : '';
+        const tag = b.tier === 'golden'
+          ? `<span class="badge red">qwen4-max ✓</span>`
+          : `<span class="badge amber">本地全绿待挂测</span>`;
+        const rightBox = b.live !== null
+          ? `<div class="bench-live-val mono">${b.live.toFixed(2)}</div><div class="bench-mini mono">Naive ${b.naive.toFixed(1)} → Ref ${b.ref.toFixed(1)}</div>`
+          : `<div class="bench-live-val pending">Gap +${(b.ref - b.naive).toFixed(1)}</div><div class="bench-mini mono">Naive ${b.naive.toFixed(1)} → Ref ${b.ref.toFixed(1)}</div>`;
+        const subline = b.run ? `${b.id} · Run ${b.run}` : `${b.id} · 3档验包 & 106项 0阻断`;
         return `
           <div class="bench-row">
             <div>
-              <div class="bench-subj">${b.subj} · <span class="mono" style="color:var(--muted);font-weight:600;">${b.track}</span></div>
+              <div class="bench-subj">${b.subj} · <span class="mono" style="color:var(--muted);font-weight:600;">${b.track}</span> ${tag}</div>
               <div class="bench-title">${b.desc}</div>
-              <div class="bench-sub mono">${b.id} · Run ${b.run}</div>
+              <div class="bench-sub mono">${subline}</div>
             </div>
             <div class="ladder-wrap">
               <div class="ladder-track">
                 <div class="ladder-gold" title="目标黄金难带 15–65"></div>
                 <div class="ladder-span" style="left:${spanLeft}%;width:${Math.max(1, spanRight - spanLeft)}%;"></div>
-                <span class="marker naive" style="left:${b.naive}%;" title="Naive 朴素基线: ${b.naive}"></span>
-                <span class="marker ref" style="left:${b.ref}%;" title="5m 无泄漏参考解: ${b.ref}"></span>
+                <span class="marker naive" style="left:${b.naive}%;" title="Naive: ${b.naive}"></span>
+                <span class="marker ref" style="left:${b.ref}%;" title="5m-Ref: ${b.ref}"></span>
                 ${probeDot}
-                <span class="marker live" style="left:${b.live}%;" title="kimi-k3.1-pro 实测: ${b.live}"></span>
+                ${liveDot}
               </div>
             </div>
-            <div class="bench-score-box">
-              <div class="bench-live-val mono">${b.live.toFixed(2)}</div>
-              <div class="bench-mini mono">Naive ${b.naive.toFixed(1)} → Ref ${b.ref.toFixed(1)}</div>
-            </div>
+            <div class="bench-score-box">${rightBox}</div>
           </div>
         `;
       }).join('');
     }
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+
+    document.querySelectorAll('#tierFilters .filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
-        btn.classList.add('active');
-        renderBenchmarks(btn.dataset.filter);
+        document.querySelectorAll('#tierFilters .filter-btn').forEach(x => x.classList.remove('tier-active'));
+        btn.classList.add('tier-active');
+        curTier = btn.dataset.tier;
+        renderBenchmarks();
       });
     });
-    renderBenchmarks('all');
+    document.querySelectorAll('#subjectFilters .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#subjectFilters .filter-btn').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        curSubj = btn.dataset.subj;
+        renderBenchmarks();
+      });
+    });
+    renderBenchmarks();
   </script>
 </body>
 </html>
