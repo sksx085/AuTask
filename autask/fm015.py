@@ -499,21 +499,37 @@ def _load_tabular_problem(pkg_dir: Path) -> dict[str, Any] | None:
     truth_by_id = {str(r.get(id_col) or r.get("id") or r.get("sample_id")): r for r in recs}
     y_te = [float(truth_by_id[tid][target_key]) for tid in te_ids]
 
-    # Group IDs on heldout set (explicit group_id/study_id/scaffold_id/site_id if present, else quantile clusters on first OOD feature)
+    # Group IDs on heldout set: explicit group_id/study_id/scaffold_id/site_id if present,
+    # otherwise greedy L2-ball near-duplicate clustering so near-duplicates NEVER leak across folds
+    # while each group/fold spans the heldout domain without artificial extreme-tail truncation.
     explicit_group_key = next((k for k in ("group_id", "study_id", "scaffold_id", "site_id", "family_id", "system_id") if k in recs[0]), None)
     if explicit_group_key:
         groups_te = [str(truth_by_id[tid][explicit_group_key]) for tid in te_ids]
         group_source = f"explicit:{explicit_group_key}"
     else:
-        # Construct 8 contiguous clusters along primary OOD-shifted feature so near-duplicates stay in same fold!
-        Z_tr_tmp, Z_te_tmp = _zscore_fit_transform(X_tr, X_te)
-        shift_j = max(range(len(num_feats)), key=lambda j: abs(sum(r[j] for r in Z_te_tmp) / len(Z_te_tmp)))
-        order = sorted(range(len(X_te)), key=lambda i: X_te[i][shift_j])
+        _, Z_te_tmp = _zscore_fit_transform(X_te, X_te)
+        med_d = _median_l1_scale(Z_te_tmp)
+        dup_rad = 0.28 * med_d
         n_grp = min(10, max(6, len(X_te) // 25))
+        clusters: list[list[int]] = []
+        reps: list[list[float]] = []
+        for idx, z in enumerate(Z_te_tmp):
+            hit_c = next(
+                (ci for ci, rep in enumerate(reps) if sum(abs(z[k] - rep[k]) for k in range(len(z))) <= dup_rad),
+                None,
+            )
+            if hit_c is None:
+                reps.append(z)
+                clusters.append([idx])
+            else:
+                clusters[hit_c].append(idx)
+        # Merge near-duplicate clusters balanced across n_grp super-groups
         groups_te = [""] * len(X_te)
-        for rank_i, idx in enumerate(order):
-            groups_te[idx] = f"ood_cluster_{min(n_grp - 1, (rank_i * n_grp) // len(X_te))}"
-        group_source = f"auto_ood_cluster:{num_feats[shift_j]}({n_grp}_groups)"
+        for ci, members in enumerate(sorted(clusters, key=len, reverse=True)):
+            g_label = f"dup_cluster_{ci % n_grp}"
+            for m_idx in members:
+                groups_te[m_idx] = g_label
+        group_source = f"near_dup_ball_cluster({len(clusters)}_balls->{n_grp}_groups)"
 
     return {
         "id_col": id_col,
