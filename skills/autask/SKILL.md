@@ -29,10 +29,10 @@ description: AuTask v0.3 (Autonomous + Authoring Task) 总控技能：面向 out
 
 | 阶段 | 目标 | 确定性 CLI / 子技能 | 自动流转条件 |
 |---|---|---|---|
-| **S0 接单与四轨路由** | 锁定 `out` 原题，确认精确 UTC 公开时刻、论文类型（实证/综述/仿真/数学）与 `truth_mode` | `autask doctor` + `autask init` / `cohort-select` + `memory brief` | 就绪即进入 S1 |
-| **S1 外部真实真值构造** | 拉取/整理真实论文、综述引文或高保真数据，去标识化 + 真 OOD 切分，生成 `truth_ceiling.json`、朴素基线与无泄漏参考解 | 读取 `skills/autask-harden/SKILL.md` 与 `rules/AGENTS.md` | 完成去标识化自审与基线梯度检验后进入 S2 |
-| **S2 本地 Harbor 1.4 三档门控** | 静态防重犯、Harbor 1.4 打包、`harbor lint --json`、`Truth-Ceiling=1.0`、`Nop=0.0`（及朴素 `<=0.15`）、5 分钟无泄漏参考解 `[0.22, 0.38]`（领先朴素 `>=+0.10`）、`SSH=OK` | `autask package` + `autask verify-local` | 任一失败自动回 S1 修复；全过进入 S3 |
-| **S3 本地 TB-Science 106 项准则审计** | 零波动确定性本地审计（含 `P0.01` 真值范式与去标识化、`A.02/A.06/B.05/B.06/B.07/C.02/D.02/D.05/F.01/F.23/H.04/H.05`） | `autask audit` | 0 阻断进入 S4；存在阻断自动回 S1 修复 |
+| **S0 接单、旧轨迹秒查与四轨路由** | 调用 MCP `autask_trajectory_lookup` 10ms 秒查 `out` 原题旧分/步数/思维链/防捷径信号（或拉取 `P0_CRITICAL_EASY` 分诊队列），锁定精确 UTC 公开时刻与 `truth_mode` | `autask_trajectory_lookup` + `autask doctor` + `autask init` / `cohort-select` + `memory brief` | 就绪即进入 S1 |
+| **S1 外部真实真值构造** | 拉取/整理真实论文、综述引文或高保真数据，去标识化 + 真 OOD 切分（数学轨道四按 `FM-014` 跑本机 `clang++/g++ -O3` 压测），生成 `truth_ceiling.json`、朴素基线与无泄漏参考解 | 读取 `skills/autask-harden/SKILL.md` 与 `rules/AGENTS.md` | 完成去标识化自审与基线梯度检验后进入 S2 |
+| **S2 本地 Harbor 1.4 三档门控** | 静态防重犯、Harbor 1.4 打包、`harbor lint --json`、`Truth-Ceiling=1.0`、`Nop=0.0`（及朴素 `<=0.15`）、5 分钟无泄漏参考解 `[0.22, 0.38]`（领先朴素 `>=+0.10`）、`SSH=OK` | `autask_package` + `autask_verify_local`（或 CLI） | 任一失败自动回 S1 修复；全过进入 S3 |
+| **S3 本地 106 项审计与 `qwen4-max` 审校** | 零波动确定性本地审计（含 `P0.01` 去标识化）+ `autask_qwen_rewrite` 题面去痕审校（先草稿 Diff 再回填） | `autask_audit` + `autask_qwen_rewrite` | 0 阻断且审校通过进入 S4；存在阻断自动回 S1 修复 |
 | **S4 前沿实测压测（零本机 token）** | 经 TaskArena Bohr 沙盒（`verifier_workdir="/"`）运行 `kimi-code(v5) + kimi-k3.1-pro`（`50` 轮 / `2700s`） | `autask eval --backend taskarena` | 产出 `fast-eval.json` + `breakdown.json` + 轨迹后进入 S5 |
 | **S5 诊断与默认下轮迭代** | 归因轨迹与准则审计，自动写入 `next_default_action` 与 `next-round-brief.md`，并用 `autask iterate` 驱动下一轮 | `autask diagnose` + `autask iterate` + `memory record` | `ACCEPT` 自动冻结进 S6；需加难/校准自动携 `v(N+1)` 工单回 S1 循环 |
 | **S6 冻结、看板与沉淀** | 冻结最终 Harbor `.zip` 与验收回执到 `workspaces/<slug>/frozen/`，刷新看板 | `autask board` | 输出精简交付摘要 |
