@@ -210,21 +210,61 @@
       cursor: pointer;
     }
     .copy-btn:hover { background: #2D3442; color: #FFFFFF; }
-    .install-body { padding: 18px 20px; font-size: 12.8px; line-height: 1.75; overflow-x: auto; }
-    .install-body .cmt { color: #6B7280; }
-    .install-body .cmd { color: #F9FAFB; }
-    .install-body .flag { color: #FCA5A5; }
+    .install-body {
+      padding: 18px 20px;
+      font-size: 13.5px;
+      line-height: 1.72;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: hidden;
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #E5E7EB;
+    }
+    .install-body .prompt-lead {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FCA5A5;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .install-body .hl-url { color: #93C5FD; font-family: 'JetBrains Mono', monospace; font-size: 12.2px; }
+    .install-body .hl-code {
+      color: #FDE68A;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
     .install-footer {
-      padding: 10px 20px;
+      padding: 12px 20px;
       border-top: 1px solid #242934;
       background: #15181F;
       font-size: 12px;
       color: #9CA3AF;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
+    .dl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #FFFFFF;
+      background: rgba(217, 35, 46, 0.22);
+      border: 1px solid rgba(217, 35, 46, 0.55);
+      padding: 5px 11px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .dl-pill:hover { background: var(--red); }
     .dot-green {
       display: inline-block; width: 7px; height: 7px;
       border-radius: 50%; background: #22C55E; margin-right: 6px;
@@ -588,12 +628,12 @@
                 <button class="tab-btn" data-tab="antigravity">Antigravity</button>
                 <button class="tab-btn" data-tab="codex">Codex</button>
               </div>
-              <button class="copy-btn" id="copyInstallBtn">复制命令</button>
+              <button class="copy-btn" id="copyInstallBtn">复制发给 Agent</button>
             </div>
-            <pre class="install-body mono" id="installCode"></pre>
+            <div class="install-body" id="installCode"></div>
             <div class="install-footer">
-              <span><span class="dot-green"></span>9 工具 MCP（含 qwen4-max 改写）+ 5 条命令 + 3 条 .mdc</span>
-              <span class="mono">Harbor 1.4 · Zero-Dep</span>
+              <a class="dl-pill" id="directDlLink" href="https://github.com/sksx085/AuTask/releases/download/v0.3.1/autask-cursor-plugin-v0.3.1.zip" target="_blank" rel="noopener">↓ 直接下载插件包 (.zip · 303 KB)</a>
+              <span><span class="dot-green"></span>复制上方提示词发给 Agent 自动下载安装</span>
             </div>
           </div>
         </div>
@@ -971,32 +1011,21 @@
 
   <script>
     const INSTALL_SNIPPETS = {
-      cursor: `<span class="cmt"># 1. 克隆仓库（或下载 Release 便携包解压）</span>
-<span class="cmd">git clone https://github.com/sksx085/AuTask.git</span>
-<span class="cmd">cd AuTask</span>
-
-<span class="cmt"># 2. 一键无损安装到全局 ~/.cursor + 当前项目 .cursor（保留已有 MCP 与钩子）</span>
-<span class="cmd">python3 scripts/install_cursor.py <span class="flag">--scope both</span> <span class="flag">--project-dir</span> /path/to/your/workspace</span>
-
-<span class="cmt"># 3. 在 Cursor Chat 直接输入斜杠命令：/autask-author  /autask-verify  /autask-batch</span>`,
-      antigravity: `<span class="cmt"># 1. 克隆至本地并软链到 Antigravity 插件目录</span>
-<span class="cmd">git clone https://github.com/sksx085/AuTask.git ~/AuTask</span>
-<span class="cmd">ln -s ~/AuTask ~/.gemini/config/plugins/autask</span>
-
-<span class="cmt"># 2. 运行环境自检与 16 项单测</span>
-<span class="cmd">python3 ~/AuTask/scripts/autask.py doctor</span>
-<span class="cmd">cd ~/AuTask && python3 -m unittest discover -s tests -q</span>`,
-      codex: `<span class="cmt"># 1. 克隆仓库，自动识别 .codex-plugin/plugin.json 与 skills/</span>
-<span class="cmd">git clone https://github.com/sksx085/AuTask.git ~/AuTask</span>
-
-<span class="cmt"># 2. 调用统一确定性 CLI 完成三档验包与 106 项本地审计</span>
-<span class="cmd">python3 ~/AuTask/scripts/autask.py verify-local <span class="flag">--slug</span> paper-xxx <span class="flag">--candidate</span> ./v2</span>
-<span class="cmd">python3 ~/AuTask/scripts/autask.py audit <span class="flag">--slug</span> paper-xxx <span class="flag">--candidate</span> ./v2</span>`
+      cursor: `<span class="prompt-lead">发给 Cursor Agent 的一键下载安装指令</span>请帮我下载并安装 <strong>AuTask v0.3.1</strong> Cursor 插件：
+1. 下载便携插件包 <span class="hl-url">https://github.com/sksx085/AuTask/releases/download/v0.3.1/autask-cursor-plugin-v0.3.1.zip</span>（或克隆 <span class="hl-url">https://github.com/sksx085/AuTask</span>）；
+2. 自动安装 <span class="hl-code">.cursor-plugin</span>、3 条 <span class="hl-code">.mdc</span> 规则、5 条 <span class="hl-code">/autask-*</span> 命令与 9 工具 MCP Server（无损保留已有 MCP 配置）；
+3. 完成后调用 <span class="hl-code">autask_doctor</span> 验证就绪。`,
+      antigravity: `<span class="prompt-lead">发给 Antigravity Agent 的一键下载安装指令</span>请帮我从 <span class="hl-url">https://github.com/sksx085/AuTask</span> 下载并安装 <strong>AuTask v0.3.1</strong> 插件到 <span class="hl-code">~/.gemini/config/plugins/autask</span>：
+1. 启用 <span class="hl-code">plugin.json</span>、<span class="hl-code">rules/AGENTS.md</span> 与三大自治技能（<span class="hl-code">autask</span> / <span class="hl-code">autask-harden</span> / <span class="hl-code">autask-calibrate</span>）；
+2. 运行环境自检与 16 项单测，确认 Docker、Harbor 1.4 与 FM-001~FM-014 就绪。`,
+      codex: `<span class="prompt-lead">发给 Codex Agent 的一键下载安装指令</span>请帮我从 <span class="hl-url">https://github.com/sksx085/AuTask</span> 下载并加载 <strong>AuTask v0.3.1</strong> 插件：
+1. 识别 <span class="hl-code">.codex-plugin/plugin.json</span> 与 <span class="hl-code">skills/</span> 技能目录，并接入零依赖 <span class="hl-code">autask</span> MCP Server；
+2. 验证三档本地验包、106 项本地准则审计与 <span class="hl-code">autask_qwen_rewrite</span> 工具可用。`
     };
     const INSTALL_RAW = {
-      cursor: `git clone https://github.com/sksx085/AuTask.git\ncd AuTask\npython3 scripts/install_cursor.py --scope both --project-dir /path/to/your/workspace`,
-      antigravity: `git clone https://github.com/sksx085/AuTask.git ~/AuTask\nln -s ~/AuTask ~/.gemini/config/plugins/autask\npython3 ~/AuTask/scripts/autask.py doctor`,
-      codex: `git clone https://github.com/sksx085/AuTask.git ~/AuTask\npython3 ~/AuTask/scripts/autask.py verify-local --slug paper-xxx --candidate ./v2`
+      cursor: `请帮我下载并安装 AuTask v0.3.1 Cursor 插件：\n1. 下载便携插件包 https://github.com/sksx085/AuTask/releases/download/v0.3.1/autask-cursor-plugin-v0.3.1.zip（或克隆 https://github.com/sksx085/AuTask）；\n2. 自动安装 .cursor-plugin、3 条 .mdc 规则、5 条 /autask-* 命令与 9 工具 MCP Server（无损保留已有 MCP 配置）；\n3. 完成后调用 autask_doctor 验证就绪。`,
+      antigravity: `请帮我从 https://github.com/sksx085/AuTask 下载并安装 AuTask v0.3.1 插件到 ~/.gemini/config/plugins/autask：\n1. 启用 plugin.json、rules/AGENTS.md 与三大自治技能（autask / autask-harden / autask-calibrate）；\n2. 运行环境自检与 16 项单测，确认 Docker、Harbor 1.4 与 FM-001~FM-014 就绪。`,
+      codex: `请帮我从 https://github.com/sksx085/AuTask 下载并加载 AuTask v0.3.1 插件：\n1. 识别 .codex-plugin/plugin.json 与 skills/ 技能目录，并接入零依赖 autask MCP Server；\n2. 验证三档本地验包、106 项本地准则审计与 autask_qwen_rewrite 工具可用。`
     };
 
     let currentTab = 'cursor';
@@ -1011,7 +1040,7 @@
     copyBtn.addEventListener('click', () => {
       navigator.clipboard.writeText(INSTALL_RAW[currentTab]).then(() => {
         copyBtn.textContent = '已复制 ✓';
-        setTimeout(() => { copyBtn.textContent = '复制命令'; }, 1600);
+        setTimeout(() => { copyBtn.textContent = '复制发给 Agent'; }, 1600);
       });
     });
     renderTab('cursor');
