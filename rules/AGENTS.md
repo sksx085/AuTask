@@ -55,3 +55,31 @@
 
 1. **零本机 token 评测主干**：默认经 `TaskArena` 平台运行 **`kimi-code(v5) + kimi-k3.1-pro`**（`max_turns = 50`，`timeout_sec = 2700`，`verifier_workdir = "/"`），目标难度带 **`15–65`**（硬上限 `<= 70`）。
 2. `autask diagnose` 产出的决策自动持久化为该题下一轮默认执行动作（`manifest.json`、`diagnosis.json`、`next-round-brief.md`）；每当需加难或修复且 `round < max_auto_rounds`（默认 3 轮），自动调用 `autask iterate` 推进下一轮，优先按上述 **P0 外部真实真值预测四轨路由** 升级，不得停在同代合成题打补丁。
+
+---
+
+## 三、面向 RL 训练：`FM-015`（可学习梯度五道锁硬门控）与 `FM-016`（铁腕反偷懒拦截）
+
+**原则**：训练题必须同时证明四件事：**不可查表、可学、有奖励空间、奖励随改进单调上升**。
+- 重计算一律由 `verify-local` 完成，写出 `verification/receipts/fm015.json`（记录数据切分、`checker.py`、`solve.py`、`headroom_probe.py`、真值文件与 `task.toml` 的 `sha256`）。
+- `audit` 只核对回执是否存在、指纹是否一致、是否过期（毫秒级完成），每道锁状态为 `PASS / FAIL（阻断）/ PENDING（待验，不得入训练库）`。
+
+1. **`FM-016` 铁腕反黑盒与反玩具集红牌（一票否决）**：
+   - 严禁使用 `f01..f09`、`c001..c087`、`size_a/mass_a`、`target_index` 等抹杀物理量纲的占位列名或随机仿射缩放破坏真实物理单位；
+   - 严禁拿无关 UCI 经典玩具集（`abalone`、`yacht`、`qsar_fish`、`appliances`、`steel_industry` 等）移花接木顶替原论文；
+   - 严禁 `train.csv` 与 `test_features.csv` 共享静态实体元组（假跨体系 OOD）或存在训练期全常数死列；题面首行严禁带空格缩进。
+2. **锁 0 · 再识别探针（前置，一票否决）**：
+   - 完整的分子图（SMILES/InChIKey）、原始配位距离谱、原始残基接触矩阵属于身份信息，**禁止直接给出**；
+   - 只给**多对一且保留真实物理单位的描述符**（拓扑指数、计数、分箱配位统计、粗粒化接触特征等），对离线参考库满足 **`k-匿名 >= 5`**、**`精确再识别率 <= 2%`**（记录于 `verification/reid_reference_stats.json`）。
+3. **锁 1 · 可预测性（拦截噪声主导题）**：
+   - **1a 天花板（仅在 `verification/` 内诊断）**：留出域内做 `GroupKFold`（按骨架/批次/论文/站点分组，折内预处理与调参），`R²_ceiling >= 0.65`（目标带 `[0.75, 0.92]`；分类用 Cohen `κ >= 0.55`，排序用 Spearman `ρ >= 0.80`；独立组 `< 6` 或 CI 宽 `> 0.2` 标 `PENDING`）。
+   - **1b 迁移（只用开发集）**：沿 OOD 外推轴切内部验证组，报告 `R²_transfer` 供锁 3 参考。
+4. **锁 2 · 扣除噪声地板的分段线性评分标尺**：
+   - 先定预测口径（单次测量 vs $k$ 次复测均值；实证 $\sigma^2 = \sigma_{\text{rep}}^2/k$；综述 LOSO $\sigma^2 = \sigma_{\text{rep}}^2/k + \tau_{\text{between-study}}^2$；仿真 $\sigma$ 取数值收敛误差；$\text{MAE}_{\text{noise}} \approx 0.80\sigma$）。
+   - 冻结单调分段线性映射并写入 `task.toml [metadata.fm015]`：`MAE = 0 -> 1.00`，`MAE = MAE_noise -> s_floor ∈ [0.75, 0.85]`（默认 `0.80`），`MAE = MAE_naive -> 0.10`，`MAE >= 2*MAE_naive / nop / 非法输出 -> 0.00`。
+   - **两锁互核**：要求 `MAE_noise <= 0.6 * MAE_naive`（否则 FAIL）且 `R²_ceiling <= 1 - σ²/Var(y) + 0.05`（超出则标 `PENDING` 重估）。
+5. **锁 3 · 无泄漏得分空间**：
+   - 基线池（均值、kNN、线性、默认 GBM、单一机理简化模型、5 分钟 `solve.py`）取 `Base_max = max(基线池)`；
+   - `verification/headroom_probe.py` 只读 `/app/data/` 开发集调参后冻结，对留出真值评分**最多 3 次**，要求 **`45 <= Probe <= 75`**、**`Probe - Base_max >= +18`** 且按留出组配对 bootstrap 95% CI 下界 **`>= +10`**（`theoretical_sota_bound` 改用 `FM-014` 原生编译搜索分差）。
+6. **锁 4 · 奖励响应与防投机**：
+   - 阶梯答卷 `nop < naive < Base_max < Probe < 真值` 严格单调，同分率 `<= 10%`、非真值封顶率 `0`；常数、极值截断、中位数、最近邻照抄等投机答卷集全部 `<= naive`。

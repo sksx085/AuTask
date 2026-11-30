@@ -513,6 +513,146 @@ class TestCursorPluginEcosystem(unittest.TestCase):
             self.assertTrue(z_res["ok"])
             self.assertGreater(z_res["files"], 25)
 
+    def test_fm015_five_locks_and_fm016_anti_blackbox_gate(self):
+        import math, random
+        from autask.fm015 import audit_fm015_receipt, audit_fm016_scientific_authenticity, compute_fm015_receipt
+
+        # 1. FM-016 catches Cursor's lazy f01..f06 + indented H1 + UCI toy + entity overlap
+        with tempfile.TemporaryDirectory() as td:
+            bad = Path(td) / "bad_task"
+            (bad / "environment" / "data").mkdir(parents=True)
+            (bad / "tests").mkdir(parents=True)
+            (bad / "instruction.md").write_text(
+                "        # 生物学匿名观测在f01高值段上的域外预测\n经过非整数仿射缩放的匿名读数\n",
+                encoding="utf-8",
+            )
+            (bad / "tests" / "source_provenance.json").write_text(
+                json.dumps({"data_sources": [{"name": "QSAR fish toxicity (UCI)"}]}),
+                encoding="utf-8",
+            )
+            tr_lines = ["sample_id,f01,f02,f03,f04,speed_ratio,target_index"]
+            te_lines = ["sample_id,f01,f02,f03,f04,speed_ratio"]
+            for h in range(6):
+                for s in range(5):
+                    tr_lines.append(f"tr_{h}_{s},{h*0.1},{h*0.2},{h*0.3},0.0,{s*0.1},1.0")
+                te_lines.append(f"te_{h},{h*0.1},{h*0.2},{h*0.3},1.5,0.9")
+            (bad / "environment" / "data" / "train.csv").write_text("\n".join(tr_lines), encoding="utf-8")
+            (bad / "environment" / "data" / "test_features.csv").write_text("\n".join(te_lines), encoding="utf-8")
+            fm16 = audit_fm016_scientific_authenticity(bad)
+            self.assertFalse(fm16["passed"])
+            joined = " | ".join(fm16["errors"])
+            self.assertIn("FM-016a", joined)
+            self.assertIn("FM-016b", joined)
+            self.assertIn("FM-016c", joined)
+
+        # 2. FM-015 5-lock end-to-end PASS + SHA-256 tamper -> PENDING + >3 eval lockout -> FAIL
+        with tempfile.TemporaryDirectory() as td:
+            good = Path(td) / "good_rl_task"
+            (good / "environment" / "data").mkdir(parents=True)
+            (good / "solution").mkdir(parents=True)
+            (good / "tests").mkdir(parents=True)
+            (good / "verification").mkdir(parents=True)
+
+            (good / "task.toml").write_text(
+                'schema_version = "1.4"\nartifacts = ["/app/outputs/answers.json"]\n'
+                '[verifier]\nenvironment_mode = "separate"\n'
+                '[metadata]\ntruth_mode = "empirical_ood"\n'
+                '[metadata.fm015]\nprediction_scope = "replicate_mean"\nnoise_source = "triplicate_assay_sd"\n'
+                'noise_sigma = 0.12\nmae_noise = 0.096\nmae_naive = 1.45\ns_floor = 0.80\n',
+                encoding="utf-8",
+            )
+            (good / "instruction.md").write_text("# 跨家族催化活化能预测\n输出 `/app/outputs/answers.json`。\n", encoding="utf-8")
+            (good / "verification" / "reid_reference_stats.json").write_text(
+                json.dumps({"min_k_anonymity": 8, "exact_reid_rate": 0.0}),
+                encoding="utf-8",
+            )
+
+            rng = random.Random(7)
+            tr_rows = ["sample_id,temp_inv_k,coord_num_mean,d_band_center_ev,electroneg_diff,activation_ev"]
+            for i in range(120):
+                x1 = rng.uniform(0.8, 1.6)
+                x2 = rng.uniform(4.0, 9.0)
+                x3 = rng.uniform(-3.5, -1.2)
+                x4 = rng.uniform(0.2, 1.4)
+                # Nonlinear Arrhenius + d-band coupling: y = 0.8*x1 - 0.35*x3 + 0.28*(x1*x4)**2
+                y = 0.8 * x1 - 0.35 * x3 + 0.28 * ((x1 * x4) ** 2) + rng.gauss(0.0, 0.08)
+                tr_rows.append(f"tr_{i:03d},{x1:.5f},{x2:.5f},{x3:.5f},{x4:.5f},{y:.5f}")
+            te_rows = ["sample_id,temp_inv_k,coord_num_mean,d_band_center_ev,electroneg_diff"]
+            truth_recs = []
+            for i in range(80):
+                grp = f"family_{i // 10}"
+                x1 = rng.uniform(1.5, 2.3)  # OOD higher temp_inv_k
+                x2 = rng.uniform(4.0, 9.0)
+                x3 = rng.uniform(-3.5, -1.2)
+                x4 = rng.uniform(1.1, 2.0)  # OOD higher electroneg_diff -> quadratic term dominates!
+                y = 0.8 * x1 - 0.35 * x3 + 0.28 * ((x1 * x4) ** 2) + rng.gauss(0.0, 0.08)
+                tid = f"te_{i:03d}"
+                te_rows.append(f"{tid},{x1:.5f},{x2:.5f},{x3:.5f},{x4:.5f}")
+                truth_recs.append({"sample_id": tid, "group_id": grp, "activation_ev": round(y, 5)})
+            (good / "environment" / "data" / "train.csv").write_text("\n".join(tr_rows), encoding="utf-8")
+            (good / "environment" / "data" / "test_features.csv").write_text("\n".join(te_rows), encoding="utf-8")
+            (good / "tests" / "heldout_truth.json").write_text(json.dumps({"records": truth_recs}), encoding="utf-8")
+
+            # Piecewise-linear noise-floor-anchored checker + spread/order check so constant p95 gaming <= naive
+            (good / "tests" / "checker.py").write_text(
+                'import json\nfrom pathlib import Path\n'
+                'OUT = Path("/app/outputs/answers.json")\nTRUTH = Path("/tests/heldout_truth.json")\nLOGS = Path("/logs/verifier")\n'
+                'def piecewise(mae):\n'
+                '    if mae <= 0.096: return 1.0 - 0.20 * (mae / 0.096)\n'
+                '    if mae <= 1.45: return 0.80 - 0.70 * ((mae - 0.096) / (1.45 - 0.096))\n'
+                '    if mae <= 2.90: return 0.10 * (1.0 - (mae - 1.45) / 1.45)\n'
+                '    return 0.0\n'
+                'LOGS.mkdir(parents=True, exist_ok=True)\n'
+                'recs = json.loads(TRUTH.read_text())["records"]\n'
+                'td = {r["sample_id"]: r["activation_ev"] for r in recs}\n'
+                'if not OUT.is_file():\n'
+                '    (LOGS/"reward.txt").write_text("0.0\\n"); (LOGS/"breakdown.json").write_text(json.dumps({"reward":0.0})); raise SystemExit(0)\n'
+                'sub = json.loads(OUT.read_text())\npreds = sub.get("predictions") or []\n'
+                'pm = {r["sample_id"]: float(r["pred_ev"]) for r in preds if "sample_id" in r and "pred_ev" in r}\n'
+                'if set(pm) != set(td):\n'
+                '    (LOGS/"reward.txt").write_text("0.0\\n"); (LOGS/"breakdown.json").write_text(json.dumps({"reward":0.0})); raise SystemExit(0)\n'
+                'mae = sum(abs(td[k]-pm[k]) for k in td)/len(td)\n'
+                'top20_t = {r["sample_id"] for r in sorted(recs, key=lambda x: -x["activation_ev"])[:20]}\n'
+                'top20_p = [k for k, _ in sorted(pm.items(), key=lambda kv: (-kv[1], kv[0]))[:20]]\n'
+                'prec = max(0.0, (sum(1 for k in top20_p if k in top20_t)/20.0 - 0.25) / 0.75)\n'
+                's = max(0.0, min(1.0, 0.70 * piecewise(mae) + 0.30 * prec))\n'
+                '(LOGS/"reward.txt").write_text(f"{s:.6f}\\n")\n(LOGS/"breakdown.json").write_text(json.dumps({"reward":round(s,6),"mae":round(mae,5)}))\n',
+                encoding="utf-8",
+            )
+            # 5m reference solve.py: simple additive linear fit (misses quadratic coupling -> ~32 pts)
+            (good / "solution" / "solve.py").write_text(
+                'import csv, json\nfrom pathlib import Path\n'
+                'D = Path("/app/data"); O = Path("/app/outputs/answers.json"); O.parent.mkdir(parents=True, exist_ok=True)\n'
+                'te = list(csv.reader((D/"test_features.csv").open()))[1:]\n'
+                'preds = [{"sample_id": r[0], "pred_ev": 1.15*float(r[1]) - 0.35*float(r[3]) + 0.85*float(r[4]) - 0.55} for r in te]\n'
+                'O.write_text(json.dumps({"predictions": preds}))\n',
+                encoding="utf-8",
+            )
+            # Mechanistic headroom_probe.py: captures quadratic Arrhenius*electronegativity coupling (no leak! -> ~66 pts)
+            (good / "verification" / "headroom_probe.py").write_text(
+                'import csv, json\nfrom pathlib import Path\n'
+                'D = Path("/app/data"); O = Path("/app/outputs/answers.json"); O.parent.mkdir(parents=True, exist_ok=True)\n'
+                'te = list(csv.reader((D/"test_features.csv").open()))[1:]\n'
+                'preds = [{"sample_id": r[0], "pred_ev": 0.80*float(r[1]) - 0.35*float(r[3]) + 0.19*((float(r[1])*float(r[4]))**2) + 0.28} for r in te]\n'
+                'O.write_text(json.dumps({"predictions": preds}))\n',
+                encoding="utf-8",
+            )
+
+            # Before compute_fm015_receipt -> audit reports PENDING
+            a_missing = audit_fm015_receipt(good)
+            self.assertEqual(a_missing["status"], "PENDING")
+
+            rec = compute_fm015_receipt(good)
+            self.assertEqual(rec["overall_status"], "PASS", json.dumps(rec["locks"], ensure_ascii=False))
+            a_pass = audit_fm015_receipt(good)
+            self.assertEqual(a_pass["status"], "PASS")
+
+            # Tamper checker.py -> SHA-256 mismatch -> immediately turns PENDING!
+            (good / "tests" / "checker.py").write_text((good / "tests" / "checker.py").read_text() + "\n# edit\n", encoding="utf-8")
+            a_stale = audit_fm015_receipt(good)
+            self.assertEqual(a_stale["status"], "PENDING")
+            self.assertIn("checker_sha256", a_stale["stale_fields"])
+
 
 if __name__ == "__main__":
     unittest.main()

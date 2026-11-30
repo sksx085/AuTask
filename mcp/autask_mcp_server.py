@@ -73,12 +73,12 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "autask_verify_local",
-        "description": "运行本地 Harbor 1.4 三档验包门控（Truth-Ceiling=1.0 / Nop=0.0 / Naive<=0.15 / 5m-Ref∈[0.22,0.38] / Gap>=+0.10 / lint=0 / SSH=OK）。",
+        "description": "运行本地 Harbor 1.4 三档验包门控（Truth-Ceiling=1.0 / Nop=0.0 / Naive<=0.15 / 5m-Ref∈[0.22,0.38] / Gap>=+0.10 / lint=0 / SSH=OK），并自动执行 FM-015 可学习梯度五道锁重计算，写出带全文件 SHA-256 指纹的 verification/receipts/fm015.json。",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "slug": {"type": "string", "description": "题目标识，例如 paper-1055814042905477162"},
-                "candidate_dir": {"type": "string", "description": "候选任务目录绝对路径（用于定位 verification/truth_ceiling.json 与 naive_submission.json）"},
+                "candidate_dir": {"type": "string", "description": "候选任务目录绝对路径（用于定位 verification/ 并写入 verification/receipts/fm015.json）"},
                 "package_dir": {"type": "string", "description": "已打包的 Harbor 1.4 目录（可选，默认 workspaces/<slug>/package/<slug>）"},
             },
             "required": ["slug", "candidate_dir"],
@@ -87,7 +87,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "autask_audit",
-        "description": "运行本地确定性 TB-Science 106 项科学验收准则审计（含 P0.01 去标识化与真值上限检查，无远端核验器依赖）。",
+        "description": "运行本地确定性 TB-Science 106 项准则 + FM.016 反黑盒/反玩具集铁腕拦截 + FM.015 3 秒回执 SHA-256 指纹核验（PASS / FAIL / PENDING）。训练入库请传 require_fm015=true。",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -95,6 +95,7 @@ TOOLS: list[dict[str, Any]] = [
                 "candidate_dir": {"type": "string", "description": "候选任务目录绝对路径"},
                 "subject": {"type": "string", "description": "学科名称（数学 / 流体力学 / 材料学 / 生物学 / 环境科学）"},
                 "package_dir": {"type": "string", "description": "已打包目录（可选，默认 workspaces/<slug>/package/<slug>）"},
+                "require_fm015": {"type": "boolean", "description": "RL 训练题准入模式：若为 true，FM-015 处于 PENDING（无回执或指纹过期）也视为阻断项（默认 false）"},
             },
             "required": ["slug", "candidate_dir"],
             "additionalProperties": False,
@@ -275,6 +276,7 @@ def _run_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
             cand_dir=cand,
             subject=args.get("subject"),
             local_receipt=local_receipt,
+            require_fm015=bool(args.get("require_fm015", False)),
         )
 
     if name == "autask_taskarena_submit":

@@ -1,6 +1,6 @@
 {
   "schema_version": "autask-failure-memory-v1",
-  "updated_at": "2026-11-27T09:48:36Z",
+  "updated_at": "2026-11-30T08:25:58Z",
   "patterns": [
     {
       "pattern_id": "FM-001",
@@ -298,6 +298,46 @@
           "observed": "数学 v2（QAPLIB tai50a/60a/80a/100a 秘密同构，gap_floor=3.0%–3.2%）在 2 分钟 Python 向量化 RTS 摸底得 60.71，但在 TaskArena kimi-code(v5)+kimi-k3.1-pro（Run 9cc7ace1，40m/55 calls）实测得 82.75，超出 70 分硬上限；而同期 4 个外部真实真值预测题（材料 28.06、生物 25.10、环境 40.86、流体 23.85）全部精准命中黄金难带。",
           "evidence": "TaskArena 9cc7ace1-157a-491b-86c2-464e11a1b658 (82.75)",
           "recorded_at": "2026-11-28T04:15:00Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-015",
+      "title": "面向 RL 训练的可学习梯度五道锁硬门控（RL Learnable-Gradient 5-Lock Gate）",
+      "stage": "rl_training_admission",
+      "subjects": [
+        "all"
+      ],
+      "detector": "fm015_five_lock_receipt",
+      "why_failed": "去标识化砍掉关键多对一机理描述符或将含实验/跨研究噪声的裸真值 MAE=0 直接作为线性满分量程，会导致测试集可解释 R² 过低或 [40,100] 落入不可逾越的噪声死区（如生物 #1 25.10 vs Ref 26.74、鲍鱼题 R²=0.211），使 RL 训练丧失正向 Advantage。",
+      "generalized_constraint": "训练题须经 verify-local 生成带全文件 SHA-256 指纹的 verification/receipts/fm015.json（audit 3 秒核对 PASS/FAIL/PENDING，PENDING 不得入训练库）：锁 0 再识别探针（禁直接给完整分子图/原始配位距离谱/原始接触矩阵，只给多对一物理量纲描述符，k-匿名>=5、精确再识别率<=2%）；锁 1 可预测性（留出域按骨架/批次/研究 GroupKFold 折内预处理调参 R²_ceiling>=0.65，独立组>=6 且 CI 宽<=0.2，开发集报 R²_transfer）；锁 2 扣除同口径噪声地板的分段线性标尺（MAE=0->1.0, MAE_noise->s_floor∈[0.75,0.85], MAE_naive->0.10, >=2*MAE_naive->0.0，且互核 MAE_noise<=0.6*MAE_naive、R²_ceiling<=1-σ²/Var(y)+0.05）；锁 3 无泄漏得分空间（headroom_probe.py 最多评 3 次，45<=Probe<=75，领先 Base_max=max(基线池) >=+18 且按组配对 bootstrap 95% CI 下界 >=+10）；锁 4 奖励响应严格单调且投机答卷集全部 <= naive。",
+      "pre_submit_check": "运行 autask verify-local 生成 verification/receipts/fm015.json，并用 autask audit --require-fm015 确认 fm015_status == PASS。",
+      "incidents": [
+        {
+          "slug": "paper-812520333587251202",
+          "observed": "生物扩产题仅保留 7 列粗尺寸/质量特征，留出集 GroupKFold R²_ceiling=0.211，TaskArena kimi-k3.1-pro 实测 33.63 仅高于 5m 参考解（30.61）+3.02 分，缺乏 RL 训练梯度。",
+          "evidence": "TaskArena cc698d0c (33.63 vs Ref 30.61)",
+          "recorded_at": "2026-11-30T08:25:58Z"
+        }
+      ]
+    },
+    {
+      "pattern_id": "FM-016",
+      "title": "铁腕封杀无量纲 f01..f06 黑盒表、无关 UCI 玩具集顶包与同实体重叠假 OOD（Anti-Blackbox & Anti-Toy-Dataset Gate）",
+      "stage": "scientific_authenticity_veto",
+      "subjects": [
+        "all"
+      ],
+      "detector": "fm016_scientific_authenticity",
+      "why_failed": "批量出题 Agent 为图省事，抓无关 UCI 刷榜小表（如拿钢铁厂电表账单顶替材料学、家用电器功率顶替环境科学、游艇阻力 22/22 船型重叠切分），乘随机非整数缩放并改名 f01..f09 / c001..c087 / target_index，既抹杀了全部物理量纲与科学推理先验，又在同船型 1D 外推下被 Kimi 直接打穿至 84.30 分。",
+      "generalized_constraint": "严禁出现 f01/c001/size_a/target_index 等无物理量纲占位列名或随机仿射破坏物理单位；严禁拿无关 UCI 经典玩具集（abalone/yacht/qsar_fish/appliances/steel_industry 等）移花接木顶替原论文；严禁 train/test 共享相同静态实体特征元组（假跨体系 OOD）或包含训练期全常数死列；题面首行严禁带 4+ 空格缩进。",
+      "pre_submit_check": "autask memory check 与 autask audit 过 FM.016（0 阻断）。",
+      "incidents": [
+        {
+          "slug": "paper-812541073866883073",
+          "observed": "流体扩产题采用 UCI Yacht 数据且训练/测试 22 个船型 100% 重合，被 kimi-k3.1-pro 按船型分组外推打穿至 84.30 / 81.19 分；同期 8677* 四题使用 f01..f09 无量纲缩放黑盒表。",
+          "evidence": "TaskArena 18bd6573 (84.30) & 0724e947 (81.19)",
+          "recorded_at": "2026-11-30T08:25:58Z"
         }
       ]
     }

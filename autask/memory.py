@@ -7,6 +7,7 @@ import re
 import tomllib
 
 from .config import DEFAULT_MEMORY_JSON, DEFAULT_MEMORY_MD, LEGACY_FAILURE_REGISTRY
+from .fm015 import audit_fm016_scientific_authenticity
 from .state import file_lock, now_utc, read_json, write_json_atomic
 
 SPOONFEED_PATTERNS = (
@@ -286,6 +287,11 @@ def check_candidate(cand_dir: Path, *, subject: str | None = None) -> dict:
                 })
         except Exception as exc:
             violations.append({"pattern_id": "FM-004", "severity": "blocker", "message": f"task.toml 解析失败: {exc}"})
+
+    # FM-016: scientific authenticity & anti-blackbox / anti-UCI-toy / anti-entity-overlap OOD check
+    fm016 = audit_fm016_scientific_authenticity(cand_dir, cand_dir=cand_dir)
+    for err in fm016.get("errors", []):
+        violations.append({"pattern_id": "FM-016", "severity": "blocker", "message": err})
 
     return {
         "candidate": str(cand_dir),

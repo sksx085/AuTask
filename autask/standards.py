@@ -8,6 +8,7 @@ import tomllib
 
 from .antihack import audit_provenance_file, audit_public_environment
 from .config import ALL_TRUTH_MODES, TEMPLATES_DIR, is_real_truth_mode
+from .fm015 import audit_fm015_receipt, audit_fm016_scientific_authenticity
 from .memory import check_candidate
 
 ABLATION_LEAK_RE = re.compile(r"\b(?:h\d+_ablation|run_ablation|decoy_|make_decoys|self_test_ablation)\b", re.I)
@@ -33,6 +34,7 @@ def audit_task_standards(
     subject: str | None = None,
     local_receipt: dict | None = None,
     budget_chars: int = 95000,
+    require_fm015: bool = False,
 ) -> dict:
     """Run deterministic local verification of TB-Science r195 scientific acceptance rules."""
     pkg_dir = Path(pkg_dir).resolve()
@@ -287,12 +289,38 @@ def audit_task_standards(
         override_blocking=False,
     )
 
+    # FM-016: Ironclad scientific authenticity check (blocks f01..f06 blackbox cols, UCI toy swaps, indented H1, entity-overlap fake OOD)
+    fm016_res = audit_fm016_scientific_authenticity(pkg_dir, cand_dir=cand)
+    record(
+        "FM.016",
+        fm016_res["passed"],
+        "保留真实物理量纲与跨实体真 OOD 切分，无 f01..f06 黑盒占位列或无关 UCI 玩具表顶包"
+        if fm016_res["passed"]
+        else "；".join(fm016_res["errors"]),
+        override_blocking=True,
+    )
+
+    # FM-015: 3-second SHA-256 fingerprint & 5-lock receipt check (`PASS` / `FAIL` / `PENDING`)
+    fm015_audit = audit_fm015_receipt(pkg_dir, cand_dir=cand) if (real_truth or truth_mode == "theoretical_sota_bound") else {
+        "status": "N/A",
+        "reason": f"{truth_mode} 模式不适用 FM-015",
+    }
+    fm015_status = fm015_audit["status"]
+    fm015_blocking = (fm015_status == "FAIL") or (require_fm015 and fm015_status == "PENDING")
+    record(
+        "FM.015",
+        fm015_status in {"PASS", "N/A"},
+        f"[{fm015_status}] {fm015_audit['reason']}",
+        override_blocking=fm015_blocking,
+    )
+
     blocking_failures = [c for c in checks if c["status"] == "fail" and c["blocking"]]
     non_blocking_failures = [c for c in checks if c["status"] == "fail" and not c["blocking"]]
     passed_count = sum(1 for c in checks if c["status"] == "pass")
+    ready_for_training_pool = (len(blocking_failures) == 0) and (fm015_status == "PASS")
 
     return {
-        "schema_version": "autask-local-standards-audit-v1",
+        "schema_version": "autask-local-standards-audit-v2",
         "policy_version": std.get("policy_version"),
         "total_reference_rules": len(std.get("rules", [])),
         "automated_checks_run": len(checks),
@@ -300,6 +328,8 @@ def audit_task_standards(
         "package_chars": total_chars,
         "budget_chars": budget_chars,
         "passed": len(blocking_failures) == 0,
+        "fm015_status": fm015_status,
+        "ready_for_training_pool": ready_for_training_pool,
         "blocking_failure_count": len(blocking_failures),
         "blocking_failures": blocking_failures,
         "non_blocking_failure_count": len(non_blocking_failures),

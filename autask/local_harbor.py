@@ -11,6 +11,7 @@ import tomllib
 from uuid import uuid4
 
 from .config import HARBOR_BIN, is_real_truth_mode
+from .fm015 import compute_fm015_receipt
 from .state import now_utc, tree_digest, write_json_atomic
 
 
@@ -233,9 +234,10 @@ def verify_local_package(
     # 4. Verify openssh-client in built solver image
     ssh_ok = False
     ssh_output = ""
+    solver_img_id = None
     try:
-        img_id = subprocess.run(["docker", "build", "-q", str(pkg_dir / "environment")], capture_output=True, text=True, check=True).stdout.strip()
-        p_ssh = subprocess.run(["docker", "run", "--rm", img_id, "sh", "-c", "command -v ssh && ssh -V"], capture_output=True, text=True, check=True)
+        solver_img_id = subprocess.run(["docker", "build", "-q", str(pkg_dir / "environment")], capture_output=True, text=True, check=True).stdout.strip()
+        p_ssh = subprocess.run(["docker", "run", "--rm", solver_img_id, "sh", "-c", "command -v ssh && ssh -V"], capture_output=True, text=True, check=True)
         ssh_output = (p_ssh.stdout + p_ssh.stderr).strip()
         ssh_ok = True
     except Exception as exc:
@@ -244,6 +246,18 @@ def verify_local_package(
     after_digest = tree_digest(pkg_dir)
 
     o_rew = runs["oracle"]["reward"]
+    naive_rew = naive_run.get("reward") if isinstance(naive_run, dict) else None
+
+    # 5. Compute FM-015 RL Learnable-Gradient 5-Lock receipt (persisted to verification/receipts/fm015.json & evidence/fm015.json)
+    fm015_receipt = compute_fm015_receipt(
+        pkg_dir,
+        cand_dir=cand_resolved,
+        ref_reward=float(o_rew) if o_rew is not None else None,
+        naive_reward=float(naive_rew) if naive_rew is not None else None,
+        solver_image_id=solver_img_id,
+        write_to_cand=True,
+    )
+    write_json_atomic(evidence_dir / "fm015.json", fm015_receipt)
     o_base = runs["oracle"]["exit_code"] == 0 and runs["oracle"]["exception"] is None and o_rew is not None
     if gate_cfg["real_truth"]:
         # Leak-free reference baseline on real held-out OOD truth must land in [ref_min, ref_max]
@@ -297,6 +311,8 @@ def verify_local_package(
         "nop_ok": nop_ok,
         "ssh_ok": ssh_ok,
         "ssh_output": ssh_output,
+        "fm015_status": fm015_receipt.get("overall_status"),
+        "fm015": fm015_receipt,
         "runs": runs,
     }
     write_json_atomic(evidence_dir / "local-receipt.json", receipt)

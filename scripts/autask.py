@@ -232,6 +232,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
             cand_dir=args.candidate_dir or args.package_dir,
             subject=args.subject,
             budget_chars=policy.arena_rule_budget_chars,
+            require_fm015=bool(getattr(args, "require_fm015", False)),
         )
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0 if res["passed"] else 1
@@ -250,6 +251,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
             subject=entry["subject"],
             local_receipt=local_rec,
             budget_chars=policy.arena_rule_budget_chars,
+            require_fm015=bool(getattr(args, "require_fm015", False)),
         )
         write_json_atomic(ws / "audit" / "standards-audit.json", res)
         entry["standards_audit_passed"] = res["passed"]
@@ -644,11 +646,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_pkg.add_argument("--verifier-image")
     p_pkg.add_argument("--verifier-network-mode", default="no-network", choices=["no-network", "public"])
 
-    p_au = sub.add_parser("audit", help="执行本地确定性 TB-Science 106 项科学验收准则审计（无远端核验器依赖）")
+    p_au = sub.add_parser("audit", help="执行本地确定性 TB-Science 106 项准则 + FM-016 + FM-015 回执指纹审计")
     add_target_args(p_au)
     p_au.add_argument("--package-dir", type=Path)
     p_au.add_argument("--candidate-dir", type=Path)
     p_au.add_argument("--single-subject", dest="subject")
+    p_au.add_argument("--require-fm015", action="store_true", help="RL 训练库准入模式：FM-015 为 PENDING 时也判阻断失败")
 
     p_vl = sub.add_parser("verify-local", help="执行本地 Harbor 1.4 验包（支持真实真值预测三档门控：Truth-Ceiling=1.0 / Nop=0.0 / 无泄漏基线达标）")
     add_target_args(p_vl)
