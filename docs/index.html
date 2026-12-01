@@ -482,6 +482,36 @@
     .qc-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
     .qc-card p { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
 
+    /* Featured Sample Task Cards */
+    .sample-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .sample-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 26px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
+    }
+    .sample-card:hover { border-color: var(--red); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .sample-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sample-card h3 { font-size: 19px; font-weight: 800; line-height: 1.32; color: var(--ink); }
+    .sample-card p { font-size: 14px; color: var(--ink-2); line-height: 1.65; }
+    .sample-kpis {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      background: var(--bg-subtle); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+    }
+    .sample-kpi-v { font-size: 15.5px; font-weight: 800; color: var(--ink); }
+    .sample-kpi-v.red { color: var(--red); }
+    .sample-kpi-l { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .sample-foot {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .sample-units { font-size: 12px; color: var(--muted); }
+
     /* 4-Track Cards */
     .track-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .track-card {
@@ -616,7 +646,7 @@
     .footer-links a:hover { color: var(--red); }
 
     @media (max-width: 980px) {
-      .hero-top, .track-grid, .client-grid, .tools-grid, .qc-grid { grid-template-columns: 1fr; }
+      .hero-top, .track-grid, .sample-grid, .client-grid, .tools-grid, .qc-grid { grid-template-columns: 1fr; }
       .value-grid { grid-template-columns: repeat(2, 1fr); }
       .kpi-grid { grid-template-columns: repeat(3, 1fr); }
       .bench-row { grid-template-columns: 1fr; gap: 10px; }
@@ -637,6 +667,7 @@
       </a>
       <nav>
         <a href="#pipeline">工作原理</a>
+        <a href="#samples">样题示例</a>
         <a href="#tracks">四类论文转化</a>
         <a href="#qc">质量保障</a>
         <a href="#benchmarks">样板实测</a>
@@ -665,9 +696,9 @@
               <strong>AuTask</strong> 是一套面向科研编程大模型的自动化出题与质控系统：直接采用<strong>真实论文实验数据、高保真模拟与人类已知最优解</strong>作为判分标准，用四步自动化质检确保每一道题<strong>搜不到原表、规律确定可学、懂科学建模能比简单调包明显拿更高分</strong>。
             </p>
             <div class="hero-cta">
-              <a class="btn btn-primary" href="https://github.com/sksx085/AuTask/releases/latest" target="_blank" rel="noopener">下载 Cursor 插件包</a>
+              <a class="btn btn-primary" href="#samples">试看两道完整样题</a>
               <a class="btn btn-dark" href="#pipeline">1 分钟看懂工作原理</a>
-              <a class="btn btn-outline" href="#benchmarks">查看五学科实测样板</a>
+              <a class="btn btn-outline" href="https://github.com/sksx085/AuTask/releases/latest" target="_blank" rel="noopener">下载插件包</a>
             </div>
             <p class="hero-subnote">覆盖材料、生物、环境、流体、数学五大学科 · 原生支持 Cursor / Antigravity / Codex</p>
           </div>
@@ -939,6 +970,79 @@
               <text x="1020" y="104" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#141619">100 分</text>
               <text x="1020" y="124" text-anchor="end" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.8" font-weight="600" fill="#141619">隐藏集真实测量值</text>
             </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED STANDALONE SAMPLE TASKS -->
+    <section id="samples">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow">Interactive Sample Tasks · Full Prompt &amp; Real Data Preview</div>
+            <h2>两道完整样题试看（点击在新页面沉浸式阅读）</h2>
+            <p class="sec-desc">精选一题“真实实验观测外推”与一题“高保真量子计算外推”，点击进入独立页面即可查看完整题面原稿、真实物理单位数据样例、能力得分阶梯与科研难点解析。</p>
+          </div>
+        </div>
+
+        <div class="sample-grid">
+          <div class="sample-card">
+            <div class="sample-top">
+              <span class="badge red">样题 01 · 环境科学</span>
+              <span class="track-code">真实多站观测外推</span>
+            </div>
+            <h3>跨监测站与深冬冷池条件下的细颗粒物（PM<sub>2.5</sub>）浓度与重度霾概率预测</h3>
+            <p>
+              用 9 个站点非深冬常规排放期的气象与气态前体物数据，预测 3 个未见新站点在深冬冷池静稳期的真实 PM<sub>2.5</sub> 浓度、80% 预测区间及 Top-40 极端重霾事件。普通核回归在外推区直接塌缩至 5.0 分，而结合总氧化剂守恒与吸湿二次气溶胶动力学建模可跃升至 50.9 分。
+            </p>
+            <div class="sample-kpis">
+              <div>
+                <div class="sample-kpi-v mono">k = 14</div>
+                <div class="sample-kpi-l">42 万条库防反查近邻</div>
+              </div>
+              <div>
+                <div class="sample-kpi-v mono">R² = 0.90</div>
+                <div class="sample-kpi-l">测试域分组验证可学性</div>
+              </div>
+              <div>
+                <div class="sample-kpi-v red mono">+24.0 分</div>
+                <div class="sample-kpi-l">物理建模领先基础线</div>
+              </div>
+            </div>
+            <div class="sample-foot">
+              <span class="sample-units mono">真实单位：°C · hPa · m/s · μg/m³ · mg/m³</span>
+              <a class="btn btn-primary" href="./sample-1.html" target="_blank" rel="noopener">独立页面查看完整样题 →</a>
+            </div>
+          </div>
+
+          <div class="sample-card">
+            <div class="sample-top">
+              <span class="badge red">样题 02 · 材料科学</span>
+              <span class="track-code">高保真量子计算外推</span>
+            </div>
+            <h3>无机晶体高频光学极化率对数 ln(<em>n</em>² − 1) 的跨化学家族外推预测</h3>
+            <p>
+              训练集仅含轻元素阴离子晶体，测试集完全留出未见过的重主族（As / Sb / Bi / Se / Te / Br / I）晶体家族，不给化学式与晶胞结构文件。默认核回归仅得 4.1 分、线性回归 21.2 分，而结合克劳修斯–莫索提极化率密度与键离子性物理规律可跃升至 56.1 分。
+            </p>
+            <div class="sample-kpis">
+              <div>
+                <div class="sample-kpi-v mono">k = 5</div>
+                <div class="sample-kpi-l">公开晶体库防反查近邻</div>
+              </div>
+              <div>
+                <div class="sample-kpi-v mono">R² = 0.83</div>
+                <div class="sample-kpi-l">13 个化学族分组验证</div>
+              </div>
+              <div>
+                <div class="sample-kpi-v red mono">+21.0 分</div>
+                <div class="sample-kpi-l">介电物理领先基础线</div>
+              </div>
+            </div>
+            <div class="sample-foot">
+              <span class="sample-units mono">真实单位：Å³ · g/cm³ · Å · eV · e/atom</span>
+              <a class="btn btn-primary" href="./sample-2.html" target="_blank" rel="noopener">独立页面查看完整样题 →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1237,8 +1341,8 @@
     const BENCHMARKS = [
       { tier: 'golden', subj: '材料学', id: '无机晶体带隙跨域预测', track: '实验观测外推', desc: '由轻阴离子化合物训练，预测未见重阴离子晶体带隙与光伏候选窗口', naive: 11.40, ref: 23.38, probe: null, live: 25.43, run: '已通过真机盲测' },
       { tier: 'golden', subj: '材料学', id: '晶体层间附着能跨体系预测', track: '综述文献汇编', desc: '汇编被引文献晶体界面数据，预测未见氧化物/碳化物族表面能', naive: 9.53, ref: 22.72, probe: null, live: 28.06, run: '已通过真机盲测' },
-      { tier: 'golden', subj: '材料学', id: '晶体高频光学折射率外推', track: '高保真计算外推', desc: '基于局部键合与极化率密度特征，预测未见重氮族晶体光学折射率', naive: 12.07, ref: 29.90, probe: null, live: 27.18, run: '已通过真机盲测' },
-      { tier: 'golden', subj: '生物学', id: '小分子生理 pH 脂水分配系数', track: '实验观测外推', desc: '由常规分子骨架预测未见含硫-含卤多环大分子在 pH 7.4 下的 logD', naive: 12.26, ref: 26.74, probe: null, live: 25.10, run: '已通过真机盲测' },
+      { tier: 'golden', subj: '材料学', id: '晶体高频光学折射率外推', track: '高保真计算外推', desc: '基于局部键合与极化率密度特征，预测未见重主族晶体高频光学极化率', naive: 3.50, ref: 35.04, probe: 56.07, live: 27.18, run: '四重质检全过' },
+      { tier: 'golden', subj: '生物学', id: '小分子水相溶解度跨域预测', track: '实验观测外推', desc: '由常规小分子预测未见大分子量多环与卤代分子水相摩尔对数溶解度', naive: 10.00, ref: 32.17, probe: 52.36, live: 25.10, run: '四重质检全过' },
       { tier: 'golden', subj: '生物学', id: '生物大分子折叠稳定性外推', track: '实验观测外推', desc: '由中小尺度蛋白构象特征外推大分子量多结构域蛋白偏离度', naive: 11.07, ref: 26.45, probe: null, live: 26.49, run: '已通过真机盲测' },
       { tier: 'golden', subj: '环境科学', id: '大气细颗粒物跨站跨季外推', track: '实验观测外推', desc: '结合边界层气象与前体物，预测未见监测站在深冬静稳逆温下的重霾浓度', naive: 14.26, ref: 26.83, probe: 50.86, live: 40.86, run: '四重质检全过' },
       { tier: 'golden', subj: '环境科学', id: '气体传感阵列跨季节抗漂移校准', track: '实验观测外推', desc: '由春夏秋低成本金属氧化物传感读数，外推严冬老化与逆温期氮氧化物浓度', naive: 11.62, ref: 33.20, probe: 59.61, live: 22.45, run: '四重质检全过' },

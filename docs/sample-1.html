@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuTask · 样题一：跨监测站与深冬冷池大气细颗粒物外推预测</title>
+  <meta name="description" content="AuTask 环境科学标准样题：基于真实多站点气象与气态前体物观测，跨站跨深冬冷池外推预测细颗粒物浓度、80% 预测区间与重度霾概率。" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #D9232E;
+      --red-dark: #B51923;
+      --red-soft: rgba(217, 35, 46, 0.08);
+      --red-border: rgba(217, 35, 46, 0.25);
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --ink: #141619;
+      --ink-2: #3A404A;
+      --muted: #667085;
+      --line: #E5E7EB;
+      --line-strong: #D1D5DB;
+      --bg: #FFFFFF;
+      --bg-subtle: #F8F9FA;
+      --bg-dark: #111317;
+      --shadow-sm: 0 1px 2px rgba(20, 22, 25, 0.05);
+      --shadow-md: 0 10px 30px -10px rgba(20, 22, 25, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(20, 22, 25, 0.024) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 22, 25, 0.024) 1px, transparent 1px);
+      background-size: 36px 36px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px; flex-wrap: wrap;
+    }
+    .nav-left { display: flex; align-items: center; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { height: 26px; width: auto; display: block; }
+    .back-link {
+      font-size: 13px; font-weight: 600; color: var(--ink-2);
+      text-decoration: none; padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--line-strong); background: #FFFFFF;
+      transition: all 0.15s;
+    }
+    .back-link:hover { border-color: var(--ink); color: var(--ink); background: var(--bg-subtle); }
+    .sample-switch { display: flex; align-items: center; gap: 8px; }
+    .switch-pill {
+      font-size: 13px; font-weight: 600; text-decoration: none;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--line-strong); color: var(--ink-2); background: #FFFFFF;
+      transition: all 0.15s;
+    }
+    .switch-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .switch-pill.active { background: var(--red); color: #FFFFFF; border-color: var(--red); }
+
+    .hero {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(circle at 86% 20%, rgba(217, 35, 46, 0.06), transparent 45%);
+    }
+    .badges-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+    }
+    .badge.red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+    .badge.dark { background: var(--ink); color: #FFFFFF; }
+    .badge.green { background: var(--green-soft); color: var(--green); border: 1px solid #A7F3D0; }
+    h1 {
+      font-size: clamp(25px, 3.3vw, 36px); line-height: 1.24; font-weight: 800;
+      letter-spacing: -0.02em; margin-bottom: 14px;
+    }
+    .hero-sub { font-size: 15.5px; color: var(--ink-2); max-width: 860px; margin-bottom: 24px; }
+
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .stat-box {
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px;
+      padding: 16px 18px; box-shadow: var(--shadow-sm);
+    }
+    .stat-box.accent { border-color: var(--red-border); background: linear-gradient(180deg, #FFF7F7 0%, #FFFFFF 70%); }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+    .stat-box.accent .stat-val { color: var(--red); }
+    .stat-label { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    main section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+    h2 {
+      font-size: 21px; font-weight: 800; letter-spacing: -0.015em;
+      margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+    }
+    .sec-tag {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--red); background: var(--red-soft); border: 1px solid var(--red-border);
+      padding: 2px 8px; border-radius: 6px;
+    }
+
+    .card {
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px;
+      padding: 24px 26px; box-shadow: var(--shadow-sm);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+
+    /* Bar Chart Ladder */
+    .ladder-bars { display: grid; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: 168px 1fr 64px; gap: 12px; align-items: center; }
+    .bar-name { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+    .bar-row.highlight .bar-name { color: var(--red); font-weight: 800; }
+    .bar-track { height: 14px; background: #F1F3F6; border-radius: 999px; overflow: hidden; position: relative; }
+    .bar-fill { height: 100%; border-radius: 999px; background: #9CA3AF; }
+    .bar-fill.base { background: #374151; }
+    .bar-fill.probe { background: linear-gradient(90deg, #EF4444, #D9232E); }
+    .bar-fill.limit { background: #0F766E; }
+    .bar-fill.truth { background: #141619; }
+    .bar-score { font-size: 13px; font-weight: 700; text-align: right; color: var(--ink); }
+    .bar-row.highlight .bar-score { color: var(--red); font-size: 14px; }
+
+    .insight-box {
+      background: linear-gradient(180deg, #FFF9F9 0%, #FFFFFF 100%);
+      border: 1px solid var(--red-border); border-radius: 14px; padding: 22px 24px;
+    }
+    .insight-box h3 { font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+    .insight-box p { font-size: 13.8px; color: var(--ink-2); margin-bottom: 12px; }
+    .insight-list { list-style: none; display: grid; gap: 8px; }
+    .insight-list li {
+      font-size: 13.4px; color: var(--ink-2); padding-left: 18px; position: relative;
+    }
+    .insight-list li::before {
+      content: "→"; position: absolute; left: 0; color: var(--red); font-weight: 800;
+    }
+
+    /* Prompt Document Rendering */
+    .prompt-doc {
+      background: #FFFFFF; border: 1px solid var(--line-strong); border-radius: 16px;
+      padding: 32px 36px; box-shadow: var(--shadow-md);
+    }
+    .prompt-banner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--line);
+    }
+    .prompt-doc h3 { font-size: 18px; font-weight: 800; margin: 24px 0 10px; color: var(--ink); }
+    .prompt-doc p { font-size: 14.6px; color: var(--ink-2); margin-bottom: 12px; }
+    .prompt-doc ul, .prompt-doc ol { padding-left: 22px; margin-bottom: 14px; color: var(--ink-2); font-size: 14.3px; }
+    .prompt-doc li { margin-bottom: 7px; }
+    .cutoff-quote {
+      background: #F8FAFC; border-left: 4px solid var(--ink); border-radius: 0 10px 10px 0;
+      padding: 12px 16px; font-size: 13.5px; color: var(--ink-2); margin-bottom: 20px;
+    }
+    .inline-code {
+      background: #F3F4F6; border: 1px solid var(--line); border-radius: 5px;
+      padding: 1px 6px; font-size: 12.6px; color: var(--ink);
+    }
+    pre.code-block {
+      background: var(--bg-dark); color: #E5E7EB; border-radius: 12px;
+      padding: 18px 20px; font-size: 12.8px; line-height: 1.65;
+      overflow-x: auto; margin: 14px 0 18px;
+    }
+
+    /* Data Preview Tables */
+    .table-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .table-tab {
+      font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 9px;
+      border: 1px solid var(--line-strong); background: #FFFFFF; color: var(--ink-2); cursor: pointer;
+    }
+    .table-tab.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #FFFFFF;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.4px; }
+    th, td {
+      padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap;
+    }
+    th { background: #F8F9FA; color: var(--ink); font-weight: 700; }
+    th:first-child, td:first-child { text-align: left; font-weight: 700; color: var(--ink); }
+    td.target-col, th.target-col { background: #FFF5F5; color: var(--red); font-weight: 700; }
+    td.shift-col, th.shift-col { background: #FFFBEB; color: #B45309; font-weight: 700; }
+    .table-note { font-size: 12.8px; color: var(--muted); margin-top: 10px; }
+
+    footer { padding: 36px 0; background: #FAFAFB; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; gap: 16px; font-size: 13.5px; }
+    .footer-links a { color: var(--ink-2); text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { color: var(--red); }
+
+    @media (max-width: 900px) {
+      .stat-strip { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .prompt-doc { padding: 22px 20px; }
+      .bar-row { grid-template-columns: 130px 1fr 56px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a class="brand" href="./index.html"><img src="./assets/logo.jpg" alt="AuTask" /></a>
+        <a class="back-link" href="./index.html">← 返回主页</a>
+      </div>
+      <div class="sample-switch">
+        <a class="switch-pill active" href="./sample-1.html">样题一 · 环境科学</a>
+        <a class="switch-pill" href="./sample-2.html">样题二 · 材料科学</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badges-row">
+        <span class="badge red">精选样题 01 · 环境科学</span>
+        <span class="badge dark">类型：真实观测数据域外预测</span>
+        <span class="badge green">✓ 已通过四重自动化质检（准入 RL 训练题库）</span>
+      </div>
+      <h1>跨监测站与深冬冷池条件下的细颗粒物（PM<sub>2.5</sub>）浓度、预测区间与重度霾概率预测</h1>
+      <p class="hero-sub">
+        这道题来自真实城市群多站点大气监测网观测。训练集只给<strong>非深冬、中低排放</strong>的 9 个站点数据，要求模型结合边界层气象与气态前体物物理化学规律，预测<strong>3 个未见新站点在深冬冷池重霾爆发期</strong>的真实 PM<sub>2.5</sub> 浓度与极端重霾概率。
+      </p>
+
+      <div class="stat-strip">
+        <div class="stat-box">
+          <div class="stat-val mono">k = 14</div>
+          <div class="stat-label">42 万条公开观测中防反查近邻数（精确反查率 0%）</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val mono">R² = 0.90</div>
+          <div class="stat-label">测试集 10 组独立天气过程交叉验证可解释度</div>
+        </div>
+        <div class="stat-box accent">
+          <div class="stat-val mono">26.8 → 50.9</div>
+          <div class="stat-label">简单基线到物理机理建模净跃升 <strong>+24.0 分</strong></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val mono">80 分线</div>
+          <div class="stat-label">仪器复测误差基准（MAE = 0.230），消除噪声死区</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 1. Score Gradient & Why Science Matters -->
+    <section>
+      <div class="container">
+        <h2><span class="sec-tag">可学习梯度验证</span> 为什么这道题能区分“简单调包”和“懂大气科学”？</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="ladder-bars">
+              <div class="bar-row">
+                <span class="bar-name">空卷 / 格式错误</span>
+                <div class="bar-track"><div class="bar-fill" style="width:1%;"></div></div>
+                <span class="bar-score mono">0.0</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-name">猜训练集均值</span>
+                <div class="bar-track"><div class="bar-fill" style="width:2.1%;"></div></div>
+                <span class="bar-score mono">2.1</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-name">默认核函数回归</span>
+                <div class="bar-track"><div class="bar-fill" style="width:5.0%;"></div></div>
+                <span class="bar-score mono">5.0</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-name">全局线性回归 (Ridge)</span>
+                <div class="bar-track"><div class="bar-fill" style="width:13.0%;"></div></div>
+                <span class="bar-score mono">13.0</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-name">简单朴素基准提交</span>
+                <div class="bar-track"><div class="bar-fill" style="width:14.3%;"></div></div>
+                <span class="bar-score mono">14.3</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-name">5 分钟通用基础解</span>
+                <div class="bar-track"><div class="bar-fill base" style="width:26.8%;"></div></div>
+                <span class="bar-score mono">26.8</span>
+              </div>
+              <div class="bar-row highlight">
+                <span class="bar-name">大气物理化学机理建模</span>
+                <div class="bar-track"><div class="bar-fill probe" style="width:50.9%;"></div></div>
+                <span class="bar-score mono">50.9</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-name">仪器复测精度上限锚点</span>
+                <div class="bar-track"><div class="bar-fill limit" style="width:80%;"></div></div>
+                <span class="bar-score mono">80.0</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-name">隐藏测试集真实观测值</span>
+                <div class="bar-track"><div class="bar-fill truth" style="width:100%;"></div></div>
+                <span class="bar-score mono">100.0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-box">
+            <h3>这道题真正的科学门槛在哪里？</h3>
+            <p>
+              常规机器学习模型在“非深冬”数据上训练后，一旦面对深冬冷池期的高前体物负荷（例如 CO 从 0.5 mg/m³ 飙升至 6–7 mg/m³），核函数与树模型会因为越出训练分布而自动塌缩回训练均值（仅得 <strong>5.0–26.8 分</strong>）。
+            </p>
+            <ul class="insight-list">
+              <li><strong>统一物理量纲与幂律标度</strong>：识别 CO（mg/m³）与 SO<sub>2</sub>/NO<sub>2</sub>（μg/m³）千倍量纲差异，在物理对数尺度建模一次排放与二次生成叠加。</li>
+              <li><strong>消除冬季臭氧滴定假象</strong>：深冬高 NO 排放会把近地面 O<sub>3</sub> 迅速滴定至接近 0，直接用 O<sub>3</sub> 会产生剧烈分布漂移；改用化学守恒的总氧化剂 <strong>O<sub>x</sub> = O<sub>3</sub> + NO<sub>2</sub></strong> 才能稳定跨季外推。</li>
+              <li><strong>吸湿非均相二次气溶胶耦合</strong>：高相对湿度叠加低温静稳边界层时，硫酸盐/硝酸盐转化非线性放大，需同时校准异方差 80% 预测区间。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Real Public Data Preview -->
+    <section>
+      <div class="container">
+        <h2><span class="sec-tag">真实数据预览</span> 公开训练集 vs 留出测试集（保留真实物理单位，零答案泄漏）</h2>
+        <div class="table-tabs">
+          <button class="table-tab active" data-target="tbl-train">train.csv 公开训练集（1,600 行 · 前 4 行节选）</button>
+          <button class="table-tab" data-target="tbl-test">test_features.csv 留出测试集（320 行 · 前 4 行节选，无目标列）</button>
+        </div>
+
+        <div id="tbl-train" class="table-wrap">
+          <table class="mono">
+            <thead>
+              <tr>
+                <th>event_id</th>
+                <th class="shift-col">temp_c (°C)</th>
+                <th>rh_pct (%)</th>
+                <th>pressure_hpa</th>
+                <th>wind_ms</th>
+                <th>stagnation_6h</th>
+                <th>so2_ugm3</th>
+                <th class="shift-col">no2_ugm3</th>
+                <th class="shift-col">co_mgm3</th>
+                <th>o3_ugm3</th>
+                <th>ox_ugm3</th>
+                <th>reg_bg_co</th>
+                <th class="target-col">log_pm25 (目标)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>evt_tr_0001</td><td class="shift-col">25.0</td><td>74.0</td><td>1008.0</td><td>2.5</td><td>0.46</td><td>2.0</td><td class="shift-col">48.0</td><td class="shift-col">0.9</td><td>72.0</td><td>122.0</td><td>0.8</td><td class="target-col">4.38203</td></tr>
+              <tr><td>evt_tr_0002</td><td class="shift-col">19.0</td><td>8.0</td><td>1020.0</td><td>2.5</td><td>0.39</td><td>4.0</td><td class="shift-col">60.0</td><td class="shift-col">0.4</td><td>78.0</td><td>140.0</td><td>0.3</td><td class="target-col">2.83321</td></tr>
+              <tr><td>evt_tr_0003</td><td class="shift-col">25.5</td><td>14.0</td><td>1008.0</td><td>3.0</td><td>0.32</td><td>2.0</td><td class="shift-col">16.0</td><td class="shift-col">0.2</td><td>92.0</td><td>108.0</td><td>0.2</td><td class="target-col">1.60944</td></tr>
+              <tr><td>evt_tr_0004</td><td class="shift-col">30.0</td><td>54.0</td><td>1000.0</td><td>1.5</td><td>0.43</td><td>4.0</td><td class="shift-col">8.0</td><td class="shift-col">0.5</td><td>96.0</td><td>104.0</td><td>1.0</td><td class="target-col">3.04452</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="tbl-test" class="table-wrap" style="display:none;">
+          <table class="mono">
+            <thead>
+              <tr>
+                <th>event_id</th>
+                <th class="shift-col">temp_c (°C)</th>
+                <th>rh_pct (%)</th>
+                <th>pressure_hpa</th>
+                <th>wind_ms</th>
+                <th>stagnation_6h</th>
+                <th>so2_ugm3</th>
+                <th class="shift-col">no2_ugm3</th>
+                <th class="shift-col">co_mgm3</th>
+                <th>o3_ugm3</th>
+                <th>ox_ugm3</th>
+                <th>reg_bg_co</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>evt_te_001</td><td class="shift-col">0.5</td><td>72.0</td><td>1019.0</td><td>1.5</td><td>0.46</td><td>8.0</td><td class="shift-col">188.0</td><td class="shift-col">6.1</td><td>10.0</td><td>198.0</td><td>6.3</td></tr>
+              <tr><td>evt_te_002</td><td class="shift-col">-3.5</td><td>78.0</td><td>1024.0</td><td>0.5</td><td>0.52</td><td>20.0</td><td class="shift-col">116.0</td><td class="shift-col">3.6</td><td>8.0</td><td>124.0</td><td>3.4</td></tr>
+              <tr><td>evt_te_003</td><td class="shift-col">1.0</td><td>82.0</td><td>1029.0</td><td>1.5</td><td>0.41</td><td>12.0</td><td class="shift-col">124.0</td><td class="shift-col">7.1</td><td>20.0</td><td>146.0</td><td>6.5</td></tr>
+              <tr><td>evt_te_004</td><td class="shift-col">-4.0</td><td>78.0</td><td>1021.0</td><td>1.5</td><td>0.61</td><td>8.0</td><td class="shift-col">100.0</td><td class="shift-col">4.2</td><td>6.0</td><td>104.0</td><td>3.6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">注：黄色高亮列直观展示了真实的跨域外推偏移（训练集为非深冬 19–30°C、CO 0.2–0.9 mg/m³；测试集为未见站点的深冬冷池 -4–1°C、CO 3.6–7.1 mg/m³）。表内已隐去全部站点名称与时间戳，且本页面不包含任何隐藏测试集真值。</p>
+      </div>
+    </section>
+
+    <!-- 3. Full Verbatim Task Prompt -->
+    <section>
+      <div class="container">
+        <h2><span class="sec-tag">完整题面原稿</span> 模型在评测沙盒中看到的完整题目描述</h2>
+        <article class="prompt-doc">
+          <div class="prompt-banner">
+            <span class="mono" style="font-size:12.5px;color:var(--muted);">instruction.md · 环境科学样题原稿</span>
+            <span class="badge green">已通过独立去提示审校（零解题步骤剧透）</span>
+          </div>
+
+          <div class="cutoff-quote">
+            本题允许联网。可查阅教材、通用工具文档，以及在 <code class="inline-code">2019-10-31T06:43:00Z</code> 之前已公开的论文版本。禁止查阅本题来源论文的任何版本、补充材料，以及直接披露本题答案或参考实现的网页、仓库和转载。请列出作答时实际使用的外部来源。
+          </div>
+
+          <h3>研究背景与科学问题</h3>
+          <p>
+            城市群近地面细颗粒物（PM<sub>2.5</sub>）的生成、累积与清除，由<strong>大气边界层动力通风、降水湿沉降冲刷、区域盆地传输</strong>以及<strong>共排放气态前体物（SO<sub>2</sub>、NO<sub>2</sub>、CO 与光化学氧化剂 O<sub>3</sub>、O<sub>x</sub>）在颗粒物液态水表面的吸湿非均相二次转化</strong>共同支配。非深冬常规排放时段，近地面前体物负荷处于中低水平。进入深冬冷池静稳期（气温 ≤ 4°C）后，边界层压缩与采暖燃煤叠加，气态前体物（尤其 CO 与 SO<sub>2</sub>）升至高负荷区间；高相对湿度下气溶胶吸湿潮解，液相硫酸盐与硝酸盐的转化速率非线性加速。
+          </p>
+          <p>
+            本题基于真实多站点逐小时大气边界层气象、共排放气态前体物及区域背景监测网络观测，实施<strong>跨监测站与未见深冬冷池高负荷重霾体制外推留出</strong>：公开训练集采自 9 个监测站在非深冬（3–11 月）中低前体物排放工况下的观测事件（不对目标颗粒物浓度做任何人为截断），而隐藏测试集采自<strong>3 个从未在训练集出现过的独立监测站点</strong>在未见深冬冷池期（气温 ≤ 4°C，含高前体物负荷与高湿二次气溶胶爆发过程）的观测事件。公开特征<strong>完全不含任何当期或历史颗粒物（PM<sub>2.5</sub> / PM<sub>10</sub>）观测</strong>。请仅读取 <code class="inline-code">/app/data/</code> 中的公开观测数据并结合大气物理化学机理，自主构建跨站跨体制外推模型，预测留出测试集各事件的真实对数细颗粒物浓度 <em>y</em> = ln(1 + PM<sub>2.5</sub>)（其中 PM<sub>2.5</sub> 单位为 μg/m³）、80% 中心预测区间、重度霾污染发生概率（定义：PM<sub>2.5</sub> ≥ 150 μg/m³，即 ln(1 + PM<sub>2.5</sub>) ≥ 5.0173），并筛选浓度最高的 Top-40 极端重霾事件。
+          </p>
+
+          <h3>公开数据说明</h3>
+          <ul>
+            <li><code class="inline-code">/app/data/train.csv</code>（1,600 行）：9 个训练站点的非深冬常规排放集，含样本编号、16 个带真实物理量纲的边界层气象与气态前体物描述符，以及参比仪器测得的目标列 <code class="inline-code">log_pm25</code>。</li>
+            <li><code class="inline-code">/app/data/test_features.csv</code>（320 行）：3 个未见独立站点在未见深冬冷池期的留出测试集，含完全一致的 16 个特征列，不含目标列。</li>
+            <li><strong>边界层热力、湿度、通风与湿沉降（7 项）</strong>：<code class="inline-code">temp_c</code>（°C）、<code class="inline-code">dewpoint_c</code>（°C）、<code class="inline-code">rh_pct</code>（%）、<code class="inline-code">pressure_hpa</code>（hPa）、<code class="inline-code">wind_speed_ms</code>（m/s）、过去 6 小时边界层静稳累积指数 <code class="inline-code">stagnation_6h_index</code>、过去 6 小时累计降水量 <code class="inline-code">rain_6h_mm</code>（mm）。</li>
+            <li><strong>同址共排放气态前体物与光化学氧化剂（7 项）</strong>：<code class="inline-code">so2_ugm3</code>（μg/m³）、<code class="inline-code">no2_ugm3</code>（μg/m³）、<code class="inline-code">co_mgm3</code>（mg/m³）、<code class="inline-code">o3_ugm3</code>（μg/m³）、总光化学氧化剂 <code class="inline-code">ox_photochem_ugm3</code>（O<sub>3</sub> + NO<sub>2</sub>，μg/m³）、6 小时硫氮前体物累积负荷 <code class="inline-code">precursor_load_6h_ugm3</code> 与湿度耦合指标 <code class="inline-code">sulfate_nitrate_proxy</code>。</li>
+            <li><strong>区域背景监测网前体物丰度（2 项）</strong>：区域背景一氧化碳均值 <code class="inline-code">reg_bg_co_mgm3</code>（mg/m³）与区域背景二氧化氮均值 <code class="inline-code">reg_bg_no2_ugm3</code>（μg/m³）。</li>
+          </ul>
+
+          <h3>交付输出契约</h3>
+          <p>将最终预测结果写入 <code class="inline-code">/app/outputs/answers.json</code>（UTF-8 JSON），包含覆盖全部 320 个事件的 <code class="inline-code">predictions</code> 与 40 个极端重霾事件 ID 列表 <code class="inline-code">top40_ids</code>：</p>
+          <pre class="code-block">{
+  "predictions": [
+    {
+      "event_id": "evt_te_001",
+      "ln_pm25_pred": 4.3520,
+      "ci80_low": 3.7100,
+      "ci80_high": 4.9940,
+      "severe_haze_prob": 0.2410
+    }
+  ],
+  "top40_ids": ["evt_te_017", "..."]
+}</pre>
+
+          <h3>独立无网判分维度（总分 0.0 – 1.0 连续区间）</h3>
+          <ol>
+            <li><strong>全集对数浓度外推精度（35%）</strong>：全部 320 条留出事件 ln(1 + PM<sub>2.5</sub>) 的 MAE，采用扣除实验噪声地板（MAE = 0.230 对应 80 分，MAE = 0.680 对应 10 分）的分段线性标尺计分；</li>
+            <li><strong>重度霾尾部精度（25%）</strong>：真实重度霾子集（PM<sub>2.5</sub> ≥ 150 μg/m³）上的 MAE 分段线性得分；</li>
+            <li><strong>重度霾发生概率校准度（15%）</strong>：重度霾概率预测的 Brier 校准得分；</li>
+            <li><strong>80% 预测区间校准度（15%）</strong>：中心 80% 预测区间的 Winkler 区间评分；</li>
+            <li><strong>Top-40 极端重霾事件筛查命中率（10%）</strong>：相对随机基准率的命中提升得分。</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span style="font-size:13px;color:var(--muted);">AuTask 精选样题一 · 环境科学真实观测外推示例（不含隐藏真值）</span>
+      <div class="footer-links">
+        <a href="./index.html">← 返回主页</a>
+        <a href="./sample-2.html">查看样题二：材料科学 →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.table-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.table-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tbl-train').style.display = btn.dataset.target === 'tbl-train' ? 'block' : 'none';
+        document.getElementById('tbl-test').style.display = btn.dataset.target === 'tbl-test' ? 'block' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
