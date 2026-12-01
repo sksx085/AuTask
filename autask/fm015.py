@@ -775,32 +775,67 @@ def _build_submission_from_point_preds(
     te_ids: list[str],
     y_pred: list[float],
 ) -> dict[str, Any]:
-    """Clone exact schema of reference submission while substituting point predictions (and recalibrating intervals/ranks cleanly)."""
+    """Clone exact schema of reference submission while substituting point predictions, intervals, probs, and top-K."""
     sub = json.loads(json.dumps(ref_payload))
     preds_list = sub.get("predictions")
     if not isinstance(preds_list, list) or len(preds_list) != len(te_ids):
         return sub
-    # Detect primary prediction key, low/high CI keys, and top-K list key
     sample_row = preds_list[0]
-    pred_key = next((k for k in sample_row if ("pred" in k or "gap" in k) and "prob" not in k and "id" not in k), None)
-    lo_key = next((k for k in sample_row if "low" in k or "lo" in k), None)
-    hi_key = next((k for k in sample_row if "high" in k or "hi" in k or "upper" in k), None)
-    id_key = next((k for k in sample_row if "id" in k), None)
+    id_key = next((k for k in sample_row if "id" in k.lower()), None)
+    lo_key = next((k for k in sample_row if "low" in k.lower() or "_lo" in k.lower() or k.lower().endswith("lo")), None)
+    hi_key = next((k for k in sample_row if "high" in k.lower() or "upper" in k.lower() or "_hi" in k.lower()), None)
+    prob_keys = [k for k in sample_row if "prob" in k.lower()]
+    pred_key = next(
+        (
+            k for k in sample_row
+            if k != id_key and k != lo_key and k != hi_key and k not in prob_keys
+            and isinstance(sample_row[k], (int, float)) and not isinstance(sample_row[k], bool)
+        ),
+        None,
+    )
     if not pred_key or not id_key:
         return sub
 
     by_id = {str(r[id_key]): r for r in preds_list}
-    spread = max(0.15, math.sqrt(sum((v - (sum(y_pred) / len(y_pred))) ** 2 for v in y_pred) / len(y_pred)))
+    mean_p = sum(y_pred) / len(y_pred)
+    std_p = math.sqrt(sum((v - mean_p) ** 2 for v in y_pred) / len(y_pred))
+    spread = max(0.20, std_p)
+    is_const = std_p <= 1e-9
+
     for tid, yp in zip(te_ids, y_pred):
         row = by_id.get(tid)
         if not row:
             continue
-        old_p = float(row[pred_key])
-        delta = yp - old_p
         row[pred_key] = round(float(yp), 6)
         if lo_key and hi_key:
             row[lo_key] = round(float(yp - 1.28 * spread), 6)
             row[hi_key] = round(float(yp + 1.28 * spread), 6)
+        for pk in prob_keys:
+            if is_const:
+                row[pk] = 0.25
+            else:
+                z = (yp - mean_p) / max(std_p, 1e-6)
+                if "near_native" in pk.lower() or "low" in pk.lower():
+                    z = -z
+                elif "solar" in pk.lower():
+                    z = -abs(yp - 1.35) / 0.45 + 0.5
+                row[pk] = round(1.0 / (1.0 + math.exp(-max(-8.0, min(8.0, z)))), 6)
+
+    # Recompute any top-K ID list from y_pred (never leak solve.py's ranking into constant/naive baselines!)
+    for top_k_field, top_val in list(sub.items()):
+        if top_k_field != "predictions" and isinstance(top_val, list) and top_val and isinstance(top_val[0], str):
+            k_len = len(top_val)
+            if is_const:
+                sub[top_k_field] = list(te_ids[:k_len])
+            elif "solar" in top_k_field.lower():
+                ranked = sorted(zip(te_ids, y_pred), key=lambda kv: (abs(kv[1] - 1.34), kv[0]))
+                sub[top_k_field] = [tid for tid, _ in ranked[:k_len]]
+            elif "native" in top_k_field.lower() or "low" in top_k_field.lower():
+                ranked = sorted(zip(te_ids, y_pred), key=lambda kv: (kv[1], kv[0]))
+                sub[top_k_field] = [tid for tid, _ in ranked[:k_len]]
+            else:
+                ranked = sorted(zip(te_ids, y_pred), key=lambda kv: (-kv[1], kv[0]))
+                sub[top_k_field] = [tid for tid, _ in ranked[:k_len]]
     return sub
 
 
@@ -1042,8 +1077,18 @@ def _evaluate_lock3_and_lock4(
     ci_gap_lo = gap_pts - 4.0  # conservative fallback when checker has global top-k ranking coupling
     if tab is not None and ref_payload is not None and isinstance(probe_payload.get("predictions"), list):
         sample_row = probe_payload["predictions"][0]
-        pred_key = next((k for k in sample_row if ("pred" in k or "gap" in k) and "prob" not in k and "id" not in k), None)
-        id_key = next((k for k in sample_row if "id" in k), None)
+        id_key = next((k for k in sample_row if "id" in k.lower()), None)
+        lo_key = next((k for k in sample_row if "low" in k.lower() or "_lo" in k.lower() or k.lower().endswith("lo")), None)
+        hi_key = next((k for k in sample_row if "high" in k.lower() or "upper" in k.lower() or "_hi" in k.lower()), None)
+        prob_keys = [k for k in sample_row if "prob" in k.lower()]
+        pred_key = next(
+            (
+                k for k in sample_row
+                if k != id_key and k != lo_key and k != hi_key and k not in prob_keys
+                and isinstance(sample_row[k], (int, float)) and not isinstance(sample_row[k], bool)
+            ),
+            None,
+        )
         if pred_key and id_key:
             p_map = {str(r[id_key]): float(r[pred_key]) for r in probe_payload["predictions"]}
             r_map = {str(r[id_key]): float(r[pred_key]) for r in ref_payload["predictions"]}

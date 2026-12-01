@@ -83,6 +83,8 @@ def build_task_toml(
     reference_min_reward: float | None = None,
     reference_max_reward: float | None = None,
     naive_max_reward: float | None = None,
+    reference_min_gap_over_naive: float | None = None,
+    fm015_meta: dict | None = None,
     solver_image: str | None = None,
     verifier_image: str | None = None,
     verifier_network_mode: str = "no-network",
@@ -108,6 +110,25 @@ def build_task_toml(
         meta_extra.append(f"reference_max_reward = {float(reference_max_reward):.4f}")
     if naive_max_reward is not None:
         meta_extra.append(f"naive_max_reward = {float(naive_max_reward):.4f}")
+    if reference_min_gap_over_naive is not None:
+        meta_extra.append(f"reference_min_gap_over_naive = {float(reference_min_gap_over_naive):.4f}")
+
+    fm015_block: list[str] = []
+    if isinstance(fm015_meta, dict) and fm015_meta:
+        fm015_block.extend(["", "[metadata.fm015]"])
+        for fk, fv in fm015_meta.items():
+            if fv is None:
+                continue
+            if isinstance(fv, bool):
+                fm015_block.append(f"{fk} = {'true' if fv else 'false'}")
+            elif isinstance(fv, int):
+                fm015_block.append(f"{fk} = {fv}")
+            elif isinstance(fv, float):
+                fm015_block.append(f"{fk} = {fv:.8g}")
+            elif isinstance(fv, str):
+                fm015_block.append(f"{fk} = {_q(fv)}")
+            elif isinstance(fv, list):
+                fm015_block.append(f"{fk} = {json.dumps(fv, ensure_ascii=False)}")
 
     lines = [
         'schema_version = "1.4"',
@@ -132,6 +153,7 @@ def build_task_toml(
         f"cutoff_basis = {_q(cutoff_basis)}",
         'cutoff_granularity = "exact"',
         'anti_hack_policy = "internet-cutoff-v1"',
+        *fm015_block,
         "",
         "[agent]",
         "timeout_sec = 18000",
@@ -286,6 +308,8 @@ def stage_harbor_package(
     ref_min = meta.get("reference_min_reward")
     ref_max = meta.get("reference_max_reward")
     naive_max = meta.get("naive_max_reward")
+    ref_gap_min = meta.get("reference_min_gap_over_naive")
+    fm015_meta = meta.get("fm015") if isinstance(meta.get("fm015"), dict) else None
     if meta.get("question_type"):
         question_type = str(meta["question_type"]).strip()
 
@@ -395,6 +419,8 @@ def stage_harbor_package(
             reference_min_reward=float(ref_min) if ref_min is not None else None,
             reference_max_reward=float(ref_max) if ref_max is not None else None,
             naive_max_reward=float(naive_max) if naive_max is not None else None,
+            reference_min_gap_over_naive=float(ref_gap_min) if ref_gap_min is not None else None,
+            fm015_meta=fm015_meta,
             solver_image=solver_image,
             verifier_image=verifier_image,
             verifier_network_mode=verifier_network_mode,
