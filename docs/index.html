@@ -48,7 +48,7 @@
     }
 
     .container {
-      max-width: 1140px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -363,8 +363,11 @@
     .arch-svg {
       display: block;
       width: 100%;
-      min-width: 880px;
+      min-width: 0;
       height: auto;
+    }
+    @media (max-width: 760px) {
+      .arch-svg { min-width: 760px; }
     }
 
     /* Four Research-Value Pillars */
@@ -737,7 +740,7 @@
           </div>
 
           <div class="arch-svg-wrap">
-            <svg class="arch-svg" viewBox="0 0 1080 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AuTask 四步出题与自动质检闭环流程图">
+            <svg class="arch-svg" viewBox="0 0 1120 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AuTask 四步出题与自动质检闭环流程图">
               <defs>
                 <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                   <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#374151" />
@@ -758,84 +761,84 @@
                 </linearGradient>
               </defs>
 
-              <!-- INPUT NODE (x=10..150) -->
-              <rect x="10" y="34" width="136" height="176" rx="14" fill="#141619" />
-              <text x="78" y="66" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#FCA5A5">输入源 INPUT</text>
-              <text x="78" y="96" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">真实科研论文</text>
-              <line x1="30" y1="112" x2="126" y2="112" stroke="#374151" stroke-width="1" />
-              <text x="78" y="134" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" fill="#D1D5DB">实验测量数据</text>
-              <text x="78" y="156" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" fill="#D1D5DB">综述多文献汇编</text>
-              <text x="78" y="178" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" fill="#D1D5DB">高保真模拟 / 最优解</text>
+              <!-- INPUT NODE (x=8..136, w=128) -->
+              <rect x="8" y="34" width="128" height="182" rx="14" fill="#141619" />
+              <text x="72" y="65" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700" fill="#FCA5A5">输入 INPUT</text>
+              <text x="72" y="95" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="15.5" font-weight="800" fill="#FFFFFF">真实科研论文</text>
+              <line x1="24" y1="113" x2="120" y2="113" stroke="#374151" stroke-width="1" />
+              <text x="72" y="137" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.2" fill="#D1D5DB">实验测量数据</text>
+              <text x="72" y="160" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.2" fill="#D1D5DB">综述引文数据</text>
+              <text x="72" y="183" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.2" fill="#D1D5DB">高保真算例</text>
 
               <!-- Arrow Input -> Step 1 -->
-              <line x1="148" y1="122" x2="174" y2="122" stroke="#374151" stroke-width="2" marker-end="url(#arrDark)" />
+              <line x1="138" y1="125" x2="160" y2="125" stroke="#374151" stroke-width="2" marker-end="url(#arrDark)" />
 
-              <!-- STEP 1 (x=178..366) -->
-              <rect x="178" y="18" width="188" height="208" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6" />
-              <circle cx="202" cy="44" r="12" fill="#141619" />
-              <text x="202" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
-              <text x="222" y="49" font-family="Inter, Noto Sans SC, sans-serif" font-size="15.5" font-weight="800" fill="#141619">防查表与域外切分</text>
-              <text x="194" y="80" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 保留真实物理量名称与单位</text>
-              <text x="194" y="105" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 隐去论文名与分子式防搜索</text>
-              <text x="194" y="130" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 按未见材料/季节切分测试集</text>
-              <text x="194" y="155" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 公开库近邻 ≥ 5 个防反推</text>
-              <rect x="192" y="180" width="160" height="30" rx="8" fill="#F3F4F6" />
-              <text x="272" y="199" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#141619">效果：搜不到答案，只能靠推理</text>
+              <!-- STEP 1 (x=164..384, w=220) -->
+              <rect x="164" y="18" width="220" height="214" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6" />
+              <circle cx="190" cy="45" r="12" fill="#141619" />
+              <text x="190" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+              <text x="210" y="50" font-family="Inter, Noto Sans SC, sans-serif" font-size="15.8" font-weight="800" fill="#141619">防查表与域外切分</text>
+              <text x="182" y="83" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 保留真实物理量与单位</text>
+              <text x="182" y="108" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 隐去论文名与分子结构</text>
+              <text x="182" y="133" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 测试未见材料或新季节</text>
+              <text x="182" y="158" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 近邻候选 ≥ 5 个防反推</text>
+              <rect x="180" y="182" width="188" height="32" rx="8" fill="#F3F4F6" />
+              <text x="274" y="202" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.2" font-weight="700" fill="#141619">搜不到答案 · 只能靠推理</text>
 
               <!-- Arrow Step 1 -> Step 2 -->
-              <line x1="368" y1="122" x2="394" y2="122" stroke="#374151" stroke-width="2" marker-end="url(#arrDark)" />
+              <line x1="386" y1="125" x2="408" y2="125" stroke="#374151" stroke-width="2" marker-end="url(#arrDark)" />
 
-              <!-- STEP 2 (x=398..586) -->
-              <rect x="398" y="18" width="188" height="208" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6" />
-              <circle cx="422" cy="44" r="12" fill="#141619" />
-              <text x="422" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
-              <text x="442" y="49" font-family="Inter, Noto Sans SC, sans-serif" font-size="15.5" font-weight="800" fill="#141619">可学性与误差校准</text>
-              <text x="414" y="80" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 测试集分组验证 R² ≥ 0.65</text>
-              <text x="414" y="105" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 自动筛除高噪声不可学废题</text>
-              <text x="414" y="130" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 核算仪器复测误差设为 80 分</text>
-              <text x="414" y="155" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 瞎猜均值或常数仅得 ≤ 15 分</text>
-              <rect x="412" y="180" width="160" height="30" rx="8" fill="#F3F4F6" />
-              <text x="492" y="199" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#141619">效果：规律真能学会，不考运气</text>
+              <!-- STEP 2 (x=412..632, w=220) -->
+              <rect x="412" y="18" width="220" height="214" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6" />
+              <circle cx="438" cy="45" r="12" fill="#141619" />
+              <text x="438" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
+              <text x="458" y="50" font-family="Inter, Noto Sans SC, sans-serif" font-size="15.8" font-weight="800" fill="#141619">可学性与误差校准</text>
+              <text x="430" y="83" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 分组交叉验证 R² ≥ 0.65</text>
+              <text x="430" y="108" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 筛除纯随机噪声废题</text>
+              <text x="430" y="133" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 实验复测误差设为 80 分</text>
+              <text x="430" y="158" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 瞎猜均值仅得 ≤ 15 分</text>
+              <rect x="428" y="182" width="188" height="32" rx="8" fill="#F3F4F6" />
+              <text x="522" y="202" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.2" font-weight="700" fill="#141619">规律真可学 · 不靠碰运气</text>
 
               <!-- Arrow Step 2 -> Step 3 -->
-              <line x1="588" y1="122" x2="614" y2="122" stroke="#D9232E" stroke-width="2.2" marker-end="url(#arrRed)" />
+              <line x1="634" y1="125" x2="656" y2="125" stroke="#D9232E" stroke-width="2.2" marker-end="url(#arrRed)" />
 
-              <!-- STEP 3 (Core Gate, x=618..814) -->
-              <rect x="618" y="18" width="196" height="208" rx="14" fill="url(#coreGrad)" stroke="#D9232E" stroke-width="2" />
-              <circle cx="642" cy="44" r="12" fill="#D9232E" />
-              <text x="642" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
-              <text x="662" y="49" font-family="Inter, Noto Sans SC, sans-serif" font-size="15.5" font-weight="800" fill="#141619">科学建模空间验证</text>
-              <text x="634" y="80" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 通用简单调包基线约 22–38 分</text>
-              <text x="634" y="105" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">• 物理机理模型须高出 ≥ +18 分</text>
-              <text x="634" y="130" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 盲测限评 ≤ 3 次杜绝凑参数</text>
-              <text x="634" y="155" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 验证各档次得分严格单调递增</text>
-              <rect x="632" y="180" width="168" height="30" rx="8" fill="#D9232E" />
-              <text x="716" y="199" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">效果：越懂科学原理，分数越高</text>
+              <!-- STEP 3 (Core Gate, x=660..884, w=224) -->
+              <rect x="660" y="18" width="224" height="214" rx="14" fill="url(#coreGrad)" stroke="#D9232E" stroke-width="2" />
+              <circle cx="686" cy="45" r="12" fill="#D9232E" />
+              <text x="686" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+              <text x="706" y="50" font-family="Inter, Noto Sans SC, sans-serif" font-size="15.8" font-weight="800" fill="#141619">科学建模空间验证</text>
+              <text x="678" y="83" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 简单调包基线 22–38 分</text>
+              <text x="678" y="108" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" font-weight="700" fill="#B91C1C">• 物理建模高出 ≥ +18 分</text>
+              <text x="678" y="133" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 盲测限 3 次防凑参数</text>
+              <text x="678" y="158" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 各档得分严格单调递增</text>
+              <rect x="676" y="182" width="192" height="32" rx="8" fill="#D9232E" />
+              <text x="772" y="202" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF">越懂科学原理 · 分数越高</text>
 
               <!-- Arrow Step 3 -> Output -->
-              <line x1="816" y1="122" x2="844" y2="122" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)" />
+              <line x1="886" y1="125" x2="908" y2="125" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)" />
 
-              <!-- STEP 4 / OUTPUT NODE (x=848..1070) -->
-              <rect x="848" y="18" width="222" height="208" rx="14" fill="url(#outGrad)" stroke="#059669" stroke-width="1.8" />
-              <circle cx="872" cy="44" r="12" fill="#059669" />
-              <text x="872" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">4</text>
-              <text x="892" y="49" font-family="Inter, Noto Sans SC, sans-serif" font-size="15.5" font-weight="800" fill="#064E3B">沙盒真机验证与入库</text>
-              <text x="864" y="80" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 无网隔离容器验证判分零漏洞</text>
-              <text x="864" y="105" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 审校题面消除分步提示与剧透</text>
-              <text x="864" y="130" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 前沿大模型实测检验（≤ 70 分）</text>
-              <text x="864" y="155" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.5" fill="#374151">• 绑定数据与判分器防篡改指纹</text>
-              <rect x="864" y="180" width="190" height="30" rx="8" fill="#059669" />
-              <text x="959" y="199" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">✓ 准入 RL 科学训练与评测题库</text>
+              <!-- STEP 4 / OUTPUT NODE (x=912..1112, w=200) -->
+              <rect x="912" y="18" width="200" height="214" rx="14" fill="url(#outGrad)" stroke="#059669" stroke-width="1.8" />
+              <circle cx="938" cy="45" r="12" fill="#059669" />
+              <text x="938" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">4</text>
+              <text x="958" y="50" font-family="Inter, Noto Sans SC, sans-serif" font-size="15.8" font-weight="800" fill="#064E3B">沙盒验证与入库</text>
+              <text x="930" y="83" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 无网隔离容器独立判分</text>
+              <text x="930" y="108" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 审校消除解题步骤剧透</text>
+              <text x="930" y="133" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 大模型盲测 ≤ 70 分</text>
+              <text x="930" y="158" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 生成防篡改校验指纹</text>
+              <rect x="928" y="182" width="168" height="32" rx="8" fill="#059669" />
+              <text x="1012" y="202" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF">✓ 准入 RL 科学训练题库</text>
 
-              <!-- SINGLE CLEAN CLOSED-LOOP FEEDBACK CHANNEL AT BOTTOM -->
-              <path d="M 959 226 L 959 292 Q 959 306 945 306 L 286 306 Q 272 306 272 292 L 272 232" stroke="#D9232E" stroke-width="1.8" stroke-dasharray="6,4" fill="none" marker-end="url(#arrRed)" />
-              <line x1="492" y1="226" x2="492" y2="306" stroke="#FCA5A5" stroke-width="1.5" stroke-dasharray="4,4" />
-              <line x1="716" y1="226" x2="716" y2="306" stroke="#FCA5A5" stroke-width="1.5" stroke-dasharray="4,4" />
-              <circle cx="492" cy="306" r="4" fill="#D9232E" />
-              <circle cx="716" cy="306" r="4" fill="#D9232E" />
+              <!-- CLEAN NON-INTERSECTING FEEDBACK BUS AT y=260 + CAPTION BADGE BELOW AT y=278..314 -->
+              <path d="M 1012 232 L 1012 260 L 274 260 L 274 238" stroke="#D9232E" stroke-width="1.8" stroke-dasharray="6,4" fill="none" marker-end="url(#arrRed)" />
+              <line x1="522" y1="232" x2="522" y2="260" stroke="#D9232E" stroke-width="1.6" stroke-dasharray="4,3" />
+              <line x1="772" y1="232" x2="772" y2="260" stroke="#D9232E" stroke-width="1.6" stroke-dasharray="4,3" />
+              <circle cx="522" cy="260" r="3.8" fill="#D9232E" />
+              <circle cx="772" cy="260" r="3.8" fill="#D9232E" />
 
-              <rect x="332" y="286" width="566" height="36" rx="18" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4" />
-              <text x="615" y="309" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.2" font-weight="700" fill="#B91C1C">↺ 未达标自动退回重做：可查表 / 信号太弱 (R² &lt; 0.65) / 物理建模拉不开差距 (&lt; +18 分) / 模型直接打穿 (&gt; 70 分)</text>
+              <rect x="272" y="278" width="740" height="36" rx="18" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4" />
+              <text x="642" y="301" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.4" font-weight="700" fill="#B91C1C">↺ 未达标自动退回第 1 步重做：可反查原表 · 信号过弱 (R² &lt; 0.65) · 建模优势不足 (&lt; +18 分) · 大模型打穿 (&gt; 70 分)</text>
             </svg>
           </div>
         </div>
@@ -909,12 +912,12 @@
               <!-- 0: Empty -->
               <circle cx="40" cy="69" r="6" fill="#6B7280" />
               <text x="40" y="104" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#141619">0 分</text>
-              <text x="40" y="124" text-anchor="start" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.8" fill="#6B7280">空卷 / 格式错误</text>
+              <text x="40" y="124" text-anchor="start" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.8" fill="#6B7280">空卷 / 格式错</text>
 
               <!-- 10-15: Guessing -->
-              <circle cx="158" cy="69" r="6" fill="#4B5563" />
-              <text x="172" y="104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#141619">≤ 15 分</text>
-              <text x="172" y="124" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.8" fill="#4B5563">猜均值 / 常数投机</text>
+              <circle cx="187" cy="69" r="6" fill="#4B5563" />
+              <text x="187" y="104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" fill="#141619">≤ 15 分</text>
+              <text x="187" y="124" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.8" fill="#4B5563">猜均值 / 常数</text>
 
               <!-- 22-38: Simple ML -->
               <circle cx="334" cy="69" r="6.5" fill="#141619" />
