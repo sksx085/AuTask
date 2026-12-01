@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AuTask</title>
-  <meta name="description" content="AuTask：将真实科研论文自动化转化为不可查表、确定可学、具备清晰奖励梯度的科学编程评测与强化学习训练任务，支持 Cursor / Antigravity / Codex。" />
+  <meta name="description" content="AuTask：将真实科研论文自动化转化为不可查表、确定可学、具备清晰能力区分度的科学模型训练与评测任务，支持 Cursor / Antigravity / Codex。" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -663,7 +663,7 @@
     <div class="container nav-inner">
       <a class="brand" href="#top">
         <img src="./assets/logo.jpg" alt="AuTask Logo" />
-        <span class="version-pill mono">v0.3 · Scientific RL &amp; Eval</span>
+        <span class="version-pill mono">v0.3.2 · Scientific Train &amp; Eval</span>
       </a>
       <nav>
         <a href="#pipeline">工作原理</a>
@@ -765,7 +765,7 @@
           <div class="arch-card-head">
             <div class="arch-card-title">
               <span class="badge red">全自动出题与质检流水线</span>
-              <span>从一篇真实科研论文，到可直接用于大模型强化学习（RL）的标准训练题</span>
+              <span>从一篇真实科研论文，到可用于科学模型训练与评测的标准任务（适配 SFT / 偏好学习 / RL / 评测）</span>
             </div>
             <span style="font-size:12.5px;color:var(--muted);font-weight:500;">任一环节质检未达标 → 系统自动退回重构</span>
           </div>
@@ -859,7 +859,7 @@
               <text x="930" y="133" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 大模型盲测 ≤ 70 分</text>
               <text x="930" y="158" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 生成防篡改校验指纹</text>
               <rect x="928" y="182" width="168" height="32" rx="8" fill="#059669" />
-              <text x="1012" y="202" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF">✓ 准入 RL 科学训练题库</text>
+              <text x="1012" y="202" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.2" font-weight="700" fill="#FFFFFF">✓ 准入科学训练与评测库</text>
 
               <!-- CLEAN NON-INTERSECTING FEEDBACK BUS AT y=260 + CAPTION BADGE BELOW AT y=278..314 -->
               <path d="M 1012 232 L 1012 260 L 274 260 L 274 238" stroke="#D9232E" stroke-width="1.8" stroke-dasharray="6,4" fill="none" marker-end="url(#arrRed)" />
@@ -869,7 +869,7 @@
               <circle cx="772" cy="260" r="3.8" fill="#D9232E" />
 
               <rect x="272" y="278" width="740" height="36" rx="18" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4" />
-              <text x="642" y="301" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.4" font-weight="700" fill="#B91C1C">↺ 未达标自动退回第 1 步重做：可反查原表 · 信号过弱 (R² &lt; 0.65) · 建模优势不足 (&lt; +18 分) · 大模型打穿 (&gt; 70 分)</text>
+              <text x="642" y="301" text-anchor="middle" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.4" font-weight="700" fill="#B91C1C">↺ 未达标自动退回第 1 步重做：可反查原表 · 信号过弱不可学 · 建模优势不足 (&lt; +18 分) · 大模型打穿 (&gt; 70 分)</text>
             </svg>
           </div>
         </div>
@@ -902,17 +902,17 @@
               <span class="value-num mono">CHECK 03</span>
             </div>
             <h3>真实实验的测量误差会不会乱扣分？</h3>
-            <p>不会。任何真实物理实验都有仪器复测波动。我们将同口径实验固有误差锚定在 80 分基准线，只对超出实验误差的预测偏差扣分，消除高分段噪声死区。</p>
-            <div class="value-metric mono">实验误差线 = 80 分 · 瞎猜均值 = 10 分</div>
+            <p>不会。任何真实实验都有仪器复测波动。我们将同口径实验固有误差统一锚定在 80 分基准线，既消除高分段噪声死区，也让不同学科之间的分数具有可比性。</p>
+            <div class="value-metric mono">追平实验误差 = 80 分 · 瞎猜均值 = 10 分</div>
           </div>
 
           <div class="value-card featured-val">
             <div class="value-top">
-              <span class="value-lock">训练价值保障</span>
+              <span class="value-lock">区分度与训练价值</span>
               <span class="value-num mono">CHECK 04</span>
             </div>
             <h3>懂科学建模能不能比调包拿更高分？</h3>
-            <p>必须高出 18 分以上。结合物理定律的无泄漏建模（限测 3 次防止凑参数）必须显著击败均值、最近邻、线性回归与 5 分钟基础脚本，确保强化学习有清晰爬坡信号。</p>
+            <p>必须高出 18 分以上。结合物理定律的无泄漏建模（限测 3 次防止凑参数）必须显著击败均值、最近邻、线性回归与 5 分钟基础脚本，无论用于高质量轨迹筛选、偏好对比、强化学习还是评测打榜，都能稳定拉开差距。</p>
             <div class="value-metric mono">物理建模 45–75 分 · 领先基线 ≥ +18 分</div>
           </div>
         </div>
@@ -920,7 +920,7 @@
         <!-- 3. Proportional 0-100 Score Scale in Plain Language -->
         <div class="runway-card">
           <div class="runway-head">
-            <div class="runway-title">一道合格 AuTask 训练题的 0 – 100 分能力标尺（为什么它适合做大模型强化学习）</div>
+            <div class="runway-title">一道合格 AuTask 题目的 0 – 100 分能力标尺（同时适配轨迹筛选、偏好学习、强化学习与模型评测）</div>
             <span style="font-size:12.5px;color:var(--red);font-weight:700;">投入越深的科学推理，获得越高的确定性分数回报</span>
           </div>
           <div class="arch-svg-wrap">
@@ -971,6 +971,9 @@
               <text x="1020" y="124" text-anchor="end" font-family="Inter, Noto Sans SC, sans-serif" font-size="11.8" font-weight="600" fill="#141619">隐藏集真实测量值</text>
             </svg>
           </div>
+          <p style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-strong);font-size:12.8px;color:var(--ink-2);">
+            <strong style="color:#0F766E;">关于「80 分实验误差线」：</strong>真实实验自带仪器复测波动，将“追平实验仪器精度”统一锚定在 80 分，既能避免随机噪声吃掉有效分数空间，又能让生物、环境、材料、流体等不同噪声水平的学科在 0–100 分尺上保持可比性（跨题筛选高质量轨迹、构造偏好对或对比模型能力时更公平）。
+          </p>
         </div>
       </div>
     </section>
