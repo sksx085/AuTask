@@ -653,6 +653,57 @@ class TestCursorPluginEcosystem(unittest.TestCase):
             self.assertEqual(a_stale["status"], "PENDING")
             self.assertIn("checker_sha256", a_stale["stale_fields"])
 
+    def test_v032_adaptive_lock1_metrics_and_background_readability(self):
+        import math, random
+        from autask.fm015 import _evaluate_lock1_predictability, audit_instruction_readability
+
+        rng = random.Random(7)
+        n = 120
+        X = [[rng.uniform(-2, 2), rng.uniform(-2, 2), rng.uniform(-1, 1)] for _ in range(n)]
+        groups = [f"g_{i % 10}" for i in range(n)]
+        # 1) Classification (Cohen kappa >= 0.55)
+        y_cls = [1.0 if (1.4 * r[0] - 1.1 * r[1] + rng.gauss(0, 0.25)) > 0 else 0.0 for r in X]
+        tab_cls = {"X_tr": X, "y_tr": y_cls, "X_te": X, "y_te": y_cls, "groups_te": groups, "group_source": "explicit:group_id"}
+        res_cls = _evaluate_lock1_predictability(tab_cls, {"task_metric_kind": "classification"})
+        self.assertEqual(res_cls["status"], "PASS", res_cls)
+        self.assertGreaterEqual(res_cls["cohen_kappa_ceiling"], 0.55)
+
+        # 2) Probabilistic / rare_event (BSS >= 0.25 or AUROC >= 0.80)
+        res_prob = _evaluate_lock1_predictability(tab_cls, {"task_metric_kind": "probabilistic", "event_threshold": 0.5})
+        self.assertEqual(res_prob["status"], "PASS", res_prob)
+        self.assertGreaterEqual(res_prob["auroc_ceiling"], 0.80)
+
+        # 3) Log-regression for heavy-tailed multi-order-of-magnitude positive quantities
+        y_exp = [math.exp(2.0 + 1.2 * r[0] - 0.8 * r[1] + rng.gauss(0, 0.12)) for r in X]
+        tab_exp = {"X_tr": X, "y_tr": y_exp, "X_te": X, "y_te": y_exp, "groups_te": groups, "group_source": "explicit:group_id"}
+        res_log = _evaluate_lock1_predictability(tab_exp, {"task_metric_kind": "log_regression"})
+        self.assertEqual(res_log["status"], "PASS", res_log)
+
+        # 4) Background human readability audit catches meta-jargon & passes clean PI prose + Markdown table
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td)
+            (p / "environment" / "data").mkdir(parents=True)
+            (p / "environment" / "data" / "test_features.csv").write_text(
+                "id,a,b,c,d,e,f\n1,1,2,3,4,5,6\n", encoding="utf-8"
+            )
+            (p / "instruction.md").write_text(
+                "# 样例题\n\n## 研究背景\n\n本题执行 Leave-One-Family-Out OOD Split，满足 k-匿名 >= 5，mae_noise = 0.2。\n\n## 公开数据\n\n含六个特征。\n",
+                encoding="utf-8",
+            )
+            r_bad = audit_instruction_readability(p)
+            self.assertFalse(r_bad["passed"])
+            self.assertTrue(r_bad["meta_jargon_hits"])
+
+            (p / "instruction.md").write_text(
+                "# 无机晶体介电响应预测\n\n## 研究背景与科学问题\n\n"
+                "高频电子折射率决定光波导限制能力与红外器件效率。\n\n"
+                "重主族晶体具有更弥散的价电子云，仅靠轻元素经验关系外推往往偏差显著。\n\n"
+                "## 公开数据说明\n\n| 列名 | 物理含义 | 单位 |\n|---|---|---|\n| `a` | 原子体积 | Å³ |\n",
+                encoding="utf-8",
+            )
+            r_good = audit_instruction_readability(p)
+            self.assertTrue(r_good["passed"], r_good)
+
 
 if __name__ == "__main__":
     unittest.main()

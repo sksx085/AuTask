@@ -1,8 +1,8 @@
 {
   "name": "autask",
-  "displayName": "AuTask v0.3",
-  "version": "0.3.1",
-  "description": "AuTask v0.3 + FM-014 科学评测题自治生产引擎（Cursor / Antigravity / Codex 单源三端兼容）：面向 out 887 题全集的外部真实科研真值预测四轨范式、三档 Harbor 1.4 本地验包、本地 TB-Science 106 项准则审计、原生 C++ -O3 数学压测护栏与 TaskArena 零本机 token 并发闭环。",
+  "displayName": "AuTask v0.3.2",
+  "version": "0.3.2",
+  "description": "AuTask v0.3.2 科学评测与 RL 训练题自治生产引擎（Cursor / Antigravity / Codex 单源三端兼容）：四轨外部真实真值预测、FM-016 真实物理量纲鉴真、FM-015 按题型自适应五道锁、A.07 科研背景人类可读性审校、Harbor 1.4 无网三档验包、106 项本地审计与 10ms 历史轨迹秒查。",
   "author": {
     "name": "AuTask"
   },
@@ -31,8 +31,5 @@
   "skills": "./skills/",
   "commands": "./commands/",
   "hooks": "./hooks/hooks.json",
-  "mcpServers": "./mcp.json",
-  "logo": "assets/logo.jpg",
-  "homepage": "https://sksx085.github.io/AuTask/",
-  "repository": "https://github.com/sksx085/AuTask"
+  "mcpServers": "./mcp.json"
 }

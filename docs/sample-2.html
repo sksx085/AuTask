@@ -415,18 +415,32 @@
 
           <h3>研究背景与科学问题</h3>
           <p>
-            绝缘体与宽/中带隙半导体无机晶体的高频电子介电常数 ε<sub>∞</sub> = <em>n</em>² 和电子极化率 χ<sub>e</sub> = <em>n</em>² − 1，由密度泛函微扰理论（DFPT）计算周期晶格对高频电场的线性电子极化响应得到。它们直接决定光学波导限制、色散工程与红外光子介质筛选。在光学介质区间（1.25 ≤ <em>n</em> ≤ 4.80）内，χ<sub>e</sub> 跨越近两个数量级。改用对数电子光学极化率 ln(<em>n</em>² − 1)，可以更均衡地刻画从强离子性氟化物/氧化物低折射率介质到高极化率共价重主族晶体的介电响应变化。
+            在光学波导、红外传感与非线性光子器件设计中，无机晶体的高频电子折射率 <em>n</em> 与电子极化率 χ<sub>e</sub> = <em>n</em>² − 1 是最核心的筛选指标。在常见光学介质范围（1.25 ≤ <em>n</em> ≤ 4.80）内，χ<sub>e</sub> 跨越近两个数量级；采用对数光学极化率 ln(<em>n</em>² − 1)，能更清晰地刻画晶体从低折射率强离子型材料（如氟化物、氧化物）向高极化率共价重主族半导体的连续过渡。
           </p>
           <p>
-            本题数据为真实三维无机晶体的光学极化率，由第一性原理 DFPT 高保真计算得到。数据按<strong>跨化学家族域外留出</strong>方式切分：训练集只含轻周期阴离子（氧族/卤素/氮族轻元素）的晶体体系；留出测试集只含训练集中从未出现的重氮族、重硫属与重卤化物晶体家族（含 As、Sb、Bi、Se、Te、Br、I）。公开特征已做多对一物理粗粒化去标识处理，满足离线全库 <em>k</em>-匿名 ≥ 5。请只使用公开训练集与固体介电物理规律，建立能稳健外推到重主族极化区段并量化不确定度的预测模型。
+            用第一性原理密度泛函微扰理论（DFPT）逐一计算新晶体的介电张量耗时高昂，因此研究者常希望借助已有轻元素晶体的电子结构与局域键合特征，快速预估未知重主族晶体的光学极化率。然而，重氮族、重硫属与重卤化物（含 As、Sb、Bi、Se、Te、Br、I）具有更弥散的价电子云与显著更低的平均带隙，仅靠常规经验回归往往在新化学家族上出现严重系统偏差。
+          </p>
+          <p>
+            本题提供 360 种轻元素阴离子晶体的局域几何与电子结构特征及高保真 DFPT 计算结果，要求结合固体介电物理规律建立外推模型，对 370 种全新重主族晶体预测对数光学极化率 ln(<em>n</em>² − 1)、80% 预测区间、落入高极化光学介质区段（ln(<em>n</em>² − 1) ≥ 1.50，即 <em>n</em> ≥ 2.34）的概率，并筛选出 Top-30 高折射光学候选晶体。
           </p>
 
           <h3>公开数据说明</h3>
-          <ul>
-            <li><code class="inline-code">/app/data/train.csv</code>（360 行）：开发训练集，含样本标识、12 个具有真实物理量纲的粗粒化三维晶体与电子结构描述符，以及目标列 <code class="inline-code">log_susceptibility</code>（即 ln(<em>n</em>² − 1)）。</li>
-            <li><code class="inline-code">/app/data/test_features.csv</code>（370 行）：留出重主族跨家族测试集，含相同的 12 个物理描述符，不含目标列。</li>
-            <li><strong>12 个粗粒化晶体与电子物理描述符</strong>：每原子晶胞体积 <code class="inline-code">vol_per_atom_a3</code>（Å³）、体相质量密度 <code class="inline-code">mass_density_g_cm3</code>（g/cm³）、共价堆积分数 <code class="inline-code">covalent_packing_frac</code>、第一配位壳层最近邻键长均值 <code class="inline-code">nn1_bond_len_a</code>（Å）、有效共价配位数 <code class="inline-code">coord_num_mean</code>、Pauling 键离子性均值 <code class="inline-code">bond_ionicity_mean</code>、电负性差均值 <code class="inline-code">bond_en_diff_mean</code>、静态原子偶极极化率均值 <code class="inline-code">atomic_pol_mean_a3</code>（Å³）、每原子平均价电子数 <code class="inline-code">val_elec_per_atom</code>（e/atom）、第一电离能均值 <code class="inline-code">ie1_mean_ev</code>（eV）、Pauling 电负性均值 <code class="inline-code">en_mean_pauling</code>、<em>d</em> 壳层价电子占比 <code class="inline-code">d_valence_frac</code>。</li>
-          </ul>
+          <p>
+            数据位于 <code class="inline-code">/app/data/</code>：<code class="inline-code">train.csv</code>（360 行，轻元素晶体，含目标列 <code class="inline-code">log_susceptibility</code>）与 <code class="inline-code">test_features.csv</code>（370 行，重主族晶体，不含目标列与化学式）。12 项晶体与电子结构物理描述符如下：
+          </p>
+          <div class="table-wrap" style="margin: 12px 0 18px;">
+            <table>
+              <thead>
+                <tr><th>物理维度</th><th>字段名</th><th>物理含义</th><th>单位</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>晶格堆积与体相密度</td><td class="mono">vol_per_atom_a3 / mass_density_g_cm3 / covalent_packing_frac</td><td>每原子晶胞体积、晶体质量密度与共价原子球堆积分数</td><td class="mono">Å³ · g/cm³ · 无量纲</td></tr>
+                <tr><td>局域配位与键长</td><td class="mono">nn1_bond_len_a / coord_num_mean</td><td>第一配位壳层最近邻键长均值与有效共价配位数</td><td class="mono">Å · 无量纲</td></tr>
+                <tr><td>化学键离子性</td><td class="mono">bond_ionicity_mean / bond_en_diff_mean / en_mean_pauling</td><td>成键原子对 Pauling 键离子性、电负性差及组成加权电负性</td><td class="mono">无量纲 · Pauling 标度</td></tr>
+                <tr><td>电子极化与价壳层</td><td class="mono">atomic_pol_mean_a3 / val_elec_per_atom / ie1_mean_ev / d_valence_frac</td><td>加权静态原子偶极极化率、每原子价电子数、第一电离能与 <em>d</em> 电子占比</td><td class="mono">Å³ · e/atom · eV · 无量纲</td></tr>
+              </tbody>
+            </table>
+          </div>
 
           <h3>交付输出契约</h3>
           <p>将最终预测结果写入 <code class="inline-code">/app/outputs/answers.json</code>（UTF-8 JSON），包含覆盖全部 370 种晶体的 <code class="inline-code">predictions</code> 与 30 种高折射光学候选晶体列表 <code class="inline-code">top30_dielectric_ids</code>：</p>

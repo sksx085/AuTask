@@ -71,9 +71,18 @@
 2. **锁 0 · 再识别探针（前置，一票否决）**：
    - 完整的分子图（SMILES/InChIKey）、原始配位距离谱、原始残基接触矩阵属于身份信息，**禁止直接给出**；
    - 只给**多对一且保留真实物理单位的描述符**（拓扑指数、计数、分箱配位统计、粗粒化接触特征等），对离线参考库满足 **`k-匿名 >= 5`**、**`精确再识别率 <= 2%`**（记录于 `verification/reid_reference_stats.json`）。
-3. **锁 1 · 可预测性（拦截噪声主导题）**：
-   - **1a 天花板（仅在 `verification/` 内诊断）**：留出域内做 `GroupKFold`（按骨架/批次/论文/站点分组，折内预处理与调参），`R²_ceiling >= 0.65`（目标带 `[0.75, 0.92]`；分类用 Cohen `κ >= 0.55`，排序用 Spearman `ρ >= 0.80`；独立组 `< 6` 或 CI 宽 `> 0.2` 标 `PENDING`）。
-   - **1b 迁移（只用开发集）**：沿 OOD 外推轴切内部验证组，报告 `R²_transfer` 供锁 3 参考。
+3. **锁 1 · 按题型自适应可预测性（严禁所有题一刀切用 `R²`！）**：
+   - **1a 天花板（仅在 `verification/` 内诊断）**：留出域内做 `GroupKFold`（按骨架/批次/论文/站点分组，折内预处理与调参，独立组 `>= 6` 且 CI 宽 `<= 0.20`），按 `task.toml [metadata.fm015] task_metric_kind` 选用对应统计量：
+     - `regression`（常规连续回归）：`R²_ceiling >= 0.65`（目标带 `[0.75, 0.92]`）；
+     - `log_regression`（跨数量级正物理量）：物理对数尺度 `ln(1+y)` 下 `R²_log >= 0.65`；
+     - `ranking`（Top-K 筛选排序）：`Spearman ρ >= 0.78`；
+     - `classification`（离散相态/分类）：`Cohen κ >= 0.55`；
+     - `probabilistic` / `rare_event`（稀有事件/风险概率）：`Brier Skill Score >= 0.25` 或 `AUROC >= 0.80`；
+     - `field_or_curve`（谱图/曲线/PDE 场）：`verification/lock1_custom_stats.json` 中 `GroupKFold NSE >= 0.65`；
+     - `theoretical_sota_bound`（纯数学/组合优化）：锁 1 不适用，由锁 3 原生编译搜索梯度证明可学性。
+   - **1b 迁移（只用开发集）**：沿 OOD 外推轴切内部验证组，报告开发集迁移指标供锁 3 参考。
+4. **题面人类可读性与背景去“出题腔”（`A.07`）**：
+   - `instruction.md` 的「研究背景与科学问题」必须读起来像真实课题组发出的研究说明（按「科学动机 → 物理/生物机理难点 → 预测目标」分 2–3 段短文，每段 `<= 220` 字），**严禁把 `OOD Split`、`Leave-One-...-Out`、`k-匿名`、`mae_noise`、`不对目标做人为截断` 等评测工程术语塞进科研背景**；特征列 `>= 6` 时优先用「列名 | 物理含义 | 单位」Markdown 表格呈现。
 4. **锁 2 · 扣除噪声地板的分段线性评分标尺**：
    - 先定预测口径（单次测量 vs $k$ 次复测均值；实证 $\sigma^2 = \sigma_{\text{rep}}^2/k$；综述 LOSO $\sigma^2 = \sigma_{\text{rep}}^2/k + \tau_{\text{between-study}}^2$；仿真 $\sigma$ 取数值收敛误差；$\text{MAE}_{\text{noise}} \approx 0.80\sigma$）。
    - 冻结单调分段线性映射并写入 `task.toml [metadata.fm015]`：`MAE = 0 -> 1.00`，`MAE = MAE_noise -> s_floor ∈ [0.75, 0.85]`（默认 `0.80`），`MAE = MAE_naive -> 0.10`，`MAE >= 2*MAE_naive / nop / 非法输出 -> 0.00`。

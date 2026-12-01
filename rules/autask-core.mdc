@@ -18,13 +18,25 @@ alwaysApply: true
 - **`FM-016` 铁腕红牌（一票否决）**：严禁使用 `f01..f09` / `c001..c087` / `size_a` / `target_index` 等抹杀物理量纲的占位列名或随机仿射缩放破坏真实单位；严禁拿无关 UCI 玩具集（`abalone` / `yacht` / `qsar_fish` / `appliances` / `steel_industry` 等）移花接木；严禁 `train.csv` 与 `test_features.csv` 共享静态实体元组（假 OOD）或包含训练期全常数死列；题面首行严禁带空格缩进。
 - **`FM-015` 五道锁（`verify-local` 写出带 SHA-256 指纹的 `verification/receipts/fm015.json`，`audit` 3 秒核对，`PENDING` 不得入训练库）**：
   - **锁 0（再识别探针）**：禁止直接暴露完整分子图/SMILES、原始配位距离谱、原始接触矩阵；只给**多对一且保留真实物理单位的机理/统计/粗粒化描述符**，满足离线参考库 **`k-匿名 >= 5`、`精确再识别率 <= 2%`**（写入 `verification/reid_reference_stats.json`）。
-  - **锁 1（可预测性）**：留出域按骨架/批次/研究 `GroupKFold`（折内预处理与调参）**`R²_ceiling >= 0.65`**（目标 `[0.75, 0.92]`，独立组 `>= 6` 且 CI 宽 `<= 0.20`；分类用 `κ >= 0.55`、排序用 `ρ >= 0.80`），开发集报告 `R²_transfer`。
-  - **锁 2（扣除噪声地板标尺）**：先定预测口径（单次 vs $k$ 次复测均值；综述 LOSO 含 $\tau^2_{\text{between-study}}$；仿真用收敛误差），冻结分段线性映射（`MAE=0->1.00`, `MAE=MAE_noise->s_floor∈[0.75,0.85]`, `MAE=MAE_naive->0.10`, `>=2*MAE_naive->0.00`）写入 `task.toml [metadata.fm015]`，且满足两锁互核 `MAE_noise <= 0.6*MAE_naive` 与 `R²_ceiling <= 1 - σ²/Var(y) + 0.05`。
+  - **锁 1（按题型自适应可预测性——严禁对所有题一刀切用 `R²`！）**：在 `task.toml [metadata.fm015]` 声明 `task_metric_kind`，留出域按骨架/批次/研究做 `GroupKFold`（折内预处理与调参，独立组 `>= 6` 且 CI 宽 `<= 0.20`）：
+    - `regression`（常规连续回归）：`R²_ceiling >= 0.65`（目标 `[0.75, 0.92]`）；
+    - `log_regression`（跨数量级正物理量，如渗透率/扩散系数/裂解能）：在 `ln(1+y)` 物理对数尺度验 `R²_log >= 0.65`；
+    - `ranking`（Top-K 筛选/催化或药物排序）：`Spearman ρ >= 0.78`；
+    - `classification`（离散相态/毒性/稳定与否）：`Cohen κ >= 0.55`；
+    - `probabilistic` / `rare_event`（极端灾害/临床生存/稀有事件风险）：`Brier Skill Score >= 0.25` 或 `AUROC >= 0.80`；
+    - `field_or_curve`（谱图/应力应变曲线/PDE 场）：通过 `verification/lock1_custom_stats.json` 验 `GroupKFold NSE >= 0.65`；
+    - `theoretical_sota_bound`（纯数学/组合优化）：锁 1 不适用，由锁 3 原生编译强搜梯度证明可学性。
+  - **锁 2（扣除噪声地板标尺）**：先定预测口径（单次 vs $k$ 次复测均值；综述 LOSO 含 $\tau^2_{\text{between-study}}$；仿真用收敛误差），冻结分段线性映射（`MAE=0->1.00`, `MAE=MAE_noise->s_floor∈[0.75,0.85]`, `MAE=MAE_naive->0.10`, `>=2*MAE_naive->0.00`）写入 `task.toml [metadata.fm015]`，且满足两锁互核 `MAE_noise <= 0.6*MAE_naive` 与 `R²_ceiling <= 1 - σ²/Var(y) + 0.05`（非回归题按对应技能分标尺校准）。
   - **锁 3（无泄漏得分空间）**：`verification/headroom_probe.py` 只读 `/app/data/` 在开发集调参后冻结（最多评留出真值 3 次），要求 **`45 <= Probe <= 75`**、**`Probe - Base_max >= +18`** 且按留出组配对 bootstrap 95% CI 下界 **`>= +10`**（理论题改用 `FM-014` C++ `-O3` 探针差）。
   - **锁 4（奖励响应与防投机）**：阶梯答卷 `nop < naive < Base_max < Probe < 真值` 严格单调，且常数/中位数/极值截断/最近邻照抄等投机答卷集全部 `<= naive`。
 
-## 3. 确定性工具优先（零远端不稳定核验器、零本机付费 API token）
-- 优先使用 **AuTask MCP 工具**（`autask_doctor`、`autask_trajectory_lookup`、`autask_memory_check`、`autask_package`、`autask_verify_local`、`autask_audit`、`autask_qwen_rewrite`、`autask_taskarena_submit`、`autask_taskarena_status`、`autask_cohort_board`）或 CLI `python3 $AUTASK_HOME/scripts/autask.py`。
+## 3. 题面人类可读性与科研背景去“出题腔”规范（`A.07`）
+- **背景像真实课题组任务书，不像评测工程文档**：`instruction.md` 的「研究背景与科学问题」段落**严禁混入内部评测术语**（如 `OOD Split`、`Leave-One-Chemical-Family-Out`、`k-匿名 >= 5`、`mae_noise = 0.230 对应 0.80 分`、`不对目标做人为截断`、`FM-015/016`）；上述工程质控信息统一写在 `README.md` 与 `task.toml`。
+- **三段式清晰叙事**：背景按「**① 现实科研背景与物理意义 → ② 跨工况/新体系为什么难（机理矛盾点）→ ③ 本次需要预测的具体科学量**」拆成 2–3 段短文（每段建议 `<= 220` 字，杜绝 400 字大段文字墙）。
+- **多特征必须表格化**：凡 `test_features.csv` 特征数 `>= 6`，统一使用「**列名 | 物理含义 | 单位**」Markdown 表格呈现，让人类专家与大模型 3 秒扫读即懂。
+
+## 4. 确定性工具优先（零远端不稳定核验器、零本机付费 API token）
+- 优先使用 **AuTask MCP 工具**（`autask_doctor`、`autask_trajectory_lookup`、`autask_memory_check`、`autask_package`、`autask_verify_local`、`autask_audit`、`autask_qwen_rewrite`、`autask_taskarena_submit`、`autask_taskarena_status`、`autask_cohort_board`）或 CLI `python3 <AUTASK_ROOT>/scripts/autask.py`。
 - **禁止调用远端 TB 规则核验器**，统一使用本地确定性 `autask audit`（内化 106 项准则 + `P0.01`）。
 - **禁止消耗本机付费 API token**：默认经 TaskArena 平台以 `kimi-code(v5) + kimi-k3.1-pro` 异步提交（`wait=false` / `--no-wait`），提交确认 `execution_warning: null` 后直接交付 Run ID，不做轮询守候。
-- **禁止打印凭据明文**：严禁读取或打印 `~/.config/taskarena/credentials.json` 或 `~/Desktop/coding-plan-api.json`。
+- **禁止打印凭据明文**：严禁读取或打印 `~/.config/taskarena/credentials.json` 或 `<local-api-credentials.json>`。

@@ -13,7 +13,8 @@ alwaysApply: false
    - `[verifier] environment_mode = "separate"`；
    - `[agent] timeout_sec <= 18000`；
    - `[metadata]` 必填：`discipline`、`category`、`expert_time_estimate_hours > 0`、`truth_mode`、`paper_cutoff_utc`、`cutoff_granularity = "exact"`、`reference_min_reward = 0.22`、`reference_max_reward = 0.38`、`naive_max_reward = 0.15`、`reference_min_gap_over_naive = 0.10`。
-2. **`instruction.md`（`A.06` / `P0.01` / `FM-001` / `FM-009`）**：
+2. **`instruction.md`（`A.06` / `A.07` / `P0.01` / `FM-001` / `FM-009`）**：
+   - **人类可读性与背景去“出题腔”（`A.07`）**：「研究背景与科学问题」须读起来像真实课题组任务书（按「科学动机 → 机理难点 → 预测目标」分 2–3 段短文，每段 `<= 220` 字），**严禁把 `OOD Split`、`Leave-One-...-Out`、`k-匿名`、`mae_noise`、`不对目标做人为截断` 等评测工程术语塞进科研背景**；特征列 `>= 6` 时须用「列名 | 物理含义 | 单位」Markdown 表格呈现；
    - 结果导向，严禁写分步建模配方、显式离散更新公式或中间路标送分；
    - 必须包含统一联网截止条款（含「本题允许联网」「禁止查阅本题来源论文的任何版本」「请列出作答时实际使用的外部来源」与精确 UTC 时刻）；
    - 真实真值预测题严禁泄露原始 DOI、原论文标题、数据源库名（如 UCI/Matbench/ChEMBL/QAPLIB/NASA/CASP）、原始化学式/SMILES/地名/实例代号。

@@ -389,6 +389,107 @@ def _spearman_rho(a: list[float], b: list[float]) -> float:
     return num / max(den, 1e-12)
 
 
+def _cohen_kappa(y_true: list[int], y_pred: list[int]) -> float:
+    n = len(y_true)
+    if n < 2:
+        return 0.0
+    labels = sorted(set(y_true) | set(y_pred))
+    po = sum(1 for a, b in zip(y_true, y_pred) if a == b) / n
+    pe = sum((y_true.count(c) / n) * (y_pred.count(c) / n) for c in labels)
+    return (po - pe) / max(1.0 - pe, 1e-12)
+
+
+def _brier_skill_score(y_true_bin: list[float], p_pred: list[float]) -> float:
+    n = len(y_true_bin)
+    if n < 2:
+        return 0.0
+    base_rate = sum(y_true_bin) / n
+    bs_clim = sum((y - base_rate) ** 2 for y in y_true_bin) / n
+    if bs_clim <= 1e-12:
+        return 0.0
+    bs_mod = sum((y - max(0.0, min(1.0, p))) ** 2 for y, p in zip(y_true_bin, p_pred)) / n
+    return 1.0 - bs_mod / bs_clim
+
+
+def _auroc(y_true_bin: list[float], scores: list[float]) -> float:
+    pos = [s for y, s in zip(y_true_bin, scores) if y >= 0.5]
+    neg = [s for y, s in zip(y_true_bin, scores) if y < 0.5]
+    if not pos or not neg:
+        return 0.5
+    wins = 0.0
+    for sp in pos:
+        for sn in neg:
+            if sp > sn:
+                wins += 1.0
+            elif sp == sn:
+                wins += 0.5
+    return wins / (len(pos) * len(neg))
+
+
+BACKGROUND_META_JARGON_RE = re.compile(
+    r"(?:OOD\s*Split|Leave-One-[A-Za-z-]+-Out|k-?匿名|k-?anonym|FM-0\d\d|mae_noise|s_floor|"
+    r"不对目标.{0,12}人为截断|多对一物理粗粒化去标识|去标识(?:化)?处理|分段线性噪声地板|留出体制外推)",
+    re.I,
+)
+
+
+def audit_instruction_readability(pkg_dir: Path) -> dict[str, Any]:
+    """Audit human readability of instruction.md, focusing on natural PI-grade scientific background prose."""
+    inst_path = Path(pkg_dir).resolve() / "instruction.md"
+    if not inst_path.is_file():
+        return {"passed": False, "warnings": ["缺少 instruction.md"], "meta_jargon_hits": [], "long_paragraphs": 0}
+    text = inst_path.read_text(encoding="utf-8", errors="replace")
+    lines = text.splitlines()
+
+    # Slice the Research Background / Scientific Problem section (before Data / Output / Grading headings)
+    bg_lines: list[str] = []
+    for ln in lines[1:]:
+        s = ln.strip()
+        if re.match(r"^##\s+(?:公开数据|数据说明|交付输出|输出契约|评测维度|Data|Output|Grading)", s, re.I):
+            break
+        if s.startswith(">") or s.startswith("#") or not s:
+            continue
+        bg_lines.append(s)
+
+    bg_text = "\n".join(bg_lines)
+    jargon_hits = sorted(set(m.group(0) for m in BACKGROUND_META_JARGON_RE.finditer(bg_text)))
+    long_paras = [p for p in bg_lines if len(p) > 260 and not p.startswith(("-", "*", "|"))]
+
+    # Check whether >=6 feature columns are presented via a scannable Markdown table
+    te_csv = Path(pkg_dir).resolve() / "environment" / "data" / "test_features.csv"
+    n_feats = 0
+    if te_csv.is_file():
+        try:
+            with te_csv.open(encoding="utf-8") as f:
+                n_feats = max(0, len(next(csv.reader(f))) - 1)
+        except Exception:
+            n_feats = 0
+    has_md_table = bool(re.search(r"^\s*\|.+\|\s*$\n^\s*\|[-:| ]+\|\s*$", text, re.M))
+
+    warnings: list[str] = []
+    if jargon_hits:
+        warnings.append(
+            f"背景段落混入评测/出题工程术语 ({', '.join(jargon_hits[:5])})，建议移至 README/task.toml，让背景读起来像真实的科研课题说明"
+        )
+    if long_paras:
+        warnings.append(
+            f"背景含 {len(long_paras)} 段超过 260 字的长文本墙（最长 {max(len(p) for p in long_paras)} 字），建议拆成『科学动机 → 机理难点 → 预测目标』三段短文"
+        )
+    if n_feats >= 6 and not has_md_table:
+        warnings.append(
+            f"公开数据有 {n_feats} 个特征列，建议使用『列名 | 物理含义 | 单位』Markdown 表格呈现，大幅提升人类与模型扫读效率"
+        )
+
+    return {
+        "passed": len(warnings) == 0,
+        "warnings": warnings,
+        "meta_jargon_hits": jargon_hits,
+        "long_paragraphs": len(long_paras),
+        "n_features": n_feats,
+        "has_feature_table": has_md_table,
+    }
+
+
 def _eval_checker_locally(pkg_dir: Path, artifact_rel: str, payload: dict) -> dict[str, Any]:
     """Run pure-stdlib tests/checker.py in an isolated temporary directory without Docker overhead."""
     with tempfile.TemporaryDirectory(prefix=".autask-fm015-chk-") as td:
@@ -603,20 +704,41 @@ def _evaluate_lock0_reid(pkg_dir: Path, cand_dir: Path, tab: dict[str, Any] | No
     }
 
 
-def _evaluate_lock1_predictability(tab: dict[str, Any] | None, fm_meta: dict[str, Any]) -> dict[str, Any]:
+def _evaluate_lock1_predictability(tab: dict[str, Any] | None, fm_meta: dict[str, Any], cand_dir: Path | None = None) -> dict[str, Any]:
+    metric_kind = str(fm_meta.get("task_metric_kind") or "regression").strip().lower()
+    if metric_kind == "field_or_curve" and cand_dir is not None:
+        custom_p = cand_dir / "verification" / "lock1_custom_stats.json"
+        if custom_p.is_file():
+            cs = read_json(custom_p, {})
+            nse = float(cs.get("nse_ceiling", 0.0))
+            n_grp = int(cs.get("n_groups", 0))
+            ci_w = float(cs.get("ci95_width", 1.0))
+            if n_grp < 6 or ci_w > 0.20:
+                st = "PENDING"
+                rsn = f"曲线/场预测自定义分组数={n_grp} 或 CI 宽={ci_w:.3f} 未达稳健要求，标为 PENDING"
+            elif nse < 0.65:
+                st = "FAIL"
+                rsn = f"曲线/场留出域 GroupKFold NSE={nse:.3f} < 0.65"
+            else:
+                st = "PASS"
+                rsn = f"曲线/场留出域 GroupKFold NSE={nse:.3f} >= 0.65 (n_groups={n_grp}, CIw={ci_w:.3f})"
+            return {"status": st, "metric_kind": metric_kind, "nse_ceiling": round(nse, 4), "n_groups": n_grp, "ci95_width": round(ci_w, 4), "reason": rsn}
+        return {"status": "PENDING", "metric_kind": metric_kind, "reason": "曲线/谱/场预测题待提供 verification/lock1_custom_stats.json (GroupKFold NSE)"}
+
     if tab is None:
-        return {"status": "PENDING", "reason": "非标准表格或缺少留出集，待提供自定义锁 1 GroupKFold 诊断"}
+        return {"status": "PENDING", "metric_kind": metric_kind, "reason": "非标准表格或缺少留出集，待提供自定义锁 1 GroupKFold 诊断"}
     X_te = tab["X_te"]
-    y_te = tab["y_te"]
+    y_te_raw = tab["y_te"]
+    y_te = [math.log1p(max(0.0, y)) for y in y_te_raw] if metric_kind == "log_regression" else list(y_te_raw)
     groups = tab["groups_te"]
     uniq_groups = sorted(set(groups))
     if len(uniq_groups) < 6:
-        return {"status": "PENDING", "n_groups": len(uniq_groups), "reason": f"留出集独立分组数 {len(uniq_groups)} < 6，标为 PENDING"}
+        return {"status": "PENDING", "metric_kind": metric_kind, "n_groups": len(uniq_groups), "reason": f"留出集独立分组数 {len(uniq_groups)} < 6，标为 PENDING"}
 
     my = sum(y_te) / len(y_te)
     var_y = sum((y - my) ** 2 for y in y_te) / len(y_te)
     if var_y <= 1e-10:
-        return {"status": "PENDING", "reason": "留出目标方差接近 0，标为 PENDING"}
+        return {"status": "PENDING", "metric_kind": metric_kind, "reason": "留出目标方差接近 0，标为 PENDING"}
 
     # 1a: GroupKFold (up to 5 folds over groups; scaling & bandwidth tuning strictly inside each training fold!)
     n_folds = min(5, len(uniq_groups))
@@ -629,7 +751,6 @@ def _evaluate_lock1_predictability(tab: dict[str, Any] | None, fm_meta: dict[str
         y_f_tr = [y_te[i] for i in tr_idx]
         X_f_va = [X_te[i] for i in va_idx]
         Z_f_tr, Z_f_va = _zscore_fit_transform(X_f_tr, X_f_va)
-        # Inner split on fold-train to pick best (bw, blend_with_ridge) strictly in-fold
         in_va = list(range(0, len(Z_f_tr), 4))
         in_tr = [i for i in range(len(Z_f_tr)) if i % 4 != 0]
         best_cfg = (0.55, 0.25)
@@ -652,11 +773,35 @@ def _evaluate_lock1_predictability(tab: dict[str, Any] | None, fm_meta: dict[str
         for pos, orig_i in enumerate(va_idx):
             oof_pred[orig_i] = best_cfg[1] * p_lin[pos] + (1.0 - best_cfg[1]) * p_krr[pos]
 
-    metric_kind = str(fm_meta.get("task_metric_kind") or "regression")
+    def _score_pair(yt: list[float], yp: list[float]) -> float:
+        if metric_kind == "ranking":
+            return _spearman_rho(yt, yp)
+        if metric_kind == "classification":
+            uniq_cls = sorted(set(int(round(v)) for v in yt))
+            yt_i = [int(round(v)) for v in yt]
+            yp_i = [min(uniq_cls, key=lambda c: abs(v - c)) for v in yp]
+            return _cohen_kappa(yt_i, yp_i)
+        if metric_kind in {"probabilistic", "rare_event"}:
+            thr = float(fm_meta.get("event_threshold", 0.5))
+            yb = [1.0 if v >= thr else 0.0 for v in yt]
+            return _brier_skill_score(yb, yp)
+        return _r2_score(yt, yp)
+
     r2_ceil = _r2_score(y_te, oof_pred)
     rho_ceil = _spearman_rho(y_te, oof_pred)
+    primary_val = _score_pair(y_te, oof_pred)
 
-    # Group bootstrap 95% CI width for R²_ceiling
+    # Extra auxiliary metrics for classification / probabilistic modes
+    extra_metrics: dict[str, Any] = {}
+    if metric_kind == "classification":
+        extra_metrics["cohen_kappa_ceiling"] = round(primary_val, 4)
+    elif metric_kind in {"probabilistic", "rare_event"}:
+        thr = float(fm_meta.get("event_threshold", 0.5))
+        yb_all = [1.0 if v >= thr else 0.0 for v in y_te]
+        extra_metrics["brier_skill_ceiling"] = round(primary_val, 4)
+        extra_metrics["auroc_ceiling"] = round(_auroc(yb_all, oof_pred), 4)
+
+    # Group bootstrap 95% CI width for the active metric
     rng = random.Random(42)
     by_grp: dict[str, list[int]] = {}
     for idx, g in enumerate(groups):
@@ -665,16 +810,15 @@ def _evaluate_lock1_predictability(tab: dict[str, Any] | None, fm_meta: dict[str
     for _ in range(200):
         sampled_grps = [rng.choice(uniq_groups) for _ in range(len(uniq_groups))]
         b_idx = [i for g in sampled_grps for i in by_grp[g]]
-        yb = [y_te[i] for i in b_idx]
-        pb = [oof_pred[i] for i in b_idx]
-        boot_vals.append(_spearman_rho(yb, pb) if metric_kind == "ranking" else _r2_score(yb, pb))
+        boot_vals.append(_score_pair([y_te[i] for i in b_idx], [oof_pred[i] for i in b_idx]))
     boot_vals.sort()
     ci_lo = boot_vals[int(0.025 * len(boot_vals))]
     ci_hi = boot_vals[int(0.975 * len(boot_vals))]
     ci_width = ci_hi - ci_lo
 
-    # 1b: Dev-only OOD transfer R² (hold out upper 20% of train along primary shift axis)
-    X_tr, y_tr = tab["X_tr"], tab["y_tr"]
+    # 1b: Dev-only OOD transfer metric (hold out upper 20% of train along primary shift axis)
+    X_tr = tab["X_tr"]
+    y_tr = [math.log1p(max(0.0, y)) for y in tab["y_tr"]] if metric_kind == "log_regression" else list(tab["y_tr"])
     Z_tr_all, Z_te_all = _zscore_fit_transform(X_tr, X_te)
     shift_j = max(range(len(X_tr[0])), key=lambda j: abs(sum(r[j] for r in Z_te_all) / len(Z_te_all)))
     mean_shift = sum(r[shift_j] for r in Z_te_all) / len(Z_te_all)
@@ -685,11 +829,22 @@ def _evaluate_lock1_predictability(tab: dict[str, Any] | None, fm_meta: dict[str
     yd_tr = [y_tr[i] for i in dev_tr_i]
     yd_va = [y_tr[i] for i in dev_va_i]
     pd_va = [0.35 * a + 0.65 * b for a, b in zip(_ridge_fit_predict(Zd_tr, yd_tr, Zd_va), _krr_fit_predict(Zd_tr, yd_tr, Zd_va))]
-    r2_transfer = _r2_score(yd_va, pd_va)
+    r2_transfer = _score_pair(yd_va, pd_va)
 
-    primary_val = rho_ceil if metric_kind == "ranking" else r2_ceil
-    threshold = 0.80 if metric_kind == "ranking" else 0.65
-    if primary_val < threshold:
+    thresholds = {
+        "regression": 0.65,
+        "log_regression": 0.65,
+        "ranking": 0.78,
+        "classification": 0.55,
+        "probabilistic": 0.25,
+        "rare_event": 0.25,
+    }
+    threshold = thresholds.get(metric_kind, 0.65)
+    # For probabilistic/rare_event, allow pass if BSS >= 0.25 OR AUROC >= 0.80
+    passed_thr = primary_val >= threshold or (
+        metric_kind in {"probabilistic", "rare_event"} and extra_metrics.get("auroc_ceiling", 0.0) >= 0.80
+    )
+    if not passed_thr:
         status = "FAIL"
         reason = f"留出域 GroupKFold {metric_kind} 天花板={primary_val:.3f} < {threshold:.2f}（噪声主导或去标识化过度砍掉有效特征）"
     elif ci_width > 0.20:
@@ -697,15 +852,18 @@ def _evaluate_lock1_predictability(tab: dict[str, Any] | None, fm_meta: dict[str
         reason = f"天花板指标={primary_val:.3f} >= {threshold:.2f}，但组级 bootstrap 95% CI 宽度={ci_width:.3f} > 0.20，标为 PENDING"
     else:
         status = "PASS"
-        reason = f"GroupKFold 天花板={primary_val:.3f} (95% CI [{ci_lo:.3f}, {ci_hi:.3f}]), 开发集迁移 R²_transfer={r2_transfer:.3f}"
+        reason = f"GroupKFold ({metric_kind}) 天花板={primary_val:.3f} (95% CI [{ci_lo:.3f}, {ci_hi:.3f}]), 开发集迁移={r2_transfer:.3f}"
 
     return {
         "status": status,
         "metric_kind": metric_kind,
+        "primary_ceiling": round(primary_val, 4),
+        "primary_threshold": threshold,
         "group_source": tab["group_source"],
         "n_groups": len(uniq_groups),
         "r2_ceiling": round(r2_ceil, 4),
         "spearman_ceiling": round(rho_ceil, 4),
+        **extra_metrics,
         "ci95": [round(ci_lo, 4), round(ci_hi, 4)],
         "ci95_width": round(ci_width, 4),
         "r2_transfer_dev": round(r2_transfer, 4),
@@ -1183,7 +1341,7 @@ def compute_fm015_receipt(
 
     locks: dict[str, dict[str, Any]] = {}
     locks["lock0_reid"] = _evaluate_lock0_reid(pkg, cand, tab) if app["lock0_reid"] else {"status": "N/A", "reason": f"{truth_mode} 不适用锁 0"}
-    locks["lock1_predictability"] = _evaluate_lock1_predictability(tab, fm_meta) if app["lock1_predictability"] else {"status": "N/A", "reason": f"{truth_mode} 不适用锁 1"}
+    locks["lock1_predictability"] = _evaluate_lock1_predictability(tab, fm_meta, cand_dir=cand) if app["lock1_predictability"] else {"status": "N/A", "reason": f"{truth_mode} 不适用锁 1"}
     locks["lock2_noise_ruler"] = _evaluate_lock2_noise_ruler(fm_meta, locks["lock1_predictability"], truth_mode) if app["lock2_noise_ruler"] else {"status": "N/A", "reason": f"{truth_mode} 不适用锁 2"}
 
     if app["lock3_headroom"] or app["lock4_reward_response"]:

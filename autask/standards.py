@@ -8,7 +8,7 @@ import tomllib
 
 from .antihack import audit_provenance_file, audit_public_environment
 from .config import ALL_TRUTH_MODES, TEMPLATES_DIR, is_real_truth_mode
-from .fm015 import audit_fm015_receipt, audit_fm016_scientific_authenticity
+from .fm015 import audit_fm015_receipt, audit_fm016_scientific_authenticity, audit_instruction_readability
 from .memory import check_candidate
 
 ABLATION_LEAK_RE = re.compile(r"\b(?:h\d+_ablation|run_ablation|decoy_|make_decoys|self_test_ablation)\b", re.I)
@@ -286,6 +286,17 @@ def audit_task_standards(
         "B.06",
         compact_ok,
         f"题包总字符数 {total_chars:,} <= {budget_chars:,}" if compact_ok else f"题包总字符数 {total_chars:,} 超出紧凑上限 {budget_chars:,}",
+        override_blocking=False,
+    )
+
+    # A.07 Human readability & PI-grade scientific background prose audit (non-blocking quality advisory)
+    read_res = audit_instruction_readability(pkg_dir)
+    record(
+        "A.07",
+        read_res["passed"],
+        "题面背景表述自然专业、无评测工程『出题腔』且特征展示清晰易读"
+        if read_res["passed"]
+        else "；".join(read_res["warnings"]),
         override_blocking=False,
     )
 

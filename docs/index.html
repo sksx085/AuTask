@@ -726,8 +726,8 @@
             <div class="kpi-label">材料 · 生物 · 环境 · 流体 · 数学</div>
           </div>
           <div class="kpi">
-            <div class="kpi-val red mono">R² ≥ 0.65</div>
-            <div class="kpi-label">测试集可解释度下限（筛除纯噪声题）</div>
+            <div class="kpi-val red mono">按题型验可学</div>
+            <div class="kpi-label">回归 R² · 分类 κ · 排序 ρ · 风险 BSS</div>
           </div>
           <div class="kpi">
             <div class="kpi-val mono">≥ +18 分</div>
@@ -824,8 +824,8 @@
               <circle cx="438" cy="45" r="12" fill="#141619" />
               <text x="438" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
               <text x="458" y="50" font-family="Inter, Noto Sans SC, sans-serif" font-size="15.8" font-weight="800" fill="#141619">可学性与误差校准</text>
-              <text x="430" y="83" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 分组交叉验证 R² ≥ 0.65</text>
-              <text x="430" y="108" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 筛除纯随机噪声废题</text>
+              <text x="430" y="83" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 按题型分组验证信号强度</text>
+              <text x="430" y="108" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 筛除纯随机噪声不可学题</text>
               <text x="430" y="133" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 实验复测误差设为 80 分</text>
               <text x="430" y="158" font-family="Inter, Noto Sans SC, sans-serif" font-size="12.8" fill="#374151">• 瞎猜均值仅得 ≤ 15 分</text>
               <rect x="428" y="182" width="188" height="32" rx="8" fill="#F3F4F6" />
@@ -888,12 +888,12 @@
 
           <div class="value-card featured-val">
             <div class="value-top">
-              <span class="value-lock">可学性保障</span>
+              <span class="value-lock">可学性保障（按题型适配）</span>
               <span class="value-num mono">CHECK 02</span>
             </div>
             <h3>给的特征够不够把规律学会？</h3>
-            <p>够学。在留出测试集内部按材料家族或实验批次做分组交叉验证，可解释度必须达到 0.65 以上，直接筛掉那些“信息被删光、神仙也只能瞎猜”的纯噪声废题。</p>
-            <div class="value-metric mono">分组验证 R² ≥ 0.65（目标 0.75–0.92）</div>
+            <p>不搞一刀切，按任务类型做分组交叉验证：连续回归看 R²（跨量级先取对数），分类看 κ，排序看 ρ，稀有风险看 Brier 技能分，组合优化直接看强搜爬坡，精准筛除纯噪声废题。</p>
+            <div class="value-metric mono">回归 R²≥0.65 · 分类 κ≥0.55 · 排序 ρ≥0.78</div>
           </div>
 
           <div class="value-card">

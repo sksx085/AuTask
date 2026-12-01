@@ -1,8 +1,8 @@
 {
   "name": "autask",
   "displayName": "AuTask",
-  "version": "0.3.1",
-  "description": "AuTask v0.3.1 + FM-014 (Autonomous + Authoring Task)：面向 out 887 题全集的「外部真实科研真值预测（含综述引文汇编）」主范式引擎，内置 10ms 历史轨迹秒查与 P0–P3 分诊、三档 Harbor 1.4 验包、本地 TB-Science 106 项准则审计、qwen4-max 题面审校与 TaskArena kimi-k3.1-pro 零本机 token 难度闭环。",
+  "version": "0.3.2",
+  "description": "AuTask v0.3.2 (Autonomous + Authoring Task)：面向科研编程大模型 RL 训练与评测的自治出题引擎，内置四轨外部真实真值预测、FM-016 真实物理量纲鉴真、FM-015 按题型自适应五道锁、A.07 背景人类可读性审校、10ms 历史轨迹秒查与三档 Harbor 1.4 独立验包。",
   "author": {
     "name": "AuTask"
   },

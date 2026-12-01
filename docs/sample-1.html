@@ -415,20 +415,33 @@
 
           <h3>研究背景与科学问题</h3>
           <p>
-            城市群近地面细颗粒物（PM<sub>2.5</sub>）的生成、累积与清除，由<strong>大气边界层动力通风、降水湿沉降冲刷、区域盆地传输</strong>以及<strong>共排放气态前体物（SO<sub>2</sub>、NO<sub>2</sub>、CO 与光化学氧化剂 O<sub>3</sub>、O<sub>x</sub>）在颗粒物液态水表面的吸湿非均相二次转化</strong>共同支配。非深冬常规排放时段，近地面前体物负荷处于中低水平。进入深冬冷池静稳期（气温 ≤ 4°C）后，边界层压缩与采暖燃煤叠加，气态前体物（尤其 CO 与 SO<sub>2</sub>）升至高负荷区间；高相对湿度下气溶胶吸湿潮解，液相硫酸盐与硝酸盐的转化速率非线性加速。
+            冬季城市群爆发的重度霾事件，是大气边界层物理与非均相气溶胶化学共同作用的结果。当气温降至 4°C 以下并形成近地面冷池逆温时，混合层被剧烈压缩，采暖排放的 SO<sub>2</sub>、NO<sub>2</sub> 与 CO 在静稳空气中迅速累积。一旦相对湿度升高，气溶胶颗粒吸湿潮解，液相硫酸盐与硝酸盐的二次转化速率呈非线性放大，短时间内就会推高近地面 PM<sub>2.5</sub> 浓度。
           </p>
           <p>
-            本题基于真实多站点逐小时大气边界层气象、共排放气态前体物及区域背景监测网络观测，实施<strong>跨监测站与未见深冬冷池高负荷重霾体制外推留出</strong>：公开训练集采自 9 个监测站在非深冬（3–11 月）中低前体物排放工况下的观测事件（不对目标颗粒物浓度做任何人为截断），而隐藏测试集采自<strong>3 个从未在训练集出现过的独立监测站点</strong>在未见深冬冷池期（气温 ≤ 4°C，含高前体物负荷与高湿二次气溶胶爆发过程）的观测事件。公开特征<strong>完全不含任何当期或历史颗粒物（PM<sub>2.5</sub> / PM<sub>10</sub>）观测</strong>。请仅读取 <code class="inline-code">/app/data/</code> 中的公开观测数据并结合大气物理化学机理，自主构建跨站跨体制外推模型，预测留出测试集各事件的真实对数细颗粒物浓度 <em>y</em> = ln(1 + PM<sub>2.5</sub>)（其中 PM<sub>2.5</sub> 单位为 μg/m³）、80% 中心预测区间、重度霾污染发生概率（定义：PM<sub>2.5</sub> ≥ 150 μg/m³，即 ln(1 + PM<sub>2.5</sub>) ≥ 5.0173），并筛选浓度最高的 Top-40 极端重霾事件。
+            然而在实际业务监测中，许多新建站点或特定季节往往缺乏历史重霾期的颗粒物实测记录。如果你只掌握常规季节（春、夏、秋中低排放时段）9 个监测站的同步气象与痕量气体记录，能否在不依赖任何当期或历史 PM<sub>2.5</sub> / PM<sub>10</sub> 读数的前提下，借助大气物理化学规律，准确推断 <strong>3 个未见过的新监测站在深冬冷池重霾爆发期</strong>的真实细颗粒物水平？
+          </p>
+          <p>
+            请仅使用 <code class="inline-code">/app/data/</code> 提供的公开观测数据建立外推模型，对测试集全部 320 个冬季观测事件输出：对数细颗粒物浓度 <em>y</em> = ln(1 + PM<sub>2.5</sub>)（PM<sub>2.5</sub> 单位为 μg/m³）、80% 中心预测区间、重度霾发生概率（PM<sub>2.5</sub> ≥ 150 μg/m³，即 <em>y</em> ≥ 5.0173），以及浓度最高的 Top-40 极端重霾事件清单。
           </p>
 
           <h3>公开数据说明</h3>
-          <ul>
-            <li><code class="inline-code">/app/data/train.csv</code>（1,600 行）：9 个训练站点的非深冬常规排放集，含样本编号、16 个带真实物理量纲的边界层气象与气态前体物描述符，以及参比仪器测得的目标列 <code class="inline-code">log_pm25</code>。</li>
-            <li><code class="inline-code">/app/data/test_features.csv</code>（320 行）：3 个未见独立站点在未见深冬冷池期的留出测试集，含完全一致的 16 个特征列，不含目标列。</li>
-            <li><strong>边界层热力、湿度、通风与湿沉降（7 项）</strong>：<code class="inline-code">temp_c</code>（°C）、<code class="inline-code">dewpoint_c</code>（°C）、<code class="inline-code">rh_pct</code>（%）、<code class="inline-code">pressure_hpa</code>（hPa）、<code class="inline-code">wind_speed_ms</code>（m/s）、过去 6 小时边界层静稳累积指数 <code class="inline-code">stagnation_6h_index</code>、过去 6 小时累计降水量 <code class="inline-code">rain_6h_mm</code>（mm）。</li>
-            <li><strong>同址共排放气态前体物与光化学氧化剂（7 项）</strong>：<code class="inline-code">so2_ugm3</code>（μg/m³）、<code class="inline-code">no2_ugm3</code>（μg/m³）、<code class="inline-code">co_mgm3</code>（mg/m³）、<code class="inline-code">o3_ugm3</code>（μg/m³）、总光化学氧化剂 <code class="inline-code">ox_photochem_ugm3</code>（O<sub>3</sub> + NO<sub>2</sub>，μg/m³）、6 小时硫氮前体物累积负荷 <code class="inline-code">precursor_load_6h_ugm3</code> 与湿度耦合指标 <code class="inline-code">sulfate_nitrate_proxy</code>。</li>
-            <li><strong>区域背景监测网前体物丰度（2 项）</strong>：区域背景一氧化碳均值 <code class="inline-code">reg_bg_co_mgm3</code>（mg/m³）与区域背景二氧化氮均值 <code class="inline-code">reg_bg_no2_ugm3</code>（μg/m³）。</li>
-          </ul>
+          <p>
+            数据位于 <code class="inline-code">/app/data/</code>：<code class="inline-code">train.csv</code>（1,600 行，9 个站点非深冬记录，含目标列 <code class="inline-code">log_pm25</code>）与 <code class="inline-code">test_features.csv</code>（320 行，3 个新站点深冬记录，不含目标列）。全部 16 项物理量均保留真实大气化学与气象单位：
+          </p>
+          <div class="table-wrap" style="margin: 12px 0 18px;">
+            <table>
+              <thead>
+                <tr><th>物理维度</th><th>字段名</th><th>物理含义</th><th>单位</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>边界层热力与湿度</td><td class="mono">temp_c / dewpoint_c / rh_pct / pressure_hpa</td><td>近地面气温、露点温度、相对湿度与地面气压</td><td class="mono">°C · % · hPa</td></tr>
+                <tr><td>通风扩散与湿沉降</td><td class="mono">wind_speed_ms / stagnation_6h_index / rain_6h_mm</td><td>地面风速、过去 6 小时静稳累积指数与累计降水量</td><td class="mono">m/s · 无量纲 · mm</td></tr>
+                <tr><td>共排放气态前体物</td><td class="mono">so2_ugm3 / no2_ugm3 / co_mgm3</td><td>同址测得的二氧化硫、二氧化氮与一氧化碳质量浓度</td><td class="mono">μg/m³ · mg/m³</td></tr>
+                <tr><td>光化学与二次转化</td><td class="mono">o3_ugm3 / ox_photochem_ugm3 / precursor_load_6h_ugm3 / sulfate_nitrate_proxy</td><td>臭氧、总氧化剂（O<sub>3</sub>+NO<sub>2</sub>）、6 小时硫氮累积负荷及湿度耦合指标</td><td class="mono">μg/m³</td></tr>
+                <tr><td>区域盆地传输背景</td><td class="mono">reg_bg_co_mgm3 / reg_bg_no2_ugm3</td><td>外围监测网同步测算的区域背景一氧化碳与二氧化氮均值</td><td class="mono">mg/m³ · μg/m³</td></tr>
+              </tbody>
+            </table>
+          </div>
 
           <h3>交付输出契约</h3>
           <p>将最终预测结果写入 <code class="inline-code">/app/outputs/answers.json</code>（UTF-8 JSON），包含覆盖全部 320 个事件的 <code class="inline-code">predictions</code> 与 40 个极端重霾事件 ID 列表 <code class="inline-code">top40_ids</code>：</p>
