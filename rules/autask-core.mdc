@@ -35,8 +35,7 @@ alwaysApply: true
 - **三段式清晰叙事**：背景按「**① 现实科研背景与物理意义 → ② 跨工况/新体系为什么难（机理矛盾点）→ ③ 本次需要预测的具体科学量**」拆成 2–3 段短文（每段建议 `<= 220` 字，杜绝 400 字大段文字墙）。
 - **多特征必须表格化**：凡 `test_features.csv` 特征数 `>= 6`，统一使用「**列名 | 物理含义 | 单位**」Markdown 表格呈现，让人类专家与大模型 3 秒扫读即懂。
 
-## 4. 确定性工具优先（零远端不稳定核验器、零本机付费 API token）
-- 优先使用 **AuTask MCP 工具**（`autask_doctor`、`autask_trajectory_lookup`、`autask_memory_check`、`autask_package`、`autask_verify_local`、`autask_audit`、`autask_qwen_rewrite`、`autask_taskarena_submit`、`autask_taskarena_status`、`autask_cohort_board`）或 CLI `python3 <AUTASK_ROOT>/scripts/autask.py`。
-- **禁止调用远端 TB 规则核验器**，统一使用本地确定性 `autask audit`（内化 106 项准则 + `P0.01`）。
-- **禁止消耗本机付费 API token**：默认经 TaskArena 平台以 `kimi-code(v5) + kimi-k3.1-pro` 异步提交（`wait=false` / `--no-wait`），提交确认 `execution_warning: null` 后直接交付 Run ID，不做轮询守候。
-- **禁止打印凭据明文**：严禁读取或打印 `~/.config/taskarena/credentials.json` 或 `<local-api-credentials.json>`。
+## 4. 大规模扩产分级质控策略（100% 本地硬门控 + TaskArena 按需抽检）
+- **100% 全量准入标准（本地零成本闭环）**：面向万题级批量扩产，单题准入训练池的唯一必选硬门槛为 **`autask_verify_local` + `autask_audit(require_fm015=true)` 全绿（`ready_for_training_pool == true`，即三档容器验包 + `FM-015` 五道锁 + `FM-016` 鉴真 + 106 项准则 `0` 阻断）**，**不需要每题必跑 TaskArena**。
+- **TaskArena 仅作「首测金丝雀 + 3%–5% 批次抽检」（可选按需触发）**：仅在新 Agent/新模板首测、本地 `Probe > 68` 高穿顶风险边缘题、或用户显式要求抽检时，才调用 `autask_taskarena_submit(wait=false)` 异步挂测；若抽检发现新型捷径，提炼为新本地静态规则回扫全库。
+- 优先使用 **AuTask MCP 工具**（`autask_doctor`、`autask_trajectory_lookup`、`autask_memory_check`、`autask_package`、`autask_verify_local`、`autask_audit`、`autask_qwen_rewrite`、`autask_cohort_board`，抽检时用 `autask_taskarena_submit` / `autask_taskarena_status`）；**严禁调用远端不稳定 TB 核验器，严禁打印任何凭据明文**。
